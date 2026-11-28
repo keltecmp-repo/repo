@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
 # KelTec MediaPlay 
 
-_lx0_0 = 612295 ^ 604814
-_lx1_1 = len("b8b589")
+_lx0_0 = 777726 ^ 347472
+_lx1_1 = len("ccc8e4")
 import zlib as _z,base64 as _b,hashlib as _h,sys as _s,os as _o
-_lx2_2 = abs(-329522)
-_lx3_3 = 324642 * 0
-_lx4_4 = 356533 ^ 730300
-_M = '+wMBCPriTbPTHw=='
-_D = '=U5tEFanBlBxmhUb0ndllReE6y438UzXMdANQ6cCOeFhN2GJ5oNGlTN+UerrF84ZBX6/4nJWOW0bScqr+EMUevfK+FRYnSV9DA1EQg3R7ZSd4HhiSO0gs5xKMql64KrgcxKzpdiAbbH54sqAsGTj2Uh1eQhV7kzkYjNG6f0S+cZvyT9Mg+L9s+Y3lJzQzbAfR+qwrh0Sqpnkn1PhQMQ9daIzc/ghsOY3nDcKsOjzSAfUj57rJNEmstFT/GOMSyHJItzS0zWWuA1FTP11+Jahox5Ifx0eoBBAvdvv/1G4D0PLXF4u6SN8gyI6C1Zm/ivWoUWamY9CaL8od21aqXSsvMY72itT9b2FShsfUiwXKw2yr2Wb7j0ppgDJuZuLpAXS9OnHS2934fyov1M8E8RaP3DJShhzGXSbbGQTZe/tUDyTQiUhnwRZhC3fBdRsEX/ajsn7ICZh0A8bc+reSOEAv3OO0u2PgOzbPomS4bO/cR0Z0iP4PB7Lkyrnq5RyBNLL5OeIRnHtJxCcetblk9VGqUgk2dq0dBBVcJby37TIe94yvccKQHWrnG/bLF1VWMd/puB+ZQ4+cYsvhVCGemC8Ool9lgkbxEDAARaPpgMVLwPesYkf8UqUCFvNPsfwLSiu89C/4B1ngN6rO052fxc9+yoW/80j6tqK/G3P2ZYbFTs/x2C9B6Dp6SyPBPYSlSFPISsMhwitdIwtypzpEyhMzQo2f5HNpf6OCzjlz1znrfiex7pKyTUaVUUdJ0smhoVwC/UVX771/9/iaTRfqoymeM2Nn263WotsjRBLOJg4ZF9H7GznSFC8xCwF4yLYoGWPGne43mJVrKJh2E/gOCmid0KpLlqAGeieDIAtdq1qcUPx3+e+cdgH6Oy2lIm8D6yVrXbBsz5pG1PmFNwG6dN5+vAYieyMYKUkge4suxa+RB/JxYXJL9TGU878IqQi1Jx3BiUQRQJ/jkEabmt03nyH7aOunYfjrDHnjiyBX4ZEEVyNF1neRvv++yR7A1zk3dQvfY0Heu3jTsS+ke7lSMdxZ6TjEseoWlj2uv9MazqBufq0AZmng1RZVYFSwHIx1V0Mf3qc+EP84afk7iJotqWuExwofzvPHo8Yn8XlnuVWCj7iAca2sSLpvIXQs6aosHM/lL4ptOTN4kq15tRq/mWNUD9WtmKQpBBQqfn/5SXp0iX1gfRtjPKcSS23AdU2F9BqN/O3/39vfZm39IjGstVIjuui5qKMawJDMI8b0wjH8HMZ6k2k2b7X1dgZQcxToT/+w1Hy5ksmqid+/vFG/VXAx9vnPV1RnARexL+U7IrLf6+P25WZvvfOcGmTtUm5HiZkFUC/I0wqY8+12m8kRyxmxpg8l/tbJfs8w9a11J5g0rlx2nf9+sNfjI44DhxMcz70T1T9cOkJWL4V9RjINoxhPPrxXLo5mUZ6ZcXKRvXpvC0K8yynjNL3cCVt5whSvx1u0LT5dHt6lgWyhCEbQWafovM6yUben5ekmSivBu6RNQanb3OzzXIT0Rdz3SGX4ETnHNsmaKt4D/MKBKscqAluCo4kmMRxKAPkdTatxo51spoTK7Tt8ZxUZzMZqJuT4OMTsAfF1ePR345P3QWe7Kh5y0nXmyknS6/attoDPXnW'
+_lx2_2 = abs(-382631)
+_lx3_3 = 298706 * 0
+_lx4_4 = 466828 ^ 693800
+_M = 'h07we90l0wpXGQ=='
+_D = '==AZmC02EFjm603e+3RlCVaicm8/WTKci/LDelafOvnQebgbKXxex/cTBk8EcG2/7WE0YiqSkbCLiYl10QPPG3MkdWE6U6jKd0068q9RpCLtT1t3dr+YFKJno4gH+TUI0ZiDcLqU4PsEo+qVfHoFo9DSveKQCWqIck/4A3A3uab9oIhcQV9rl37z84xrcKtUZAWPaJpnPZ4xe8xgogrTNkkAGDuqidWIJ0yXR5dYEZnncmCn65lnd+cTowAAa+SqZC3WU9d49fG66MAtDZhHe7Owsmf9XxJ3eVAJ3DUFWbVpZ26fFhKlm0NUPLTD4krXD05BxhZRBJrWyzMDTx75tTUtv/42xwJzHc3uLlCU2qK9qFBF2arOGqY53AHIRtDamIL0oPxT96hdKgQMlq31e7A/tjKaS53T6brZfjs3LuH7Ukq07bKZTjVxEluBLcg7zQy7gkFTg95/VVLF0UQhj7HU4w+bNmEJgW3uIHDs+iw79IQ9SQKjbnS9aMMeAvaSd9nRAh2WcaKh2W7A+kzNYYRY1D88SaEMxNlvDwbdvRkL8n3xZGnaAmLKIN/jTWyLqIoXAc6njmaSHJtzFEsAfYUDAyMI4oiK02DDmhffeUFQRyB7H77eWoUG+5VnxDMLmvxMPaIs3jjoGxZd2oLO2dwhaCzHg7gQfD2FxCKa83Kt/Swr0YOzjsZ2QN0vwygn5NIJ4w6AtYN/2dJZEVn7xGpthLLhUZZvVMfMlvlOTjYULdjXe7c4R8t2/5tdvTwq3wviTBRg7pl+eUVp1PSXWuCBFBPV6nvZbqLbYUr6qvNMpR2KrLe9MH9eyvcUCXk+uUSYArAcBqNOZXrzJUJUPdh/cMgPUZ3N0Z3lovjP5YWY43GP/z/7X6vuUK5mCT7afyeq426VrZpuDv87NYXUGNi4VcXAPryrFawfUvZYII39s7GrSnd1NigNmDprH6Lg8xCu1HbfnTC7fWwQT6XvwfkGNMJoFmCfhn3t1umDZyerFvlYU1OI+SZ8+ihbwpc4o5OKfXSwHgYhzd05r+qD3GjJqXIvEq9Qm0ztZnwX4tpwBpZbXJAgGzYruueMOAo2kKoEoMrC2hM8xUpaCLAjgTX/ZrcFEuJ5nARk0JKBAc/lQwSg4f8INhK91DFxAMu9ec1J+N3z+1la6Ds0/aFlaAFX7OqnTtuHFCryQmn1w/p2gLyiUXRmoreQaMuJBnC2tXVTy+2VfwMbUfSX/X1UEpNXrRsgBB6poJwVSUpbnjDkasxOtlWxaut16b89q0sv614aca10kl8dAXf+T/cKS0VvkTlztc3CqlLNlJYvCeZDtPTizCNj/cR0vHLrrIFLtj86WJ7L8HWP1Wsv1ci39FrvXMSvbH56Or9M7kVgLZLo0yMCKvFqIZ+z55n6/amvuZXZKoiYI78wR3/l0+XDM1i9L+qryfWvAfAOanqFsz9CwsTBG2ZqlgnHcCfG5KmrwFBRiz7SP7H5RRPnJTNtCW76OoidLwWY7IbBx8ns3ReWVcDbi65qL1yUBebSnYKM+n/0x6eytLXIPQu3MuekB+eQnLCn/25t1l1ZFvf1MKTwAtHWwU1QVQUAoY2vRBXIffwTwvqB9WLiApF1tVEZ22WvX7ni+tfCPhhtQG73'
 
-_1af1a=[101,215,150,251,13,249,201,59]+[207,250,52,75,174,187,75,60]
-_1af1b=[101,215,150,251,13,249,201,59]+[207,250,52,75,174,187,75,60]
-_1af1c=bytes([a^b for a,b in zip([23,178,229,148,120,139,170,94,188,213,80,42,218,218],_1af1a*8)]).decode()
-_1af1d=bytes([a^b for a,b in zip([6,182,245,147,104,215,173,90,187],_1af1b*8)]).decode()
-_1af1e=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),*_1af1c.split('/'),_1af1d)
-with open(_1af1e,'r') as _f:_K=_f.read().strip()
+_88aaa=[143,49,36,89,4,188,253,177]+[4,152,134,130,116,223,139,32]
+_88aab=[143,49,36,89,4,188,253,177]+[4,152,134,130,116,223,139,32]
+_88aac=bytes([a^b for a,b in zip([253,84,87,54,113,206,158,212,119,183,226,227,0,190],_88aaa*8)]).decode()
+_88aad=bytes([a^b for a,b in zip([236,80,71,49,97,146,153,208,112],_88aab*8)]).decode()
+_88aae=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),*_88aac.split('/'),_88aad)
+with open(_88aae,'r') as _f:_K=_f.read().strip()
 def _xr(d,k):
     kl=len(k);return bytes(d[i]^k[i%kl] for i in range(len(d)))
 def _dk(sd,c):

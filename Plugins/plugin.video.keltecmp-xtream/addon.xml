@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.0.0"
+       version="4.3.7"
        provider-name="Team KelTec">
 
     <requires>
@@ -10,15 +10,15 @@
         <import addon="inputstream.adaptive" version="2.6.0"/>
     </requires>
 
-    <!-- Serviço de atualização -->
-    <extension point="xbmc.service"
-               library="service_refresh.py"/>
-
-    <!-- Plugin principal -->
+    <!-- Plugin principal (precisa ser o PRIMEIRO ponto de extensão: o Kodi classifica o add-on por ele) -->
     <extension point="xbmc.python.pluginsource"
                library="main.py">
         <provides>video</provides>
     </extension>
+
+    <!-- Serviço de atualização -->
+    <extension point="xbmc.service"
+               library="service_refresh.py"/>
 
     <!-- Repositório KelTec -->
     <extension point="xbmc.addon.repository"

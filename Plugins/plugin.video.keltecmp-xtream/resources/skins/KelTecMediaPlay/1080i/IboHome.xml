@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ibo-click-fx: efeito de clique (pulso) em botoes e itens de lista -->
+<window>
+  <defaultcontrol always="true">2001</defaultcontrol>
+  <animation type="WindowOpen" reversible="false">
+    <effect type="fade" start="0" end="100" time="260"/>
+  </animation>
+  <animation type="WindowClose" reversible="false">
+    <effect type="fade" start="100" end="0" time="180"/>
+  </animation>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>kt_bg.jpg</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>kt_grad_left.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>640</top>
+      <width>1920</width>
+      <height>440</height>
+      <texture>kt_grad_bottom.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="image">
+      <left>64</left>
+      <top>26</top>
+      <width>470</width>
+      <height>203</height>
+      <texture>kt_logo_main.png</texture>
+      <aspectratio>keep</aspectratio>
+    </control>
+    <control type="label">
+      <left>1340</left>
+      <top>30</top>
+      <width>140</width>
+      <height>90</height>
+      <font>font15_title</font>
+      <textcolor>FFF0CA4C</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>$INFO[System.Date(dd)]</label>
+    </control>
+    <control type="label">
+      <left>1500</left>
+      <top>36</top>
+      <width>360</width>
+      <height>44</height>
+      <font>font15_title</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[System.Time]</label>
+    </control>
+    <control type="label">
+      <left>1500</left>
+      <top>80</top>
+      <width>380</width>
+      <height>36</height>
+      <font>font13</font>
+      <textcolor>FFDADADA</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[System.Date(DDDD)] • $INFO[System.Date(MMMM)]</label>
+    </control>
+    <control type="label">
+      <left>1500</left>
+      <top>112</top>
+      <width>360</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>FF9A9A9A</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.subtitle)]</label>
+      <visible>false</visible>
+    </control>
+    <control type="label">
+      <left>76</left>
+      <top>238</top>
+      <width>600</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>FFF0CA4C</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.sec_watch)]</label>
+    </control>
+    <control type="label">
+      <left>516</left>
+      <top>238</top>
+      <width>600</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>FFF0CA4C</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.sec_explore)]</label>
+    </control>
+    <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>1500</left>
+      <top>160</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="200" time="300"/>
+      </animation>
+      <control type="button" id="2014"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2014a)">SetProperty(ibo.clk,2014b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2014a)">SetProperty(ibo.clk,2014a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>324</width>
+        <height>40</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_chip_dark.png</texturenofocus>
+        <onleft>2011</onleft>
+        <onright>2014</onright>
+        <onup>2014</onup>
+        <ondown>2015</ondown>
+      </control>
+      <control type="image">
+        <left>14</left>
+        <top>6</top>
+        <width>28</width>
+        <height>28</height>
+        <texture>kt_ic_par_on.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>String.IsEqual(Window.Property(ibo.par_st),on)</visible>
+      </control>
+      <control type="image">
+        <left>14</left>
+        <top>6</top>
+        <width>28</width>
+        <height>28</height>
+        <texture>kt_ic_par_open.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>String.IsEqual(Window.Property(ibo.par_st),open)</visible>
+      </control>
+      <control type="image">
+        <left>14</left>
+        <top>6</top>
+        <width>28</width>
+        <height>28</height>
+        <texture>kt_ic_par_off.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>String.IsEqual(Window.Property(ibo.par_st),off)</visible>
+      </control>
+      <control type="label">
+        <left>54</left>
+        <top>0</top>
+        <width>260</width>
+        <height>40</height>
+        <font>font12</font>
+        <textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.par_t)]</label>
+      </control>
+    </control>
+    <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2015a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2015b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>1500</left>
+      <top>210</top>
+      <animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" condition="Control.HasFocus(2015)">Conditional</animation>
+      <control type="button" id="2015"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2015a)">SetProperty(ibo.clk,2015b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2015a)">SetProperty(ibo.clk,2015a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>150</width>
+        <height>40</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_chip_dark.png</texturenofocus>
+        <onleft>2011</onleft>
+        <onright>2015</onright>
+        <onup>2014</onup>
+        <ondown>2015</ondown>
+      </control>
+      <control type="image">
+        <left>15</left>
+        <top>9</top>
+        <width>22</width>
+        <height>22</height>
+        <texture>kt_ic_theme.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>46</left>
+        <top>0</top>
+        <width>94</width>
+        <height>40</height>
+        <font>font12</font>
+        <textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.theme_t)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>70</left>
+      <top>276</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="0" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="0" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2001)">Conditional</animation>
+      <control type="button" id="2001"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2001a)">SetProperty(ibo.clk,2001b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2001a)">SetProperty(ibo.clk,2001a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2001</onleft>
+        <onright>2011</onright>
+        <onup>2014</onup>
+        <ondown>2002</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_tv.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_live)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_live_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>70</left>
+      <top>382</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="60" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="60" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2002)">Conditional</animation>
+      <control type="button" id="2002"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2002a)">SetProperty(ibo.clk,2002b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2002a)">SetProperty(ibo.clk,2002a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2002</onleft>
+        <onright>2012</onright>
+        <onup>2001</onup>
+        <ondown>2003</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_movies.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_movies)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_movies_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>70</left>
+      <top>488</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="120" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="120" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2003)">Conditional</animation>
+      <control type="button" id="2003"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2003a)">SetProperty(ibo.clk,2003b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2003a)">SetProperty(ibo.clk,2003a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2003</onleft>
+        <onright>2010</onright>
+        <onup>2002</onup>
+        <ondown>2009</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_play_circle.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_series)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_series_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>70</left>
+      <top>594</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="180" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="180" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2009)">Conditional</animation>
+      <control type="button" id="2009"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2009a)">SetProperty(ibo.clk,2009b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2009a)">SetProperty(ibo.clk,2009a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2009</onleft>
+        <onright>2013</onright>
+        <onup>2003</onup>
+        <ondown>2004</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_signal.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_webtv)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_webtv_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>510</left>
+      <top>276</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="30" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="30" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2011)">Conditional</animation>
+      <control type="button" id="2011"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2011a)">SetProperty(ibo.clk,2011b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2011a)">SetProperty(ibo.clk,2011a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2001</onleft>
+        <onright>2014</onright>
+        <onup>2014</onup>
+        <ondown>2012</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_heart.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_novelas)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_novelas_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>510</left>
+      <top>382</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="90" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="90" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2012)">Conditional</animation>
+      <control type="button" id="2012"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2012a)">SetProperty(ibo.clk,2012b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2012a)">SetProperty(ibo.clk,2012a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2002</onleft>
+        <onright>2012</onright>
+        <onup>2011</onup>
+        <ondown>2010</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_film.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_animes)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_animes_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>510</left>
+      <top>488</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="150" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="150" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2010)">Conditional</animation>
+      <control type="button" id="2010"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2010a)">SetProperty(ibo.clk,2010b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2010a)">SetProperty(ibo.clk,2010a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2003</onleft>
+        <onright>2010</onright>
+        <onup>2012</onup>
+        <ondown>2013</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_grid.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_tmdb)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_tmdb_sub)]</label>
+      </control>
+    </control>
+    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>510</left>
+      <top>594</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="210" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="210" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2013)">Conditional</animation>
+      <control type="button" id="2013"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2013a)">SetProperty(ibo.clk,2013b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2013a)">SetProperty(ibo.clk,2013a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2009</onleft>
+        <onright>2013</onright>
+        <onup>2010</onup>
+        <ondown>2006</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_star_y.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_favs)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_favs_sub)]</label>
+      </control>
+    </control>
+    <control type="label">
+      <left>76</left>
+      <top>700</top>
+      <width>800</width>
+      <height>30</height>
+      <font>font12</font>
+      <textcolor>FFF0CA4C</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.sec_manage)]</label>
+    </control>
+    <control type="group"><width>164</width><height>100</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2004a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2004b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>70</left>
+      <top>736</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="300" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="300" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2004)">Conditional</animation>
+      <control type="button" id="2004"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2004a)">SetProperty(ibo.clk,2004b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2004a)">SetProperty(ibo.clk,2004a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>164</width>
+        <height>100</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2004</onleft>
+        <onright>2005</onright>
+        <onup>2009</onup>
+        <ondown>2004</ondown>
+      </control>
+      <control type="image">
+        <left>56</left>
+        <top>12</top>
+        <width>52</width>
+        <height>52</height>
+        <texture>kt_ic_account.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>6</left>
+        <top>66</top>
+        <width>152</width>
+        <height>30</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_account)]</label>
+      </control>
+    </control>
+    <control type="group"><width>164</width><height>100</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2005a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2005b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>244</left>
+      <top>736</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="340" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="340" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2005)">Conditional</animation>
+      <control type="button" id="2005"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2005a)">SetProperty(ibo.clk,2005b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2005a)">SetProperty(ibo.clk,2005a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>164</width>
+        <height>100</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2004</onleft>
+        <onright>2006</onright>
+        <onup>2009</onup>
+        <ondown>2005</ondown>
+      </control>
+      <control type="image">
+        <left>56</left>
+        <top>12</top>
+        <width>52</width>
+        <height>52</height>
+        <texture>kt_ic_playlist.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>6</left>
+        <top>66</top>
+        <width>152</width>
+        <height>30</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_playlist)]</label>
+      </control>
+    </control>
+    <control type="group"><width>164</width><height>100</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2006a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2006b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>418</left>
+      <top>736</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="380" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="380" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2006)">Conditional</animation>
+      <control type="button" id="2006"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2006a)">SetProperty(ibo.clk,2006b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2006a)">SetProperty(ibo.clk,2006a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>164</width>
+        <height>100</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2005</onleft>
+        <onright>2007</onright>
+        <onup>2013</onup>
+        <ondown>2006</ondown>
+      </control>
+      <control type="image">
+        <left>56</left>
+        <top>12</top>
+        <width>52</width>
+        <height>52</height>
+        <texture>kt_ic_settings.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>6</left>
+        <top>66</top>
+        <width>152</width>
+        <height>30</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_settings)]</label>
+      </control>
+    </control>
+    <control type="group"><width>164</width><height>100</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2007a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2007b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>592</left>
+      <top>736</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="420" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="420" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2007)">Conditional</animation>
+      <control type="button" id="2007"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2007a)">SetProperty(ibo.clk,2007b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2007a)">SetProperty(ibo.clk,2007a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>164</width>
+        <height>100</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2006</onleft>
+        <onright>2008</onright>
+        <onup>2013</onup>
+        <ondown>2007</ondown>
+      </control>
+      <control type="image">
+        <left>56</left>
+        <top>12</top>
+        <width>52</width>
+        <height>52</height>
+        <texture>kt_ic_more.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>6</left>
+        <top>66</top>
+        <width>152</width>
+        <height>30</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_more)]</label>
+      </control>
+    </control>
+    <control type="group"><width>164</width><height>100</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2008a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2008b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>766</left>
+      <top>736</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="460" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="460" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2008)">Conditional</animation>
+      <control type="button" id="2008"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2008a)">SetProperty(ibo.clk,2008b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2008a)">SetProperty(ibo.clk,2008a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>164</width>
+        <height>100</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2007</onleft>
+        <onright>2008</onright>
+        <onup>2013</onup>
+        <ondown>2008</ondown>
+      </control>
+      <control type="image">
+        <left>56</left>
+        <top>12</top>
+        <width>52</width>
+        <height>52</height>
+        <texture>kt_ic_exit.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>6</left>
+        <top>66</top>
+        <width>152</width>
+        <height>30</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_exit)]</label>
+      </control>
+    </control>
+    <control type="image">
+      <left>70</left>
+      <top>990</top>
+      <width>1780</width>
+      <height>2</height>
+      <texture>kt_line.png</texture>
+      <aspectratio>stretch</aspectratio>
+    </control>
+    <control type="label">
+      <left>70</left>
+      <top>1000</top>
+      <width>1450</width>
+      <height>50</height>
+      <font>font12</font>
+      <textcolor>FFC8C8C8</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.server)]</label>
+    </control>
+    <control type="label">
+      <left>1560</left>
+      <top>1000</top>
+      <width>300</width>
+      <height>50</height>
+      <font>font12</font>
+      <textcolor>FFF0CA4C</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.version)]</label>
+    </control>
+  </controls>
+</window>

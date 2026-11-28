@@ -2,6 +2,15 @@ import os, threading, time
 
 import xbmc, xbmcaddon, xbmcgui
 
+def _theme_skin():
+    """Skin ativa (KelTecMediaPlay, IBOPro ou IBOPro1), lida a cada abertura."""
+    try:
+        from lib import ibo_theme
+        return ibo_theme.skin()
+    except Exception:  # noqa: BLE001
+        return 'IBOPro'
+
+
 
 class _PlaybackMonitor(xbmc.Player):
 
@@ -283,7 +292,7 @@ class LoadingManager:
 
         self._start_busy_suppressor()
         window = LoadingWindow(
-            'IboLoading.xml', addon_path, 'IBOPro', '1080i',
+            'IboLoading.xml', addon_path, _theme_skin(), '1080i',
             title='Procurando nos servidores',
             search_func=search_func,
         )
@@ -307,7 +316,7 @@ class LoadingManager:
 
         def _run():
             window = LoadingWindow(
-                'IboLoading.xml', addon_path, 'IBOPro', '1080i',
+                'IboLoading.xml', addon_path, _theme_skin(), '1080i',
                 title='Buscando',
             )
             with self._lock:
@@ -343,7 +352,7 @@ class LoadingManager:
 
         def _run():
             window = LoadingWindow(
-                'IboLoading.xml', addon_path, 'IBOPro', '1080i',
+                'IboLoading.xml', addon_path, _theme_skin(), '1080i',
                 title='Abrindo o conteúdo',
             )
             with self._lock:
@@ -369,7 +378,7 @@ class LoadingManager:
             xbmcgui.Window(10000).setProperty('loading.phase', '2')
             labels = [label for label, _ in players]
             dialog = SourceSelectWindow(
-                'IboSource.xml', addon_path, 'IBOPro', '1080i',
+                'IboSource.xml', addon_path, _theme_skin(), '1080i',
                 labels=labels
             )
             try:

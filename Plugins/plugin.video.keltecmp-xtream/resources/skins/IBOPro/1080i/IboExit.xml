@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- ibo-click-fx: efeito de clique (pulso) em botoes e itens de lista -->
 <window type="dialog">
   <defaultcontrol always="true">902</defaultcontrol>
   <animation type="WindowOpen" reversible="false">
@@ -50,7 +51,7 @@
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.exit_text)]</label>
       </control>
-      <control type="button" id="901">
+      <control type="button" id="901"><onclick condition="String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>70</left>
         <top>220</top>
         <width>270</width>
@@ -68,7 +69,7 @@
         <onup>901</onup>
         <ondown>901</ondown>
       </control>
-      <control type="button" id="902">
+      <control type="button" id="902"><onclick condition="String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>420</left>
         <top>220</top>
         <width>270</width>

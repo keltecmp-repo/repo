@@ -115,10 +115,13 @@
     <category label="Interface IBO Pro">
         <setting label="Interface estilo IBO Pro (skin própria do add-on)" type="lsep"/>
         <setting type="sep"/>
+        <setting label="Tema" type="lsep"/>
+        <setting id="ibo_theme" type="labelenum" label="Tema da interface" values="KelTec Media'Play (novo)|IBO Pro (clássico)|IBO Pro 1 (azul)" default="KelTec Media'Play (novo)"/>
+        <setting type="sep"/>
         <setting label="Inicialização" type="lsep"/>
         <setting id="ibo_auto" type="bool" label="Abrir a interface IBO Pro ao iniciar o add-on" default="true"/>
-        <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="false"/>
-        <setting id="ibo_bg_lists" type="bool" label="Widgets da Home do Kodi carregam as listas sozinhos (não recomendado)" default="true"/>
+        <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="true"/>
+        <setting id="ibo_bg_lists" type="bool" label="Widgets da Home do Kodi carregam as listas sozinhos (não recomendado)" default="false"/>
         <setting type="sep"/>
         <setting label="Reprodução e busca" type="lsep"/>
         <setting id="ibo_live_preview" type="bool" label="Ao vivo: o clique abre a prévia na janela (2º clique = tela cheia)" default="true"/>
@@ -128,6 +131,7 @@
         <setting id="ibo_skin_dialogs" type="bool" label="Notificações, pop-ups e carregamento no estilo da skin IBO Pro" default="true"/>
         <setting id="ibo_toast_style" type="labelenum" label="Notificações no topo da tela" values="Estilo da skin IBO Pro (recomendado)|Nativo do Kodi" default="Estilo da skin IBO Pro (recomendado)"/>
         <setting id="ibo_busy_spinner" type="bool" label="Carregamento com o ícone da skin e mensagem inteligente (no lugar do círculo do Kodi)" default="true"/>
+        <setting id="wm_enabled" type="bool" label="Marca d'água KelTec (ícone discreto no canto inferior direito dos vídeos do add-on)" default="true"/>
         <setting id="ibo_ok_as_toast" type="bool" label="Avisos curtos aparecem no topo (sem caixa de diálogo no centro)" default="true"/>
     </category>
 

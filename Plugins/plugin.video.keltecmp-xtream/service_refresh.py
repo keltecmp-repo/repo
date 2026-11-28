@@ -235,6 +235,7 @@ class _PlayerWatcher(xbmc.Player):
 
     # ---- etiquetas de visto / em andamento ----
     def onAVStarted(self):
+        threading.Thread(target=self._wm_show, daemon=True, name='KelTecWM').start()
         try:
             from lib import watch_marks as _wm
             if _wm.get_now():
@@ -245,6 +246,23 @@ class _PlayerWatcher(xbmc.Player):
                 self._mark_on = False
         except Exception as e:
             xbmc.log('[KelTec] marks start: %s' % e, xbmc.LOGDEBUG)
+
+    @staticmethod
+    def _wm_show():
+        # marca d'agua do KelTec (so em videos pedidos pelo add-on; ver lib/watermark.py)
+        try:
+            from lib import watermark
+            watermark.show()
+        except Exception as e:
+            xbmc.log('[KelTec] marca d\'agua: %s' % e, xbmc.LOGDEBUG)
+
+    @staticmethod
+    def _wm_hide():
+        try:
+            from lib import watermark
+            watermark.hide()
+        except Exception as e:
+            xbmc.log('[KelTec] marca d\'agua (fechar): %s' % e, xbmc.LOGDEBUG)
 
     def _mark_poll(self):
         mon = xbmc.Monitor()
@@ -272,14 +290,17 @@ class _PlayerWatcher(xbmc.Player):
             xbmc.log('[KelTec] marks fim: %s' % e, xbmc.LOGDEBUG)
 
     def onPlayBackStopped(self):
+        self._wm_hide()
         self._mark_finish(False)
         self.ended_at = time.time()
 
     def onPlayBackEnded(self):
+        self._wm_hide()
         self._mark_finish(True)
         self.ended_at = time.time()
 
     def onPlayBackError(self):
+        self._wm_hide()
         self._mark_on = False
         self.ended_at = time.time()
 

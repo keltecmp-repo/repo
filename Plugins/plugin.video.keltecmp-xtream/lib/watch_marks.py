@@ -32,6 +32,33 @@ def _path():
     return os.path.join(_profile(), FILE_NAME)
 
 
+_BAD_KEY = re.compile(r'^e\|(.*)\|(-?\d+)\|(-?\d+)$')
+
+
+def _migrate(d):
+    """Corrige marcas gravadas com temporada/episodio negativos (bug: todos os episodios compartilhavam uma chave).
+    Recupera o episodio real pelo titulo guardado (ex.: 'Capitulo 004'); sem titulo util, descarta a marca."""
+    v = d.get('v') or {}
+    changed = False
+    for k in list(v.keys()):
+        m = _BAD_KEY.match(k)
+        if not m or (int(m.group(2)) >= 0 and int(m.group(3)) >= 0):
+            continue
+        ent = v.pop(k)
+        changed = True
+        sk = m.group(1)
+        s_, e_ = parse_se(ent.get('ti') or '')
+        if not e_:
+            continue
+        nk = 'e|%s|%d|%d' % (sk, s_, e_)
+        old = v.get(nk)
+        if old and old.get('t', 0) >= ent.get('t', 0):
+            continue
+        ent['se'], ent['ep'] = s_, e_
+        v[nk] = ent
+    return changed
+
+
 def _load(force=False):
     now = time.time()
     if not force and _C['data'] is not None and now - _C.get('chk', 0.0) < 0.8:
@@ -55,6 +82,11 @@ def _load(force=False):
         except Exception as exc:  # noqa: BLE001
             _log('watch_marks: %s' % exc)
     _C['data'], _C['mtime'] = d, mt
+    try:
+        if mt and _migrate(d):
+            _save(d)
+    except Exception as exc:  # noqa: BLE001
+        _log('watch_marks migrar: %s' % exc)
     return d
 
 
@@ -103,12 +135,19 @@ def ep_key(series_title, season, episode):
     return 'e|%s|%d|%d' % (series_key(series_title), int(season or 0), int(episode or 0))
 
 
+def _pos(v):
+    """Inteiro > 0 ou 0. O Kodi manda -1 em temporada/episodio quando o item nao traz esse dado; tratar -1 como
+    'preenchido' fazia TODOS os episodios cairem na mesma chave (e|serie|-1|-1) e ficarem com a mesma etiqueta."""
+    try:
+        n = int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+    return n if n > 0 else 0
+
+
 def parse_se(label, season=None, episode=None):
     """(temporada, episodio) pelos campos do item ou pelo rotulo 'T1 E5', 'S01E05', '1x05', 'Cap. 12'."""
-    try:
-        s, e = int(season or 0), int(episode or 0)
-    except (TypeError, ValueError):
-        s, e = 0, 0
+    s, e = _pos(season), _pos(episode)      # -1 (padrao do Kodi), 0 e vazio = desconhecido
     lab = label or ''
     if not (s and e):
         m = (re.search(r'\bT\s*(\d{1,2})\s*[-. ]?\s*E\s*(\d{1,4})', lab, re.I)

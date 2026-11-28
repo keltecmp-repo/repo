@@ -54,6 +54,7 @@ class TMDBHelper:
     # Tamanhos de imagem
     POSTER_SIZE = "w500"      # Poster médio (boa qualidade)
     FANART_SIZE = "original"  # Fanart máxima qualidade
+    POSTER_HD_SIZE = "w780"   # Capa HD da tela de detalhes (listas continuam usando w500)
     PROFILE_SIZE = "w185"     # Fotos de elenco
     
     def __init__(self, api_key, cache_dir, language='pt-BR', cache_days=7):
@@ -182,7 +183,7 @@ class TMDBHelper:
             params = {}
         
         params['api_key'] = self.api_key
-        params['language'] = self.language
+        params.setdefault('language', self.language)      # 'language' explicito (ex.: en-US) vale
         
         url = f"{self.BASE_URL}/{endpoint}"
         
@@ -380,13 +381,14 @@ class TMDBHelper:
         
         Inclui: credits (elenco), videos (trailers)
         """
-        cache_key = f"movie_{movie_id}"
+        cache_key = f"movie2_{movie_id}"
         cached = self._get_from_cache(cache_key)
         if cached:
             return cached
         
         data = self._request(f'movie/{movie_id}', {
-            'append_to_response': 'credits,videos,external_ids'
+            'append_to_response': 'credits,videos,external_ids,images',
+            'include_image_language': self._image_langs(),
         })
         
         if data:
@@ -400,13 +402,14 @@ class TMDBHelper:
         
         Inclui: credits, videos
         """
-        cache_key = f"tv_{tv_id}"
+        cache_key = f"tv2_{tv_id}"
         cached = self._get_from_cache(cache_key)
         if cached:
             return cached
         
         data = self._request(f'tv/{tv_id}', {
-            'append_to_response': 'credits,videos,external_ids'
+            'append_to_response': 'credits,videos,external_ids,images',
+            'include_image_language': self._image_langs(),
         })
         
         if data:
@@ -458,7 +461,46 @@ class TMDBHelper:
             metadata['trailer'] = ''
         if not self._pref('tmdb_use_fanart'):
             metadata['fanart'] = ''
+            metadata['fanart_hd'] = ''
         return metadata
+
+    def _overview_fallback(self, kind, tmdb_id):
+        """Sinopse em ingles quando o TMDB nao tem em portugues (comum em animes). '' se nao houver."""
+        if not tmdb_id or (self.language or '').lower().startswith('en'):
+            return ''
+        data = self._request('%s/%s' % (kind, tmdb_id), {'language': 'en-US'})
+        return ((data or {}).get('overview') or '').strip()
+
+    def _image_langs(self):
+        """Idiomas aceitos na galeria: o do usuario, ingles e sem texto (null)."""
+        lang = (self.language or 'pt-BR').split('-')[0].lower()
+        return ','.join(dict.fromkeys([lang, 'en', 'null']))
+
+    def best_images(self, details):
+        """Escolhe a melhor CAPA e o melhor FUNDO da galeria do TMDB.
+        Fundo: o de maior nota, de preferencia SEM texto/logo (idioma null) e largo (>= 1280 px).
+        Capa: a de maior nota no idioma do usuario; senao a padrao do TMDB; senao a em ingles.
+        Retorna (poster_path, backdrop_path); cai nos caminhos padrao se nao houver galeria."""
+        imgs = (details or {}).get('images') or {}
+        lang = (self.language or 'pt-BR').split('-')[0].lower()
+
+        def score(i):
+            return (float(i.get('vote_average') or 0), int(i.get('vote_count') or 0), int(i.get('width') or 0))
+
+        backs = [b for b in imgs.get('backdrops') or [] if b.get('file_path') and int(b.get('width') or 0) >= 1280]
+        textless = [b for b in backs if not b.get('iso_639_1')]
+        pool = textless or backs
+        backdrop = max(pool, key=score)['file_path'] if pool else (details or {}).get('backdrop_path')
+
+        posters = [p for p in imgs.get('posters') or [] if p.get('file_path') and int(p.get('width') or 0) >= 500]
+        mine = [p for p in posters if p.get('iso_639_1') == lang]
+        poster = (details or {}).get('poster_path')
+        if mine:
+            poster = max(mine, key=score)['file_path']
+        elif not poster:
+            en = [p for p in posters if p.get('iso_639_1') == 'en'] or posters
+            poster = max(en, key=score)['file_path'] if en else None
+        return poster, backdrop
 
     def get_image_url(self, path, size='original'):
         """Monta URL completa de imagem"""
@@ -508,11 +550,15 @@ class TMDBHelper:
             'runtime': details.get('runtime', 0),
             'poster': self.get_image_url(details.get('poster_path'), self.POSTER_SIZE),
             'fanart': self.get_image_url(details.get('backdrop_path'), self.FANART_SIZE),
+            'poster_hd': self.get_image_url(self.best_images(details)[0], self.POSTER_HD_SIZE),
+            'fanart_hd': self.get_image_url(self.best_images(details)[1], self.FANART_SIZE),
             'genres': [g['name'] for g in details.get('genres', [])],
             'studio': details.get('production_companies', [{}])[0].get('name', '') if details.get('production_companies') else '',
             'homepage': details.get('homepage', ''),
             'imdb_id': (details.get('external_ids') or {}).get('imdb_id', ''),
         }
+        if not (metadata['plot'] or '').strip():
+            metadata['plot'] = self._overview_fallback('movie', movie_id)
 
         # Elenco (primeiros 15)
         credits = details.get('credits', {})
@@ -575,11 +621,15 @@ class TMDBHelper:
             'status': details.get('status', ''),
             'poster': self.get_image_url(details.get('poster_path'), self.POSTER_SIZE),
             'fanart': self.get_image_url(details.get('backdrop_path'), self.FANART_SIZE),
+            'poster_hd': self.get_image_url(self.best_images(details)[0], self.POSTER_HD_SIZE),
+            'fanart_hd': self.get_image_url(self.best_images(details)[1], self.FANART_SIZE),
             'genres': [g['name'] for g in details.get('genres', [])],
             'networks': [n['name'] for n in details.get('networks', [])],
             'homepage': details.get('homepage', ''),
             'imdb_id': (details.get('external_ids') or {}).get('imdb_id', ''),
         }
+        if not (metadata['plot'] or '').strip():
+            metadata['plot'] = self._overview_fallback('tv', tv_id)
 
         # Elenco (primeiros 15)
         credits = details.get('credits', {})
