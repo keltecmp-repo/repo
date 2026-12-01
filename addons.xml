@@ -138,7 +138,7 @@ v1.0.0 (01/04/2026)
 
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.3.7"
+       version="4.4.1"
        provider-name="Team KelTec">
 
     <requires>
@@ -210,6 +210,14 @@ O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Fo
         <reuselanguageinvoker>true</reuselanguageinvoker>
 
         <news>
+v4.4.1
+- Novo: lembretes automaticos de vencimento por login (7 dias, 3 dias, no dia, 24h apos; teste) com botao Renovar agora e QR do suporte.
+- Novo: notificacao para login especifico.
+
+v4.4.0
+- Novo: lembrete "Colaborador VIP" a cada 30 min (editavel no painel) so para quem nao esta logado, na navegacao e na reproducao, com QR do suporte e botoes Voltar / Ser Colaborador.
+- Novo: avisos do painel (Notificacoes) por publico: todos, free, clientes, teste, expirados.
+
 v3.1.60
 - Aceleracao: a IA de pre-carga agora funciona de verdade (nao depende mais da pre-carga de secoes).
 - Aceleracao: o pre-aquecimento (links, TMDB, EPG, WebTV) roda ao abrir a skin, respeitando perfil de RAM e video tocando.

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KtVipPromo: popup elegante "Colaborador VIP" (lembrete a cada 30 min) e avisos do painel.
+     Todas as imagens vêm de resources/promo/ (caminho entregue pela propriedade kt.dir) -->
+<window type="dialog">
+  <defaultcontrol always="true">11</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <animation type="WindowOpen" reversible="false">
+    <effect type="fade" start="0" end="100" time="260"/>
+    <effect type="zoom" start="94" end="100" center="960,540" time="320" tween="cubic" easing="out"/>
+  </animation>
+  <animation type="WindowClose" reversible="false">
+    <effect type="fade" start="100" end="0" time="160"/>
+  </animation>
+  <controls>
+    <!-- fanart de fundo -->
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>$INFO[Window.Property(kt.dir)]vip_bg.jpg</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>$INFO[Window.Property(kt.dir)]vip_white.png</texture>
+      <colordiffuse>66000000</colordiffuse>
+    </control>
+
+    <control type="group">
+      <left>280</left>
+      <top>170</top>
+      <control type="image">
+        <left>-80</left><top>-80</top><width>1520</width><height>900</height>
+        <texture>$INFO[Window.Property(kt.dir)]vip_shadow.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left><top>0</top><width>1360</width><height>740</height>
+        <texture>$INFO[Window.Property(kt.dir)]vip_card.png</texture>
+      </control>
+
+      <!-- ================= MODO PROMO (lembrete VIP) ================= -->
+      <control type="group">
+        <visible>String.IsEqual(Window.Property(kt.mode),promo)</visible>
+        <control type="image">
+          <left>64</left><top>40</top><width>64</width><height>64</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_crown.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="image">
+          <left>140</left><top>51</top><width>300</width><height>46</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_badge.png</texture>
+        </control>
+        <control type="label">
+          <left>140</left><top>51</top><width>300</width><height>46</height>
+          <align>center</align><aligny>center</aligny>
+          <font>font12</font>
+          <textcolor>FF1A1304</textcolor>
+          <label>[B]$INFO[Window.Property(kt.badge)][/B]</label>
+        </control>
+        <control type="label">
+          <left>70</left><top>122</top><width>830</width><height>70</height>
+          <aligny>center</aligny>
+          <font>font15_title</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <label>[B]$INFO[Window.Property(kt.title)][/B]</label>
+        </control>
+        <control type="image">
+          <left>70</left><top>196</top><width>150</width><height>4</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_btn_gold.png</texture>
+        </control>
+        <control type="textbox">
+          <left>70</left><top>214</top><width>830</width><height>150</height>
+          <font>font13</font>
+          <textcolor>FFC9CEDC</textcolor>
+          <label>$INFO[Window.Property(kt.msg)]</label>
+        </control>
+        <!-- vantagens -->
+        <control type="group">
+          <left>70</left><top>380</top>
+          <control type="group">
+            <top>0</top><visible>!String.IsEmpty(Window.Property(kt.b1))</visible>
+            <control type="image"><left>0</left><top>2</top><width>34</width><height>34</height><texture>$INFO[Window.Property(kt.dir)]vip_check.png</texture></control>
+            <control type="label"><left>52</left><top>0</top><width>780</width><height>38</height><aligny>center</aligny><font>font13</font><textcolor>FFF3F4F8</textcolor><label>$INFO[Window.Property(kt.b1)]</label></control>
+          </control>
+          <control type="group">
+            <top>48</top><visible>!String.IsEmpty(Window.Property(kt.b2))</visible>
+            <control type="image"><left>0</left><top>2</top><width>34</width><height>34</height><texture>$INFO[Window.Property(kt.dir)]vip_check.png</texture></control>
+            <control type="label"><left>52</left><top>0</top><width>780</width><height>38</height><aligny>center</aligny><font>font13</font><textcolor>FFF3F4F8</textcolor><label>$INFO[Window.Property(kt.b2)]</label></control>
+          </control>
+          <control type="group">
+            <top>96</top><visible>!String.IsEmpty(Window.Property(kt.b3))</visible>
+            <control type="image"><left>0</left><top>2</top><width>34</width><height>34</height><texture>$INFO[Window.Property(kt.dir)]vip_check.png</texture></control>
+            <control type="label"><left>52</left><top>0</top><width>780</width><height>38</height><aligny>center</aligny><font>font13</font><textcolor>FFF3F4F8</textcolor><label>$INFO[Window.Property(kt.b3)]</label></control>
+          </control>
+          <control type="group">
+            <top>144</top><visible>!String.IsEmpty(Window.Property(kt.b4))</visible>
+            <control type="image"><left>0</left><top>2</top><width>34</width><height>34</height><texture>$INFO[Window.Property(kt.dir)]vip_check.png</texture></control>
+            <control type="label"><left>52</left><top>0</top><width>780</width><height>38</height><aligny>center</aligny><font>font13</font><textcolor>FFF3F4F8</textcolor><label>$INFO[Window.Property(kt.b4)]</label></control>
+          </control>
+        </control>
+
+        <!-- coluna do QR Code -->
+        <control type="group">
+          <left>930</left><top>0</top>
+          <visible>!String.IsEmpty(Window.Property(kt.qr))</visible>
+          <control type="image">
+            <left>-10</left><top>86</top><width>450</width><height>450</height>
+            <texture>$INFO[Window.Property(kt.dir)]vip_qr_glow.png</texture>
+            <animation effect="fade" start="45" end="100" time="1600" pulse="true" condition="true">Conditional</animation>
+          </control>
+          <control type="image">
+            <left>50</left><top>146</top><width>330</width><height>330</height>
+            <texture>$INFO[Window.Property(kt.dir)]vip_qr_frame.png</texture>
+          </control>
+          <control type="image">
+            <left>70</left><top>166</top><width>290</width><height>290</height>
+            <texture>$INFO[Window.Property(kt.qr)]</texture>
+            <aspectratio>keep</aspectratio>
+          </control>
+          <control type="label">
+            <left>0</left><top>500</top><width>430</width><height>40</height>
+            <align>center</align><aligny>center</aligny>
+            <font>font13</font><textcolor>FFF4D03F</textcolor>
+            <label>[B]Fale com o suporte[/B]</label>
+          </control>
+          <control type="label">
+            <left>0</left><top>540</top><width>430</width><height>34</height>
+            <align>center</align><aligny>center</aligny>
+            <font>font12</font><textcolor>FFB4BAC9</textcolor>
+            <label>Escaneie o QR Code com a câmera do celular</label>
+          </control>
+        </control>
+        <!-- sem QR: coroa grande -->
+        <control type="image">
+          <left>995</left><top>190</top><width>300</width><height>300</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_crown.png</texture>
+          <aspectratio>keep</aspectratio>
+          <visible>String.IsEmpty(Window.Property(kt.qr))</visible>
+        </control>
+
+        <!-- botoes -->
+        <control type="image">
+          <left>20</left><top>570</top><width>520</width><height>204</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_halo_white.png</texture>
+          <visible>Control.HasFocus(11)</visible>
+        </control>
+        <control type="image">
+          <left>468</left><top>570</top><width>520</width><height>204</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_halo_gold.png</texture>
+          <visible>Control.HasFocus(12)</visible>
+        </control>
+        <control type="button" id="11">
+          <left>70</left><top>626</top><width>396</width><height>84</height>
+          <texturenofocus>$INFO[Window.Property(kt.dir)]vip_btn_back.png</texturenofocus>
+          <texturefocus>$INFO[Window.Property(kt.dir)]vip_btn_back_f.png</texturefocus>
+          <label>$INFO[Window.Property(kt.btn_back)]</label>
+          <font>font13</font>
+          <textcolor>FFE6E8F0</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+          <align>center</align><aligny>center</aligny>
+          <onright>12</onright><onleft>12</onleft><onup>12</onup><ondown>12</ondown>
+        </control>
+        <control type="button" id="12">
+          <left>484</left><top>626</top><width>416</width><height>84</height>
+          <texturenofocus>$INFO[Window.Property(kt.dir)]vip_btn_gold.png</texturenofocus>
+          <texturefocus>$INFO[Window.Property(kt.dir)]vip_btn_gold_f.png</texturefocus>
+          <label>[B]$INFO[Window.Property(kt.btn_collab)][/B]</label>
+          <font>font13</font>
+          <textcolor>FF1A1304</textcolor><focusedcolor>FF000000</focusedcolor>
+          <align>center</align><aligny>center</aligny>
+          <onright>11</onright><onleft>11</onleft><onup>11</onup><ondown>11</ondown>
+        </control>
+      </control>
+
+      <!-- ================= MODO AVISO (notificacao do painel) ================= -->
+      <control type="group">
+        <visible>String.IsEqual(Window.Property(kt.mode),notice)</visible>
+        <control type="image">
+          <left>64</left><top>44</top><width>84</width><height>84</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_bell.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="image">
+          <left>172</left><top>52</top><width>300</width><height>46</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_badge.png</texture>
+        </control>
+        <control type="label">
+          <left>172</left><top>52</top><width>300</width><height>46</height>
+          <align>center</align><aligny>center</aligny><font>font12</font><textcolor>FF1A1304</textcolor>
+          <label>[B]$INFO[Window.Property(kt.badge)][/B]</label>
+        </control>
+        <control type="label">
+          <left>70</left><top>150</top><width>1220</width><height>80</height>
+          <aligny>center</aligny><font>font15_title</font><textcolor>FFFFFFFF</textcolor>
+          <label>[B]$INFO[Window.Property(kt.title)][/B]</label>
+        </control>
+        <control type="image">
+          <left>70</left><top>236</top><width>150</width><height>4</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_btn_gold.png</texture>
+        </control>
+        <control type="textbox">
+          <left>70</left><top>262</top><width>1220</width><height>330</height>
+          <font>font13</font><textcolor>FFD5D9E5</textcolor>
+          <label>$INFO[Window.Property(kt.msg)]</label>
+        </control>
+        <control type="image">
+          <left>412</left><top>570</top><width>520</width><height>204</height>
+          <texture>$INFO[Window.Property(kt.dir)]vip_halo_gold.png</texture>
+        </control>
+        <control type="button" id="13">
+          <left>462</left><top>626</top><width>436</width><height>84</height>
+          <texturenofocus>$INFO[Window.Property(kt.dir)]vip_btn_gold.png</texturenofocus>
+          <texturefocus>$INFO[Window.Property(kt.dir)]vip_btn_gold_f.png</texturefocus>
+          <label>[B]$INFO[Window.Property(kt.btn_ok)][/B]</label>
+          <font>font13</font>
+          <textcolor>FF1A1304</textcolor><focusedcolor>FF000000</focusedcolor>
+          <align>center</align><aligny>center</aligny>
+        </control>
+      </control>
+    </control>
+  </controls>
+</window>
