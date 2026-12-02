@@ -107,9 +107,10 @@
         <setting label="Visualização dos menus" type="lsep"/>
         <setting label="Lista em todos os menus, mesmo com outro modo salvo pelo Kodi" type="lsep"/>
         <setting id="force_list_view" type="bool" label="Forçar modo Lista organizado em todos os menus" default="true"/>
-        <setting id="force_list_all" type="bool" label="Incluir Filmes e Séries (tudo em Lista, sem Pôster/Grade)" default="true" enable="eq(-1,true)"/>
+        <setting id="force_list_all" type="bool" label="Incluir Filmes e Séries (tudo em Lista, sem Pôster/Grade)" default="false" enable="eq(-1,true)"/>
         <setting id="list_view_id" type="number" label="ID do modo Lista da skin (padrão 50)" default="50" enable="eq(-2,true)"/>
         <setting id="poster_view_id" type="number" label="ID do modo Pôster/Grade da skin (padrão 500; Aeon Nox = 51)" default="500"/>
+        <setting id="view_mode_migrated_454" type="bool" label="Migração interna do modo de exibição" default="false" visible="false"/>
     </category>
 
     <category label="Interface IBO Pro">
@@ -122,6 +123,7 @@
         <setting id="ibo_auto" type="bool" label="Abrir a interface IBO Pro ao iniciar o add-on" default="true"/>
         <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="true"/>
         <setting id="ibo_bg_lists" type="bool" label="Widgets da Home do Kodi carregam as listas sozinhos (não recomendado)" default="false"/>
+        <setting id="ibo_news_ticker" type="bool" label="Rodapé de notícias rolando nas telas (desligue em TV Box lenta)" default="true"/>
         <setting type="sep"/>
         <setting label="Reprodução e busca" type="lsep"/>
         <setting id="ibo_live_preview" type="bool" label="Ao vivo: o clique abre a prévia na janela (2º clique = tela cheia)" default="true"/>
@@ -133,6 +135,12 @@
         <setting id="ibo_busy_spinner" type="bool" label="Carregamento com o ícone da skin e mensagem inteligente (no lugar do círculo do Kodi)" default="true"/>
         <setting id="wm_enabled" type="bool" label="Marca d'água KelTec (ícone discreto no canto inferior direito dos vídeos do add-on)" default="true"/>
         <setting id="ibo_ok_as_toast" type="bool" label="Avisos curtos aparecem no topo (sem caixa de diálogo no centro)" default="true"/>
+        <setting type="sep"/>
+        <setting label="Grades, etiquetas e progresso" type="lsep"/>
+        <setting id="ibo_page_size" type="slider" label="Itens por página nas grades (0 = sem paginação; menos = abre mais rápido)" range="0,10,100" option="int" default="50"/>
+        <setting id="ibo_ep_tags" type="bool" label="Mostrar a etiqueta CAP/EP (número do capítulo ou episódio) ao lado da nota" default="true"/>
+        <setting id="ibo_progress_ep" type="bool" label="Barra de progresso mostra o capítulo/episódio em que parou ou viu por último" default="true"/>
+        <setting id="ibo_load_timeout" type="slider" label="Cancelar carregamento que travar após (segundos)" range="20,10,120" option="int" default="50"/>
     </category>
 
     <category label="Desempenho e Aceleração">

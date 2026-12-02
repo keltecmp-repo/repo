@@ -15,7 +15,7 @@
     <control type="group">
       <left>690</left>
       <top>400</top>
-      <visible>String.IsEmpty(Window(Home).Property(ibo.busy.hold))</visible>
+      <visible>String.IsEmpty(Window(Home).Property(ibo.busy.hold)) + String.IsEmpty(Window(Home).Property(ibo.busy.kill))</visible>
       <animation type="WindowOpen" reversible="false">
         <effect type="zoom" start="92" end="100" center="270,140" time="200" tween="back" easing="out"/>
       </animation>

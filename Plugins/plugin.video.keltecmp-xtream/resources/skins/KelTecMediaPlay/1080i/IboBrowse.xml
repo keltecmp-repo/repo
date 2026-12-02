@@ -19,6 +19,26 @@
       <texture>kt_bg.jpg</texture>
       <aspectratio>scale</aspectratio>
     </control>
+    <!-- ibo-fanart-bg: fundo com o fanart do item focado na grade (some se o item nao tiver fanart) -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture background="true">$INFO[Container(301).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>350</fadetime>
+      <visible>String.IsEqual(Window.Property(ibo.layout),grid) + !String.IsEmpty(Container(301).ListItem.Art(fanart))</visible>
+    </control>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>kt_white.png</texture>
+      <colordiffuse>B8000000</colordiffuse>
+      <visible>String.IsEqual(Window.Property(ibo.layout),grid) + !String.IsEmpty(Container(301).ListItem.Art(fanart))</visible>
+    </control>
     <control type="image">
       <left>0</left>
       <top>0</top>
@@ -1357,7 +1377,7 @@
         <onup>101</onup>
         <ondown>301</ondown>
         <onleft>201</onleft>
-        <onright>415</onright>
+        <onright>416</onright>
       </control>
       <control type="label">
         <left>80</left>
@@ -1388,6 +1408,19 @@
         <textcolor>FFDADADA</textcolor>
         <align>left</align>
         <aligny>center</aligny>
+        <visible>String.IsEmpty(Window.Property(ibo.pager))</visible>
+        <label>$INFO[Window.Property(ibo.title)]</label>
+      </control>
+      <control type="label">
+        <left>470</left>
+        <top>120</top>
+        <width>380</width>
+        <height>56</height>
+        <font>font13</font>
+        <textcolor>FFDADADA</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <visible>!String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.title)]</label>
       </control>
       <control type="label">
@@ -1399,7 +1432,33 @@
         <textcolor>FFDADADA</textcolor>
         <align>right</align>
         <aligny>center</aligny>
+        <visible>String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.count)]</label>
+      </control>
+      <control type="label">
+        <left>860</left>
+        <top>120</top>
+        <width>520</width>
+        <height>56</height>
+        <font>font13</font>
+        <textcolor>FFE9E9E9</textcolor>
+        <align>right</align>
+        <aligny>center</aligny>
+        <visible>!String.IsEmpty(Window.Property(ibo.pager))</visible>
+        <label>$INFO[Window.Property(ibo.count)]</label>
+      </control>
+      <!-- paginacao: < Pag. 1 / 2 > (50 itens por pagina) -->
+      <control type="group">
+        <visible>!String.IsEmpty(Window.Property(ibo.pager))</visible>
+        <animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="220"/></animation>
+        <control type="button" id="416"><onclick condition="String.IsEqual(Window.Property(ibo.clk),416a)">SetProperty(ibo.clk,416b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),416a)">SetProperty(ibo.clk,416a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),416a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),416b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><left>1396</left><top>128</top><width>64</width><height>40</height><texturefocus border="8">kt_btn_f.png</texturefocus><texturenofocus border="8">kt_btn.png</texturenofocus><onleft>201</onleft><onright>417</onright><onup>101</onup><ondown>301</ondown></control>
+        <control type="image"><left>1413</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_prev.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(Window.Property(ibo.pgprev))</visible></control>
+        <control type="image"><left>1413</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_prev.png</texture><aspectratio>keep</aspectratio><colordiffuse>55FFFFFF</colordiffuse><visible>String.IsEmpty(Window.Property(ibo.pgprev))</visible></control>
+        <control type="image"><left>1468</left><top>128</top><width>150</width><height>40</height><texture border="18">kt_page.png</texture></control>
+        <control type="label"><left>1468</left><top>128</top><width>150</width><height>40</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[Window.Property(ibo.page)][/B]</label></control>
+        <control type="button" id="417"><onclick condition="String.IsEqual(Window.Property(ibo.clk),417a)">SetProperty(ibo.clk,417b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),417a)">SetProperty(ibo.clk,417a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),417a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),417b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><left>1626</left><top>128</top><width>64</width><height>40</height><texturefocus border="8">kt_btn_f.png</texturefocus><texturenofocus border="8">kt_btn.png</texturenofocus><onleft>416</onleft><onright>415</onright><onup>101</onup><ondown>301</ondown></control>
+        <control type="image"><left>1643</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_next.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(Window.Property(ibo.pgnext))</visible></control>
+        <control type="image"><left>1643</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_next.png</texture><aspectratio>keep</aspectratio><colordiffuse>55FFFFFF</colordiffuse><visible>String.IsEmpty(Window.Property(ibo.pgnext))</visible></control>
       </control>
       <control type="button" id="415"><onclick condition="String.IsEqual(Window.Property(ibo.clk),415a)">SetProperty(ibo.clk,415b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),415a)">SetProperty(ibo.clk,415a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),415a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),415b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>1706</left>
@@ -1408,7 +1467,7 @@
         <height>40</height>
         <texturefocus border="8">kt_btn_f.png</texturefocus>
         <texturenofocus border="8">kt_btn.png</texturenofocus>
-        <onleft>201</onleft>
+        <onleft>417</onleft>
         <onright>413</onright>
         <onup>101</onup>
         <ondown>301</ondown>
@@ -1602,54 +1661,55 @@
 <label>[B]$INFO[ListItem.Property(ibo.tier_t)][/B]</label>
 <visible>!String.IsEmpty(ListItem.Property(ibo.tier))</visible>
 </control>
-          <control type="image">
-            <left>16</left>
-            <top>16</top>
-            <width>84</width>
-            <height>36</height>
-            <texture border="8">kt_badge.png</texture>
-            <visible>!String.IsEmpty(ListItem.Property(ibo.rating))</visible>
-          </control>
-          <control type="label">
-            <left>16</left>
-            <top>16</top>
-            <width>84</width>
-            <height>36</height>
-            <font>font12</font>
-            <textcolor>FFFFFFFF</textcolor>
-            <align>center</align>
-            <aligny>center</aligny>
-            <label>$INFO[ListItem.Property(ibo.rating)]</label>
-            <visible>!String.IsEmpty(ListItem.Property(ibo.rating))</visible>
-          </control>
-<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F21E9E4B</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
-<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>FFE08A00</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible></control>
+          <!-- etiquetas padrao: margem 12, espaco 8. Nota + CAP/EP na 1a linha; descem sob o chip VISTO / EM ANDAMENTO -->
+          <control type="image"><left>12</left><top>16</top><width>78</width><height>32</height><texture border="16">kt_rate.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>23</left><top>23</top><width>18</width><height>18</height><texture>kt_rstar.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>42</left><top>16</top><width>44</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.rating)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>98</left><top>16</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>98</left><top>16</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>12</left><top>16</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>12</left><top>16</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>12</left><top>58</top><width>78</width><height>32</height><texture border="16">kt_rate.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>23</left><top>65</top><width>18</width><height>18</height><texture>kt_rstar.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>42</left><top>58</top><width>44</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.rating)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>98</left><top>58</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>98</left><top>58</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="image"><left>12</left><top>58</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+          <control type="label"><left>12</left><top>58</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F210B981</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
+<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F20E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible></control>
 <control type="label"><left>12</left><top>16</top><width>186</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wst_t)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
-<control type="image"><left>12</left><top>56</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml))</visible></control>
-<control type="label"><left>12</left><top>56</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml))</visible></control>
-<!-- barra de progresso: trilho + preenchimento (EM ANDAMENTO) / barra cheia (VISTO) -->
-<control type="image"><left>8</left><top>302</top><width>241</width><height>6</height><texture>kt_white.png</texture><colordiffuse>B3000000</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
-<control type="image"><left>8</left><top>302</top><width>241</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FF2ECC71</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
-<control type="image"><left>8</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0)</visible></control>
-<control type="image"><left>20</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),5)</visible></control>
-<control type="image"><left>32</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),10)</visible></control>
-<control type="image"><left>44</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),15)</visible></control>
-<control type="image"><left>56</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),20)</visible></control>
-<control type="image"><left>68</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),25)</visible></control>
-<control type="image"><left>80</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),30)</visible></control>
-<control type="image"><left>92</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),35)</visible></control>
-<control type="image"><left>104</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),40)</visible></control>
-<control type="image"><left>116</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),45)</visible></control>
-<control type="image"><left>128</left><top>302</top><width>13</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),50)</visible></control>
-<control type="image"><left>141</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),55)</visible></control>
-<control type="image"><left>153</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),60)</visible></control>
-<control type="image"><left>165</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),65)</visible></control>
-<control type="image"><left>177</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),70)</visible></control>
-<control type="image"><left>189</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),75)</visible></control>
-<control type="image"><left>201</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),80)</visible></control>
-<control type="image"><left>213</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),85)</visible></control>
-<control type="image"><left>225</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),90)</visible></control>
-<control type="image"><left>237</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),95)</visible></control>
+<control type="image"><left>12</left><top>56</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + [String.IsEmpty(ListItem.Property(ibo.wst)) | [String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.ept))]]</visible></control>
+<control type="image"><left>12</left><top>100</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + !String.IsEmpty(ListItem.Property(ibo.wst)) + [!String.IsEmpty(ListItem.Property(ibo.rating)) | !String.IsEmpty(ListItem.Property(ibo.ept))]</visible></control>
+<control type="label"><left>12</left><top>56</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + [String.IsEmpty(ListItem.Property(ibo.wst)) | [String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.ept))]]</visible></control>
+<control type="label"><left>12</left><top>100</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + !String.IsEmpty(ListItem.Property(ibo.wst)) + [!String.IsEmpty(ListItem.Property(ibo.rating)) | !String.IsEmpty(ListItem.Property(ibo.ept))]</visible></control>
+<!-- barra de progresso: trilho + preenchimento arredondado (EM ANDAMENTO) / barra cheia verde (VISTO) + onde parou -->
+<control type="image"><left>8</left><top>244</top><width>241</width><height>64</height><texture>kt_grad_bottom.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst)) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="image"><left>8</left><top>284</top><width>241</width><height>24</height><texture>kt_grad_bottom.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst)) + !String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_ptrack.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_pdone.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>11</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0) + !Integer.IsGreater(ListItem.Property(ibo.wpct),5)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>22</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),5) + !Integer.IsGreater(ListItem.Property(ibo.wpct),10)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>33</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),10) + !Integer.IsGreater(ListItem.Property(ibo.wpct),15)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>43</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),15) + !Integer.IsGreater(ListItem.Property(ibo.wpct),20)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>54</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),20) + !Integer.IsGreater(ListItem.Property(ibo.wpct),25)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>65</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),25) + !Integer.IsGreater(ListItem.Property(ibo.wpct),30)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>76</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),30) + !Integer.IsGreater(ListItem.Property(ibo.wpct),35)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>87</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),35) + !Integer.IsGreater(ListItem.Property(ibo.wpct),40)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>98</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),40) + !Integer.IsGreater(ListItem.Property(ibo.wpct),45)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>108</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),45) + !Integer.IsGreater(ListItem.Property(ibo.wpct),50)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>119</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),50) + !Integer.IsGreater(ListItem.Property(ibo.wpct),55)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>130</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),55) + !Integer.IsGreater(ListItem.Property(ibo.wpct),60)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>141</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),60) + !Integer.IsGreater(ListItem.Property(ibo.wpct),65)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>152</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),65) + !Integer.IsGreater(ListItem.Property(ibo.wpct),70)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>163</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),70) + !Integer.IsGreater(ListItem.Property(ibo.wpct),75)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>174</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),75) + !Integer.IsGreater(ListItem.Property(ibo.wpct),80)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>184</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),80) + !Integer.IsGreater(ListItem.Property(ibo.wpct),85)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>195</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),85) + !Integer.IsGreater(ListItem.Property(ibo.wpct),90)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>206</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),90) + !Integer.IsGreater(ListItem.Property(ibo.wpct),95)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),95) + !Integer.IsGreater(ListItem.Property(ibo.wpct),100)</visible></control>
+<control type="label"><left>18</left><top>274</top><width>158</width><height>24</height><font>font12</font><textcolor>FFFFFFFF</textcolor><shadowcolor>FF000000</shadowcolor><align>left</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wlast)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.wlast)) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="label"><left>177</left><top>274</top><width>54</width><height>24</height><font>font12</font><textcolor>FF7DD3FC</textcolor><shadowcolor>FF000000</shadowcolor><align>right</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wpct)]%[/B]</label><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
           <control type="image">
             <left>205</left>
             <top>16</top>
@@ -1803,54 +1863,55 @@
 <label>[B]$INFO[ListItem.Property(ibo.tier_t)][/B]</label>
 <visible>!String.IsEmpty(ListItem.Property(ibo.tier))</visible>
 </control>
-            <control type="image">
-              <left>16</left>
-              <top>16</top>
-              <width>84</width>
-              <height>36</height>
-              <texture border="8">kt_badge.png</texture>
-              <visible>!String.IsEmpty(ListItem.Property(ibo.rating))</visible>
-            </control>
-            <control type="label">
-              <left>16</left>
-              <top>16</top>
-              <width>84</width>
-              <height>36</height>
-              <font>font12</font>
-              <textcolor>FFFFFFFF</textcolor>
-              <align>center</align>
-              <aligny>center</aligny>
-              <label>$INFO[ListItem.Property(ibo.rating)]</label>
-              <visible>!String.IsEmpty(ListItem.Property(ibo.rating))</visible>
-            </control>
-<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F21E9E4B</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
-<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>FFE08A00</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible></control>
+            <!-- etiquetas padrao: margem 12, espaco 8. Nota + CAP/EP na 1a linha; descem sob o chip VISTO / EM ANDAMENTO -->
+            <control type="image"><left>12</left><top>16</top><width>78</width><height>32</height><texture border="16">kt_rate.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>23</left><top>23</top><width>18</width><height>18</height><texture>kt_rstar.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>42</left><top>16</top><width>44</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.rating)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>98</left><top>16</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>98</left><top>16</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>12</left><top>16</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>12</left><top>16</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>12</left><top>58</top><width>78</width><height>32</height><texture border="16">kt_rate.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>23</left><top>65</top><width>18</width><height>18</height><texture>kt_rstar.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>42</left><top>58</top><width>44</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.rating)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>98</left><top>58</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>98</left><top>58</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + !String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="image"><left>12</left><top>58</top><width>96</width><height>32</height><texture border="16">kt_ep.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+            <control type="label"><left>12</left><top>58</top><width>96</width><height>32</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.ept)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ept)) + String.IsEmpty(ListItem.Property(ibo.rating)) + !String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F210B981</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
+<control type="image"><left>12</left><top>16</top><width>186</width><height>34</height><texture border="12">kt_chip.png</texture><colordiffuse>F20E7490</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible></control>
 <control type="label"><left>12</left><top>16</top><width>186</width><height>34</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wst_t)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
-<control type="image"><left>12</left><top>56</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml))</visible></control>
-<control type="label"><left>12</left><top>56</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml))</visible></control>
-<!-- barra de progresso: trilho + preenchimento (EM ANDAMENTO) / barra cheia (VISTO) -->
-<control type="image"><left>8</left><top>302</top><width>241</width><height>6</height><texture>kt_white.png</texture><colordiffuse>B3000000</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
-<control type="image"><left>8</left><top>302</top><width>241</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FF2ECC71</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
-<control type="image"><left>8</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0)</visible></control>
-<control type="image"><left>20</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),5)</visible></control>
-<control type="image"><left>32</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),10)</visible></control>
-<control type="image"><left>44</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),15)</visible></control>
-<control type="image"><left>56</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),20)</visible></control>
-<control type="image"><left>68</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),25)</visible></control>
-<control type="image"><left>80</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),30)</visible></control>
-<control type="image"><left>92</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),35)</visible></control>
-<control type="image"><left>104</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),40)</visible></control>
-<control type="image"><left>116</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),45)</visible></control>
-<control type="image"><left>128</left><top>302</top><width>13</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),50)</visible></control>
-<control type="image"><left>141</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),55)</visible></control>
-<control type="image"><left>153</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),60)</visible></control>
-<control type="image"><left>165</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),65)</visible></control>
-<control type="image"><left>177</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),70)</visible></control>
-<control type="image"><left>189</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),75)</visible></control>
-<control type="image"><left>201</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),80)</visible></control>
-<control type="image"><left>213</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),85)</visible></control>
-<control type="image"><left>225</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),90)</visible></control>
-<control type="image"><left>237</left><top>302</top><width>12</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFFFA528</colordiffuse><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),95)</visible></control>
+<control type="image"><left>12</left><top>56</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + [String.IsEmpty(ListItem.Property(ibo.wst)) | [String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.ept))]]</visible></control>
+<control type="image"><left>12</left><top>100</top><width>150</width><height>30</height><texture border="12">kt_chip.png</texture><colordiffuse>F2B8860B</colordiffuse><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + !String.IsEmpty(ListItem.Property(ibo.wst)) + [!String.IsEmpty(ListItem.Property(ibo.rating)) | !String.IsEmpty(ListItem.Property(ibo.ept))]</visible></control>
+<control type="label"><left>12</left><top>56</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + [String.IsEmpty(ListItem.Property(ibo.wst)) | [String.IsEmpty(ListItem.Property(ibo.rating)) + String.IsEmpty(ListItem.Property(ibo.ept))]]</visible></control>
+<control type="label"><left>12</left><top>100</top><width>150</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]MINHA LISTA[/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.ml)) + !String.IsEmpty(ListItem.Property(ibo.wst)) + [!String.IsEmpty(ListItem.Property(ibo.rating)) | !String.IsEmpty(ListItem.Property(ibo.ept))]</visible></control>
+<!-- barra de progresso: trilho + preenchimento arredondado (EM ANDAMENTO) / barra cheia verde (VISTO) + onde parou -->
+<control type="image"><left>8</left><top>244</top><width>241</width><height>64</height><texture>kt_grad_bottom.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst)) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="image"><left>8</left><top>284</top><width>241</width><height>24</height><texture>kt_grad_bottom.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst)) + !String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_ptrack.png</texture><visible>!String.IsEmpty(ListItem.Property(ibo.wst))</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_pdone.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>11</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0) + !Integer.IsGreater(ListItem.Property(ibo.wpct),5)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>22</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),5) + !Integer.IsGreater(ListItem.Property(ibo.wpct),10)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>33</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),10) + !Integer.IsGreater(ListItem.Property(ibo.wpct),15)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>43</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),15) + !Integer.IsGreater(ListItem.Property(ibo.wpct),20)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>54</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),20) + !Integer.IsGreater(ListItem.Property(ibo.wpct),25)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>65</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),25) + !Integer.IsGreater(ListItem.Property(ibo.wpct),30)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>76</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),30) + !Integer.IsGreater(ListItem.Property(ibo.wpct),35)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>87</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),35) + !Integer.IsGreater(ListItem.Property(ibo.wpct),40)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>98</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),40) + !Integer.IsGreater(ListItem.Property(ibo.wpct),45)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>108</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),45) + !Integer.IsGreater(ListItem.Property(ibo.wpct),50)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>119</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),50) + !Integer.IsGreater(ListItem.Property(ibo.wpct),55)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>130</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),55) + !Integer.IsGreater(ListItem.Property(ibo.wpct),60)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>141</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),60) + !Integer.IsGreater(ListItem.Property(ibo.wpct),65)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>152</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),65) + !Integer.IsGreater(ListItem.Property(ibo.wpct),70)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>163</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),70) + !Integer.IsGreater(ListItem.Property(ibo.wpct),75)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>174</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),75) + !Integer.IsGreater(ListItem.Property(ibo.wpct),80)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>184</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),80) + !Integer.IsGreater(ListItem.Property(ibo.wpct),85)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>195</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),85) + !Integer.IsGreater(ListItem.Property(ibo.wpct),90)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>206</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),90) + !Integer.IsGreater(ListItem.Property(ibo.wpct),95)</visible></control>
+<control type="image"><left>16</left><top>301</top><width>217</width><height>7</height><texture border="3">kt_pfill.png</texture><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),95) + !Integer.IsGreater(ListItem.Property(ibo.wpct),100)</visible></control>
+<control type="label"><left>18</left><top>274</top><width>158</width><height>24</height><font>font12</font><textcolor>FFFFFFFF</textcolor><shadowcolor>FF000000</shadowcolor><align>left</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wlast)][/B]</label><visible>!String.IsEmpty(ListItem.Property(ibo.wlast)) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
+<control type="label"><left>177</left><top>274</top><width>54</width><height>24</height><font>font12</font><textcolor>FF7DD3FC</textcolor><shadowcolor>FF000000</shadowcolor><align>right</align><aligny>center</aligny><label>[B]$INFO[ListItem.Property(ibo.wpct)]%[/B]</label><visible>String.IsEqual(ListItem.Property(ibo.wst),part) + Integer.IsGreater(ListItem.Property(ibo.wpct),0) + String.IsEmpty(ListItem.Property(ibo.srv))</visible></control>
             <control type="image">
               <left>205</left>
               <top>16</top>
@@ -2007,6 +2068,76 @@
             <scroll>true</scroll>
           </control>
         </control></focusedlayout>
+      </control>
+    </control>
+    <!-- kt-ticker: rodape de noticias (alimentado pelo servico: Window(10000) kt.ticker*) -->
+    <control type="group">
+      <visible>String.IsEqual(Window(10000).Property(kt.ticker.on),1)</visible>
+      <animation type="Visible" reversible="false">
+        <effect type="slide" start="0,34" end="0,0" time="450" tween="cubic" easing="out"/>
+        <effect type="fade" start="0" end="100" time="450"/>
+      </animation>
+      <animation type="Hidden" reversible="false">
+        <effect type="fade" start="100" end="0" time="200"/>
+      </animation>
+      <control type="image">
+        <left>0</left><top>1046</top><width>1920</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
+        <colordiffuse>EB0A0C14</colordiffuse>
+      </control>
+      <control type="image">
+        <left>0</left><top>1046</top><width>1920</width><height>1</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
+        <colordiffuse>99F4D03F</colordiffuse>
+      </control>
+      <control type="image">
+        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_badge.png</texture>
+      </control>
+      <control type="label">
+        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <align>center</align><aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FF1A1304</textcolor>
+        <label>[B]KELTEC NEWS[/B]</label>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>38</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),slow)</visible>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>62</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>!String.IsEqual(Window(10000).Property(kt.ticker.spd),slow) + !String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>100</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
+      </control>
+      <control type="image">
+        <left>250</left><top>1046</top><width>70</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_l.png</texture>
+      </control>
+      <control type="image">
+        <left>1800</left><top>1046</top><width>70</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_r.png</texture>
       </control>
     </control>
   </controls>

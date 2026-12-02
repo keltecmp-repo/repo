@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.4.1"
+       version="4.5.6"
        provider-name="Team KelTec">
 
     <requires>
@@ -73,6 +73,39 @@ O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Fo
         <reuselanguageinvoker>true</reuselanguageinvoker>
 
         <news>
+v4.5.6
+- Mais rapido: as listas do TMDB (Filmes e Series: populares, em cartaz, mais votados e por genero) agora buscam as 3 paginas da API ao mesmo tempo em vez de uma apos a outra, e guardam a pagina pronta por 5 minutos. Abrir a lista e trocar de pagina ficou visivelmente mais rapido; voltar para uma pagina ja vista e instantaneo.
+
+v4.5.5
+- Novelas e Animes (WebTV) agora usam o mesmo paginador superior das Series: botoes Anterior/Proxima e "Pag. N" no topo, sem cartoes de pagina no meio da lista.
+- Contagem da pagina nas Novelas/Animes aparece como faixa de itens (ex.: 41-80 itens), mesmo sem o total de paginas do site.
+- Barra de progresso dos posters redesenhada: preenchimento em degrade teal/azul, trilho mais discreto e chip EM ANDAMENTO em teal; o percentual ficou em azul claro. O visual laranja saiu tambem do marcador de pagina do paginador.
+
+v4.5.4
+- Corrigido: troca de pagina nas grades (Filmes/Series) mostrava a pagina 2 vazia com apenas o cartao "Proxima". O paginador da skin agora usa as paginas do servidor (Pag. 2/2, 51-51 de 51 itens) e os cartoes Anterior/Proxima nao aparecem mais duplicados dentro da lista.
+- Mais rapido: a lista completa da categoria fica em cache curto ao trocar de pagina, sem remontar a categoria a cada clique.
+- Modo de exibicao: Filmes e Series voltam a abrir em Poster/Grade; menus, canais e Novelas/Animes continuam em Modo Lista como antes (migracao automatica e unica).
+- Foco permanece no botao do paginador ao trocar de pagina.
+
+v4.5.3
+- Unificado: main dividido (main.py carregador + lib/main_core.py) mantido junto com todas as melhorias de abertura rapida e as correcoes recentes.
+- Novas opcoes em Interface IBO Pro: itens por pagina, etiqueta CAP/EP, capitulo/episodio na barra de progresso e tempo maximo de carregamento.
+- Barra de progresso redesenhada (trilho arredondado) com o capitulo/episodio em que parou ou viu por ultimo.
+
+v4.5.2
+- Corrigido: etiquetas de nota vazias/sem numero e etiqueta CAP/EP sem texto; nota zerada nao mostra mais etiqueta.
+- Corrigido: etiquetas VISTO / CONTINUAR agora aparecem so no item clicado para reproduzir (nao em todos os servidores/itens repetidos).
+- Corrigido: aviso "Tempo esgotado" aparecendo depois de uma lista carregada.
+- Espacamento padrao das etiquetas do poster (margem 12, espaco 8).
+
+v4.5.1
+- Novo: paginacao de 50 itens por pagina nas grades, com botoes de pagina anterior/proxima (icones novos) e no topo "Pag. 1 / 2" + total de capitulos/episodios.
+- Novo: etiquetas CAP/EP ao lado da nota no poster e novo visual das etiquetas de nota (discreto, combinando com a skin).
+- Corrigido: spinner girando sem parar ao voltar, ir ao Inicio ou parar uma reproducao; o Voltar agora cancela tudo e retorna na hora.
+
+v4.5.0
+- Novo: rodape de noticias rolando discretamente nas telas de navegacao (Home, listas e detalhes), com futebol em destaque, games e noticias, alem de mensagens/novidades do painel.
+
 v4.4.1
 - Novo: lembretes automaticos de vencimento por login (7 dias, 3 dias, no dia, 24h apos; teste) com botao Renovar agora e QR do suporte.
 - Novo: notificacao para login especifico.

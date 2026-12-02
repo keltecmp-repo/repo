@@ -158,9 +158,9 @@
     </control>
     <control type="textbox">
       <left>350</left>
-      <top>300</top>
+      <top>296</top>
       <width>1480</width>
-      <height>130</height>
+      <height>140</height>
       <font>font13</font>
       <textcolor>FFFFFFFF</textcolor>
       <label>$INFO[Window.Property(ibo.plot)]</label>
@@ -168,7 +168,7 @@
     </control>
     <control type="label">
       <left>350</left>
-      <top>436</top>
+      <top>440</top>
       <width>1480</width>
       <height>36</height>
       <font>font12</font>
@@ -180,7 +180,7 @@
     </control>
     <control type="label">
       <left>350</left>
-      <top>470</top>
+      <top>474</top>
       <width>1480</width>
       <height>36</height>
       <font>font12</font>
@@ -423,6 +423,19 @@
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
+            <visible>!String.IsEmpty(ListItem.Property(ibo.plot))</visible>
+          </control>
+          <control type="label">
+            <left>156</left>
+            <top>0</top>
+            <width>1340</width>
+            <height>92</height>
+            <font>font13</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>left</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>String.IsEmpty(ListItem.Property(ibo.plot))</visible>
           </control>
           <control type="label">
             <left>156</left>
@@ -445,6 +458,19 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Property(ibo.runtime)]</label>
+            <visible>!String.IsEmpty(ListItem.Property(ibo.plot))</visible>
+          </control>
+          <control type="label">
+            <left>1560</left>
+            <top>0</top>
+            <width>164</width>
+            <height>92</height>
+            <font>font12</font>
+            <textcolor>FFDADADA</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Property(ibo.runtime)]</label>
+            <visible>String.IsEmpty(ListItem.Property(ibo.plot))</visible>
           </control>
           <control type="image">
             <left>1536</left>
@@ -452,7 +478,7 @@
             <width>188</width>
             <height>34</height>
             <texture border="12">ib1_chip.png</texture>
-            <colordiffuse>F21E9E4B</colordiffuse>
+            <colordiffuse>F210B981</colordiffuse>
             <visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible>
           </control>
           <control type="image">
@@ -461,7 +487,7 @@
             <width>188</width>
             <height>34</height>
             <texture border="12">ib1_chip.png</texture>
-            <colordiffuse>FFE08A00</colordiffuse>
+            <colordiffuse>F20E7490</colordiffuse>
             <visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible>
           </control>
           <control type="label">
@@ -536,6 +562,20 @@
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
             <scroll>true</scroll>
+            <visible>!String.IsEmpty(ListItem.Property(ibo.plot))</visible>
+          </control>
+          <control type="label">
+            <left>156</left>
+            <top>0</top>
+            <width>1340</width>
+            <height>92</height>
+            <font>font13</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>left</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Label]</label>
+            <scroll>true</scroll>
+            <visible>String.IsEmpty(ListItem.Property(ibo.plot))</visible>
           </control>
           <control type="label">
             <left>156</left>
@@ -558,6 +598,19 @@
             <align>right</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Property(ibo.runtime)]</label>
+            <visible>!String.IsEmpty(ListItem.Property(ibo.plot))</visible>
+          </control>
+          <control type="label">
+            <left>1560</left>
+            <top>0</top>
+            <width>164</width>
+            <height>92</height>
+            <font>font12</font>
+            <textcolor>FFDADADA</textcolor>
+            <align>right</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.Property(ibo.runtime)]</label>
+            <visible>String.IsEmpty(ListItem.Property(ibo.plot))</visible>
           </control>
           <control type="image">
             <left>1536</left>
@@ -565,7 +618,7 @@
             <width>188</width>
             <height>34</height>
             <texture border="12">ib1_chip.png</texture>
-            <colordiffuse>F21E9E4B</colordiffuse>
+            <colordiffuse>F210B981</colordiffuse>
             <visible>String.IsEqual(ListItem.Property(ibo.wst),done)</visible>
           </control>
           <control type="image">
@@ -574,7 +627,7 @@
             <width>188</width>
             <height>34</height>
             <texture border="12">ib1_chip.png</texture>
-            <colordiffuse>FFE08A00</colordiffuse>
+            <colordiffuse>F20E7490</colordiffuse>
             <visible>String.IsEqual(ListItem.Property(ibo.wst),part)</visible>
           </control>
           <control type="label">
@@ -638,6 +691,76 @@
         <texture>ib1_ic_reload.png</texture>
         <aspectratio>keep</aspectratio>
         <animation effect="rotate" start="0" end="-360" center="auto" time="1100" loop="true" condition="String.IsEqual(Window.Property(ibo.loading),1)">Conditional</animation>
+      </control>
+    </control>
+    <!-- kt-ticker: rodape de noticias (alimentado pelo servico: Window(10000) kt.ticker*) -->
+    <control type="group">
+      <visible>String.IsEqual(Window(10000).Property(kt.ticker.on),1)</visible>
+      <animation type="Visible" reversible="false">
+        <effect type="slide" start="0,34" end="0,0" time="450" tween="cubic" easing="out"/>
+        <effect type="fade" start="0" end="100" time="450"/>
+      </animation>
+      <animation type="Hidden" reversible="false">
+        <effect type="fade" start="100" end="0" time="200"/>
+      </animation>
+      <control type="image">
+        <left>0</left><top>1046</top><width>1920</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
+        <colordiffuse>EB0A0C14</colordiffuse>
+      </control>
+      <control type="image">
+        <left>0</left><top>1046</top><width>1920</width><height>1</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
+        <colordiffuse>99F4D03F</colordiffuse>
+      </control>
+      <control type="image">
+        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_badge.png</texture>
+      </control>
+      <control type="label">
+        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <align>center</align><aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FF1A1304</textcolor>
+        <label>[B]KELTEC NEWS[/B]</label>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>38</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),slow)</visible>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>62</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>!String.IsEqual(Window(10000).Property(kt.ticker.spd),slow) + !String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
+      </control>
+      <control type="fadelabel">
+        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <aligny>center</aligny>
+        <font>font12</font>
+        <textcolor>FFE6E8F0</textcolor>
+        <scroll>true</scroll><scrollout>true</scrollout><pauseatend>0</pauseatend><resetonlabelchange>false</resetonlabelchange>
+        <scrollspeed>100</scrollspeed>
+        <label>$INFO[Window(10000).Property(kt.ticker)]</label>
+        <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
+      </control>
+      <control type="image">
+        <left>250</left><top>1046</top><width>70</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_l.png</texture>
+      </control>
+      <control type="image">
+        <left>1800</left><top>1046</top><width>70</width><height>34</height>
+        <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_r.png</texture>
       </control>
     </control>
   </controls>
