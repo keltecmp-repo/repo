@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.5.6"
+       version="4.5.8"
        provider-name="Team KelTec">
 
     <requires>
@@ -73,6 +73,16 @@ O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Fo
         <reuselanguageinvoker>true</reuselanguageinvoker>
 
         <news>
+v4.5.8
+- Reproducao mais rapida em TV box: auto-ajuste do cache de video do Kodi 21+ pelo perfil de RAM (restaura ao parar) e troca de canal instantanea (aquece o canal de cima/baixo no proxy, so com tela livre na conta). Ambos desligaveis em Configuracoes > Desempenho e Aceleracao.
+- Configuracoes padrao ajustadas para TV box de 2 GB.
+
+v4.5.7
+- Novo auto update por pasta inteira: compara a versao do GitHub ao abrir o Kodi, a cada minuto em segundo plano e ao navegar no add-on. Se for diferente, baixa a pasta do add-on, apaga o que saiu do GitHub, confere o codigo e instala, sem lista de arquivos no codigo. Login, favoritos e configuracoes sao mantidos.
+- Arquivos novos, editados ou removidos no GitHub sao reconhecidos automaticamente; o codigo novo passa a valer no proximo clique, sem fechar o Kodi.
+- Seguro: se a internet cair, o codigo tiver erro ou algo falhar ao gravar, o add-on atual continua intacto (backup e desfazer automatico).
+- Nova aba Atualizacao nas configuracoes (intervalo, reinstalacao completa, sincronizar agora).
+
 v4.5.6
 - Mais rapido: as listas do TMDB (Filmes e Series: populares, em cartaz, mais votados e por genero) agora buscam as 3 paginas da API ao mesmo tempo em vez de uma apos a outra, e guardam a pagina pronta por 5 minutos. Abrir a lista e trocar de pagina ficou visivelmente mais rapido; voltar para uma pagina ja vista e instantaneo.
 

@@ -92,7 +92,7 @@
         <setting id="menu_show_webtv8" type="bool" label="WebTV 8 (Agenda e Guia)" default="true"/>
         <setting id="menu_show_plutotv" type="bool" label="Pluto TV" default="true"/>
         <setting id="menu_show_webtv9" type="bool" label="Web Novelas" default="true"/>
-        <setting id="webtv9_page_size" type="slider" label="Novelas por página (menos = abre mais rápido)" range="20,10,60" option="int" default="40"/>
+        <setting id="webtv9_page_size" type="slider" label="Novelas por página (menos = abre mais rápido)" range="20,10,60" option="int" default="30"/>
         <setting id="menu_show_webtv10" type="bool" label="Web Animes" default="true"/>
         <setting type="sep"/>
         <setting label="Utilitários" type="lsep"/>
@@ -121,7 +121,7 @@
         <setting type="sep"/>
         <setting label="Inicialização" type="lsep"/>
         <setting id="ibo_auto" type="bool" label="Abrir a interface IBO Pro ao iniciar o add-on" default="true"/>
-        <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="true"/>
+        <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="false"/>
         <setting id="ibo_bg_lists" type="bool" label="Widgets da Home do Kodi carregam as listas sozinhos (não recomendado)" default="false"/>
         <setting id="ibo_news_ticker" type="bool" label="Rodapé de notícias rolando nas telas (desligue em TV Box lenta)" default="true"/>
         <setting type="sep"/>
@@ -137,7 +137,7 @@
         <setting id="ibo_ok_as_toast" type="bool" label="Avisos curtos aparecem no topo (sem caixa de diálogo no centro)" default="true"/>
         <setting type="sep"/>
         <setting label="Grades, etiquetas e progresso" type="lsep"/>
-        <setting id="ibo_page_size" type="slider" label="Itens por página nas grades (0 = sem paginação; menos = abre mais rápido)" range="0,10,100" option="int" default="50"/>
+        <setting id="ibo_page_size" type="slider" label="Itens por página nas grades (0 = sem paginação; menos = abre mais rápido)" range="0,10,100" option="int" default="30"/>
         <setting id="ibo_ep_tags" type="bool" label="Mostrar a etiqueta CAP/EP (número do capítulo ou episódio) ao lado da nota" default="true"/>
         <setting id="ibo_progress_ep" type="bool" label="Barra de progresso mostra o capítulo/episódio em que parou ou viu por último" default="true"/>
         <setting id="ibo_load_timeout" type="slider" label="Cancelar carregamento que travar após (segundos)" range="20,10,120" option="int" default="50"/>
@@ -149,7 +149,7 @@
         <setting type="sep"/>
         <setting label="Acelerador geral" type="lsep"/>
         <setting id="accelerator_enabled" type="bool" label="Ativar acelerador (chave geral: cache de catálogos, pré-aquecimento, IA e índice)" default="true"/>
-        <setting id="catalog_cache_hours" type="slider" label="Validade do cache de catálogos (horas)" range="1,1,24" option="int" default="6" enable="eq(-1,true)"/>
+        <setting id="catalog_cache_hours" type="slider" label="Validade do cache de catálogos (horas)" range="1,1,24" option="int" default="12" enable="eq(-1,true)"/>
         <setting id="vod_cache_minutes" type="slider" label="Reuso de fontes de filme/episódio (minutos, 0 = desliga)" range="0,1,30" option="int" default="10" enable="eq(-2,true)"/>
         <setting id="accel_index_enabled" type="bool" label="Índice de catálogos em SQLite (lê em streaming, quase sem RAM)" default="true" enable="eq(-3,true)"/>
         <setting id="accel_disk_budget_mb" type="slider" label="Limite de disco do índice (MB)" range="60,10,800" option="int" default="250" enable="eq(-4,true)"/>
@@ -166,12 +166,20 @@
         <setting type="sep"/>
         <setting label="Navegação rápida (abrir, voltar e parar o vídeo sem esperar a rede)" type="lsep"/>
         <setting id="nav_fast_mode" type="bool" label="Menus em cache: retorno instantâneo, sem esperar a rede a cada clique" default="true"/>
-        <setting id="nav_update_check_hours" type="slider" label="Checar atualização do add-on a cada (horas)" range="1,1,48" option="int" default="6" enable="eq(-1,true)"/>
+        <setting id="nav_update_check_hours" type="slider" label="Checar atualização do add-on a cada (horas)" range="1,1,48" option="int" default="24" enable="eq(-1,true)"/>
+        <setting type="sep"/>
+        <setting label="Reprodução mais rápida" type="lsep"/>
+        <setting label="Cache de vídeo do Kodi 21+: ajusta sozinho pela RAM do aparelho ao abrir um vídeo e restaura ao parar" type="lsep"/>
+        <setting id="kodi_cache_tuner" type="bool" label="Auto-ajuste do cache de vídeo do Kodi (só Kodi 21 ou mais novo)" default="true"/>
+        <setting label="Canais ao vivo: aquece o canal de cima/baixo (só com 2+ telas livres na conta; 1 tela = não aquece)" type="lsep"/>
+        <setting id="zap_warm_enabled" type="bool" label="Troca de canal instantânea (aquecer canais vizinhos)" default="true"/>
+        <setting label="Ver o que o auto-ajuste e o aquecimento fizeram" type="action"
+                 action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=fastplay_status)"/>
         <setting type="sep"/>
         <setting label="Busca (TMDB/Trakt)" type="lsep"/>
         <setting label="Valores menores deixam a busca mais rápida em TV box com pouca RAM" type="lsep"/>
         <setting id="search_timeout" type="slider" label="Tempo limite por servidor (segundos)" range="2,1,12" option="int" default="5"/>
-        <setting id="search_max_workers" type="slider" label="Servidores consultados ao mesmo tempo" range="1,1,12" option="int" default="6"/>
+        <setting id="search_max_workers" type="slider" label="Servidores consultados ao mesmo tempo" range="1,1,12" option="int" default="3"/>
         <setting type="sep"/>
         <setting label="Diagnóstico e manutenção" type="lsep"/>
         <setting label="Ver status do acelerador (RAM, perfil, índice, pré-carga, IA)" type="action"
@@ -204,7 +212,7 @@
         <setting id="tmdb_enabled" type="bool" label="Habilitar TMDB" default="true"/>
         <setting id="tmdb_api_key" type="text" label="API Key" default="fc168650632c6597038cf7072a7c20da" enable="eq(-1,true)"/>
         <setting id="tmdb_language" type="labelenum" label="Idioma dos metadados (código TMDB)" values="pt-BR|pt-PT|en-US|es-ES|fr-FR" default="pt-BR" enable="eq(-2,true)"/>
-        <setting id="tmdb_cache_days" type="slider" label="Dias de cache do TMDB" range="1,1,30" option="int" default="7" enable="eq(-3,true)"/>
+        <setting id="tmdb_cache_days" type="slider" label="Dias de cache do TMDB" range="1,1,30" option="int" default="14" enable="eq(-3,true)"/>
         <setting id="tmdb_use_fanart" type="bool" label="Usar fanart (imagens de fundo)" default="true" enable="eq(-4,true)"/>
         <setting id="tmdb_use_cast" type="bool" label="Mostrar elenco" default="true" enable="eq(-5,true)"/>
         <setting id="tmdb_use_trailer" type="bool" label="Incluir trailers" default="true" enable="eq(-6,true)"/>
@@ -317,6 +325,25 @@
         <setting label="Atualizar os links agora" type="action"
                  action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=links_reload)"/>
         <setting id="remote_links_url" type="text" label="URL dos links remotos (interno, preenchida pelo painel)" default="" visible="false"/>
+    </category>
+
+    <category label="Atualização">
+        <setting label="Atualização automática pelo GitHub" type="lsep"/>
+        <setting label="Compara a versão do GitHub com a instalada. Se for diferente, baixa a pasta inteira do add-on, remove o que saiu e instala (login, favoritos e configurações são mantidos)." type="lsep"/>
+        <setting id="autoupdate_enabled" type="bool" label="Atualizar automaticamente" default="true"/>
+        <setting id="autoupdate_interval" type="labelenum" label="Verificar nova versão a cada (segundos)" values="30|60|120|300|600" default="60" enable="eq(-1,true)"/>
+        <setting id="autoupdate_deep" type="bool" label="Detectar arquivos editados mesmo sem mudar a versão" default="true" enable="eq(-2,true)"/>
+        <setting id="autoupdate_only_newer" type="bool" label="Instalar somente versões MAIORES (desligado = qualquer versão diferente)" default="false" enable="eq(-3,true)"/>
+        <setting id="autoupdate_progress" type="bool" label="Mostrar barra de progresso em segundo plano" default="true" enable="eq(-4,true)"/>
+        <setting id="autoupdate_restart_service" type="bool" label="Reiniciar o serviço do add-on após atualizar (só com o Kodi ocioso)" default="true" enable="eq(-5,true)"/>
+        <setting id="autoupdate_full" type="bool" label="Reinstalação completa a cada atualização (baixa tudo, mais lento)" default="false" enable="eq(-6,true)"/>
+        <setting type="sep"/>
+        <setting label="Manutenção" type="lsep"/>
+        <setting label="Verificar e sincronizar agora" type="action"
+                 action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=update)"/>
+        <setting label="Forçar reinstalação completa agora (baixa todos os arquivos)" type="action"
+                 action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=update&amp;force=1)"/>
+        <setting id="autoupdate_token" type="text" label="Token do GitHub (opcional, aumenta o limite de consultas)" option="hidden" default=""/>
     </category>
 
     <category label="Avançado">

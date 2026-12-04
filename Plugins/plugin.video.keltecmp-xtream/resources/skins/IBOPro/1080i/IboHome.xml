@@ -105,7 +105,7 @@
         <height>40</height>
         <texturefocus border="14">ibo_tile_f.png</texturefocus>
         <texturenofocus border="14">ibo_chip_dark.png</texturenofocus>
-        <onleft>2003</onleft>
+        <onleft>2016</onleft>
         <onright>2014</onright>
         <onup>2015</onup>
         <ondown>2003</ondown>
@@ -128,6 +128,42 @@
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.theme_t)]</label>
+      </control>
+    </control>
+    <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>1204</left>
+      <top>130</top>
+      <animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" condition="Control.HasFocus(2016)">Conditional</animation>
+      <control type="button" id="2016"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2016a)">SetProperty(ibo.clk,2016b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2016a)">SetProperty(ibo.clk,2016a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>150</width>
+        <height>40</height>
+        <texturefocus border="14">ibo_tile_f.png</texturefocus>
+        <texturenofocus border="14">ibo_chip_dark.png</texturenofocus>
+        <onleft>2016</onleft>
+        <onright>2015</onright>
+        <onup>2016</onup>
+        <ondown>2003</ondown>
+      </control>
+      <control type="image">
+        <left>15</left>
+        <top>9</top>
+        <width>22</width>
+        <height>22</height>
+        <texture>ibo_ic_stats.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>46</left>
+        <top>0</top>
+        <width>94</width>
+        <height>40</height>
+        <font>font12</font>
+        <textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_stats)]</label>
       </control>
     </control>
     <control type="group"><width>324</width><height>40</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
