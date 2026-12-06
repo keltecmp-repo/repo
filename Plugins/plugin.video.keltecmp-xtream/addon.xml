@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.5.8"
+       version="4.5.9"
        provider-name="Team KelTec">
 
     <requires>
@@ -76,6 +76,8 @@ O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Fo
 v4.5.8
 - Reproducao mais rapida em TV box: auto-ajuste do cache de video do Kodi 21+ pelo perfil de RAM (restaura ao parar) e troca de canal instantanea (aquece o canal de cima/baixo no proxy, so com tela livre na conta). Ambos desligaveis em Configuracoes > Desempenho e Aceleracao.
 - Configuracoes padrao ajustadas para TV box de 2 GB.
+- Acelerador: corrigido o indice de catalogos que nao era gravado nos servidores grandes (erro do json no Kodi 21), servidores que recusam (404/403) deixam de ser repetidos a cada busca, e a 1a busca tem teto de espera enquanto os lentos terminam de indexar em segundo plano.
+- Busca/TMDB: corrigido o servidor sumir da lista quando o titulo no catalogo traz o ano (ex.: "Filme (2026)"). Todos os servidores Free 1-3 e VIP 1-10 sao consultados em ordem, com nova tentativa nos lentos, e nenhum servidor e descartado pelo filtro.
 
 v4.5.7
 - Novo auto update por pasta inteira: compara a versao do GitHub ao abrir o Kodi, a cada minuto em segundo plano e ao navegar no add-on. Se for diferente, baixa a pasta do add-on, apaga o que saiu do GitHub, confere o codigo e instala, sem lista de arquivos no codigo. Login, favoritos e configuracoes sao mantidos.
