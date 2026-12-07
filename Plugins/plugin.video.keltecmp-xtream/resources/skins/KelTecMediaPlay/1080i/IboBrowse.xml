@@ -58,7 +58,7 @@
     <control type="button" id="101"><onclick condition="String.IsEqual(Window.Property(ibo.clk),101a)">SetProperty(ibo.clk,101b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),101a)">SetProperty(ibo.clk,101a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),101a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),101b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>122</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>101</onleft>
@@ -67,45 +67,46 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="label">
       <left>122</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),live)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="label">
       <left>122</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),live)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="image">
-      <left>148</left>
+      <left>142</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),live)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="102"><onclick condition="String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>254</left>
+      <left>242</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>101</onleft>
@@ -114,45 +115,46 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.vod),1)</visible>
     </control>
     <control type="label">
-      <left>254</left>
+      <left>242</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_movies)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),vod)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),vod) + !String.IsEqual(Window.Property(ibo.hide.vod),1)</visible>
     </control>
     <control type="label">
-      <left>254</left>
+      <left>242</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_movies)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),vod)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),vod) + !String.IsEqual(Window.Property(ibo.hide.vod),1)</visible>
     </control>
     <control type="image">
-      <left>280</left>
+      <left>262</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),vod)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),vod) + !String.IsEqual(Window.Property(ibo.hide.vod),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="103"><onclick condition="String.IsEqual(Window.Property(ibo.clk),103a)">SetProperty(ibo.clk,103b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),103a)">SetProperty(ibo.clk,103a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),103a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),103b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>386</left>
+      <left>362</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>102</onleft>
@@ -161,45 +163,46 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.series),1)</visible>
     </control>
     <control type="label">
-      <left>386</left>
+      <left>362</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_series)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),series)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),series) + !String.IsEqual(Window.Property(ibo.hide.series),1)</visible>
     </control>
     <control type="label">
-      <left>386</left>
+      <left>362</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_series)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),series)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),series) + !String.IsEqual(Window.Property(ibo.hide.series),1)</visible>
     </control>
     <control type="image">
-      <left>412</left>
+      <left>382</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),series)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),series) + !String.IsEqual(Window.Property(ibo.hide.series),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="105"><onclick condition="String.IsEqual(Window.Property(ibo.clk),105a)">SetProperty(ibo.clk,105b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),105a)">SetProperty(ibo.clk,105a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),105a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),105b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>518</left>
+      <left>482</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>103</onleft>
@@ -208,45 +211,46 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible>
     </control>
     <control type="label">
-      <left>518</left>
+      <left>482</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_webtv)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),webtv)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),webtv) + !String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible>
     </control>
     <control type="label">
-      <left>518</left>
+      <left>482</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_webtv)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),webtv)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),webtv) + !String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible>
     </control>
     <control type="image">
-      <left>544</left>
+      <left>502</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),webtv)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),webtv) + !String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="106"><onclick condition="String.IsEqual(Window.Property(ibo.clk),106a)">SetProperty(ibo.clk,106b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),106a)">SetProperty(ibo.clk,106a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),106a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),106b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>650</left>
+      <left>602</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>105</onleft>
@@ -255,45 +259,46 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible>
     </control>
     <control type="label">
-      <left>650</left>
+      <left>602</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_novelas)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),novelas)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),novelas) + !String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible>
     </control>
     <control type="label">
-      <left>650</left>
+      <left>602</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_novelas)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),novelas)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),novelas) + !String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible>
     </control>
     <control type="image">
-      <left>676</left>
+      <left>622</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),novelas)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),novelas) + !String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="107"><onclick condition="String.IsEqual(Window.Property(ibo.clk),107a)">SetProperty(ibo.clk,107b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),107a)">SetProperty(ibo.clk,107a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),107a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),107b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>782</left>
+      <left>722</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>106</onleft>
@@ -302,139 +307,190 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.animes),1)</visible>
     </control>
     <control type="label">
-      <left>782</left>
+      <left>722</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_animes)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),animes)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),animes) + !String.IsEqual(Window.Property(ibo.hide.animes),1)</visible>
     </control>
     <control type="label">
-      <left>782</left>
+      <left>722</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_animes)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),animes)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),animes) + !String.IsEqual(Window.Property(ibo.hide.animes),1)</visible>
     </control>
     <control type="image">
-      <left>808</left>
+      <left>742</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),animes)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),animes) + !String.IsEqual(Window.Property(ibo.hide.animes),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="108"><onclick condition="String.IsEqual(Window.Property(ibo.clk),108a)">SetProperty(ibo.clk,108b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),108a)">SetProperty(ibo.clk,108a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),108a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),108b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>914</left>
+      <left>842</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>107</onleft>
-      <onright>109</onright>
+      <onright>112</onright>
       <onup>108</onup>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible>
     </control>
     <control type="label">
-      <left>914</left>
+      <left>842</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_tmdb)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),tmdb)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),tmdb) + !String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible>
     </control>
     <control type="label">
-      <left>914</left>
+      <left>842</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_tmdb)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),tmdb)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),tmdb) + !String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible>
     </control>
     <control type="image">
-      <left>940</left>
+      <left>862</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),tmdb)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),tmdb) + !String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
-    <control type="button" id="109"><onclick condition="String.IsEqual(Window.Property(ibo.clk),109a)">SetProperty(ibo.clk,109b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),109a)">SetProperty(ibo.clk,109a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),109a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),109b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>1046</left>
+    <control type="button" id="112"><onclick condition="String.IsEqual(Window.Property(ibo.clk),112a)">SetProperty(ibo.clk,112b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),112a)">SetProperty(ibo.clk,112a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),112a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),112b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>962</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>108</onleft>
+      <onright>109</onright>
+      <onup>112</onup>
+      <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
+      <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
+      <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible>
+    </control>
+    <control type="label">
+      <left>962</left>
+      <top>22</top>
+      <width>116</width>
+      <height>56</height>
+      <font>font13</font>
+      <textcolor>FFDADADA</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.t_trakt)]</label>
+      <visible>!String.IsEqual(Window.Property(ibo.section),trakt) + !String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible>
+    </control>
+    <control type="label">
+      <left>962</left>
+      <top>22</top>
+      <width>116</width>
+      <height>56</height>
+      <font>font13</font>
+      <textcolor>FFFFEB3B</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.t_trakt)]</label>
+      <visible>String.IsEqual(Window.Property(ibo.section),trakt) + !String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible>
+    </control>
+    <control type="image">
+      <left>982</left>
+      <top>80</top>
+      <width>76</width>
+      <height>4</height>
+      <texture>kt_white.png</texture>
+      <colordiffuse>FFFFEB3B</colordiffuse>
+      <visible>String.IsEqual(Window.Property(ibo.section),trakt) + !String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible>
+      <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
+    </control>
+    <control type="button" id="109"><onclick condition="String.IsEqual(Window.Property(ibo.clk),109a)">SetProperty(ibo.clk,109b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),109a)">SetProperty(ibo.clk,109a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),109a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),109b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>1082</left>
+      <top>22</top>
+      <width>116</width>
+      <height>56</height>
+      <texturefocus border="8">kt_ring_y.png</texturefocus>
+      <onleft>112</onleft>
       <onright>104</onright>
       <onup>109</onup>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.fav),1)</visible>
     </control>
     <control type="label">
-      <left>1046</left>
+      <left>1082</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_favs)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),fav)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),fav) + !String.IsEqual(Window.Property(ibo.hide.fav),1)</visible>
     </control>
     <control type="label">
-      <left>1046</left>
+      <left>1082</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_favs)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),fav)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),fav) + !String.IsEqual(Window.Property(ibo.hide.fav),1)</visible>
     </control>
     <control type="image">
-      <left>1072</left>
+      <left>1102</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),fav)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),fav) + !String.IsEqual(Window.Property(ibo.hide.fav),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="104"><onclick condition="String.IsEqual(Window.Property(ibo.clk),104a)">SetProperty(ibo.clk,104b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),104a)">SetProperty(ibo.clk,104a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),104a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),104b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
-      <left>1178</left>
+      <left>1202</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <texturefocus border="8">kt_ring_y.png</texturefocus>
       <onleft>109</onleft>
@@ -445,9 +501,9 @@
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
     </control>
     <control type="label">
-      <left>1178</left>
+      <left>1202</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
@@ -457,9 +513,9 @@
       <visible>!String.IsEqual(Window.Property(ibo.section),home)</visible>
     </control>
     <control type="label">
-      <left>1178</left>
+      <left>1202</left>
       <top>22</top>
-      <width>128</width>
+      <width>116</width>
       <height>56</height>
       <font>font13</font>
       <textcolor>FFFFEB3B</textcolor>
@@ -469,7 +525,7 @@
       <visible>String.IsEqual(Window.Property(ibo.section),home)</visible>
     </control>
     <control type="image">
-      <left>1204</left>
+      <left>1222</left>
       <top>80</top>
       <width>76</width>
       <height>4</height>

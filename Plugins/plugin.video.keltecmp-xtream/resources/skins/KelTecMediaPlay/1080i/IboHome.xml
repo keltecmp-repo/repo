@@ -96,6 +96,7 @@
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.sec_watch)]</label>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.hdr_watch),1)</visible>
     </control>
     <control type="label">
       <left>516</left>
@@ -107,6 +108,7 @@
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.sec_explore)]</label>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.hdr_explore),1)</visible>
     </control>
     <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2014b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>1500</left>
@@ -165,6 +167,44 @@
         <label>$INFO[Window.Property(ibo.par_t)]</label>
       </control>
     </control>
+    <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2018a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2018b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>1500</left>
+      <top>276</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="200" time="300"/>
+      </animation>
+      <control type="button" id="2018"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2018a)">SetProperty(ibo.clk,2018b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2018a)">SetProperty(ibo.clk,2018a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>324</width>
+        <height>40</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_chip_dark.png</texturenofocus>
+        <onleft>2016</onleft>
+        <onright>2018</onright>
+        <onup>2015</onup>
+        <ondown>2018</ondown>
+      </control>
+      <control type="image">
+        <left>14</left>
+        <top>6</top>
+        <width>28</width>
+        <height>28</height>
+        <texture>kt_ic_search.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>54</left>
+        <top>0</top>
+        <width>260</width>
+        <height>40</height>
+        <font>font12</font>
+        <textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_search)]</label>
+      </control>
+    </control>
     <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2015a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2015b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>1500</left>
       <top>210</top>
@@ -179,7 +219,7 @@
         <onleft>2016</onleft>
         <onright>2015</onright>
         <onup>2014</onup>
-        <ondown>2015</ondown>
+        <ondown>2018</ondown>
       </control>
       <control type="image">
         <left>15</left>
@@ -201,7 +241,8 @@
         <label>$INFO[Window.Property(ibo.theme_t)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.live),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2001b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>70</left>
       <top>276</top>
       <animation type="WindowOpen" reversible="false">
@@ -252,7 +293,8 @@
         <label>$INFO[Window.Property(ibo.t_live_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.vod),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2002b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>70</left>
       <top>382</top>
       <animation type="WindowOpen" reversible="false">
@@ -303,7 +345,8 @@
         <label>$INFO[Window.Property(ibo.t_movies_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.series),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2003b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>70</left>
       <top>488</top>
       <animation type="WindowOpen" reversible="false">
@@ -354,7 +397,8 @@
         <label>$INFO[Window.Property(ibo.t_series_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2009b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>70</left>
       <top>594</top>
       <animation type="WindowOpen" reversible="false">
@@ -405,7 +449,8 @@
         <label>$INFO[Window.Property(ibo.t_webtv_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2011b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>510</left>
       <top>276</top>
       <animation type="WindowOpen" reversible="false">
@@ -456,7 +501,8 @@
         <label>$INFO[Window.Property(ibo.t_novelas_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.animes),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2012b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>510</left>
       <top>382</top>
       <animation type="WindowOpen" reversible="false">
@@ -472,7 +518,7 @@
         <texturefocus border="14">kt_tile_f.png</texturefocus>
         <texturenofocus border="14">kt_tile.png</texturenofocus>
         <onleft>2002</onleft>
-        <onright>2012</onright>
+        <onright>2017</onright>
         <onup>2011</onup>
         <ondown>2010</ondown>
       </control>
@@ -507,7 +553,8 @@
         <label>$INFO[Window.Property(ibo.t_animes_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2010b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>510</left>
       <top>488</top>
       <animation type="WindowOpen" reversible="false">
@@ -558,7 +605,8 @@
         <label>$INFO[Window.Property(ibo.t_tmdb_sub)]</label>
       </control>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.fav),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2013b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
       <left>510</left>
       <top>594</top>
       <animation type="WindowOpen" reversible="false">
@@ -618,9 +666,11 @@
       <textcolor>FFF0CA4C</textcolor>
       <align>left</align>
       <aligny>center</aligny>
-      <label>$INFO[Window.Property(ibo.sec_profile)]</label>
+      <label>$INFO[Window.Property(ibo.sec_extras)]</label>
+    <visible>!String.IsEqual(Window.Property(ibo.hide.hdr_extras),1)</visible>
     </control>
-    <control type="group"><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="270" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="270" time="140" tween="quadratic" easing="inout"/></animation>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.stats),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="270" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2016b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="270" time="140" tween="quadratic" easing="inout"/></animation>
       <left>950</left>
       <top>276</top>
       <animation type="WindowOpen" reversible="false">
@@ -636,9 +686,9 @@
         <texturefocus border="14">kt_tile_f.png</texturefocus>
         <texturenofocus border="14">kt_tile.png</texturenofocus>
         <onleft>2011</onleft>
-        <onright>2016</onright>
+        <onright>2018</onright>
         <onup>2014</onup>
-        <ondown>2016</ondown>
+        <ondown>2017</ondown>
       </control>
       <control type="image">
         <left>22</left>
@@ -669,6 +719,58 @@
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.t_stats_sub)]</label>
+      </control>
+    </control>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2017a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="300" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2017b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="300" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>950</left>
+      <top>382</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="300" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="300" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2017)">Conditional</animation>
+      <control type="button" id="2017"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2017a)">SetProperty(ibo.clk,2017b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2017a)">SetProperty(ibo.clk,2017a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2012</onleft>
+        <onright>2017</onright>
+        <onup>2016</onup>
+        <ondown>2017</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_trakt.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_trakt)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_trakt_sub)]</label>
       </control>
     </control>
     <control type="label">
