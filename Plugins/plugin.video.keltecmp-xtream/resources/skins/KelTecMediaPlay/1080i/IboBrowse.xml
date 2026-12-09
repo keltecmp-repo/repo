@@ -75,7 +75,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
@@ -87,7 +87,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
@@ -95,11 +95,11 @@
     </control>
     <control type="image">
       <left>142</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),live) | String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -123,7 +123,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_movies)]</label>
@@ -135,7 +135,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_movies)]</label>
@@ -143,11 +143,11 @@
     </control>
     <control type="image">
       <left>262</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),vod) + !String.IsEqual(Window.Property(ibo.hide.vod),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -171,7 +171,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_series)]</label>
@@ -183,7 +183,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_series)]</label>
@@ -191,11 +191,11 @@
     </control>
     <control type="image">
       <left>382</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),series) + !String.IsEqual(Window.Property(ibo.hide.series),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -219,7 +219,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_webtv)]</label>
@@ -231,7 +231,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_webtv)]</label>
@@ -239,11 +239,11 @@
     </control>
     <control type="image">
       <left>502</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),webtv) + !String.IsEqual(Window.Property(ibo.hide.webtv),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -267,7 +267,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_novelas)]</label>
@@ -279,7 +279,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_novelas)]</label>
@@ -287,11 +287,11 @@
     </control>
     <control type="image">
       <left>622</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),novelas) + !String.IsEqual(Window.Property(ibo.hide.novelas),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -315,7 +315,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_animes)]</label>
@@ -327,7 +327,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_animes)]</label>
@@ -335,11 +335,11 @@
     </control>
     <control type="image">
       <left>742</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),animes) + !String.IsEqual(Window.Property(ibo.hide.animes),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -363,7 +363,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_tmdb)]</label>
@@ -375,7 +375,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_tmdb)]</label>
@@ -383,11 +383,11 @@
     </control>
     <control type="image">
       <left>862</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),tmdb) + !String.IsEqual(Window.Property(ibo.hide.tmdb),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -411,7 +411,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_trakt)]</label>
@@ -423,7 +423,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_trakt)]</label>
@@ -431,11 +431,11 @@
     </control>
     <control type="image">
       <left>982</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),trakt) + !String.IsEqual(Window.Property(ibo.hide.trakt),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -459,7 +459,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_favs)]</label>
@@ -471,7 +471,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_favs)]</label>
@@ -479,11 +479,11 @@
     </control>
     <control type="image">
       <left>1102</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),fav) + !String.IsEqual(Window.Property(ibo.hide.fav),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -506,7 +506,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFDADADA</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_home)]</label>
@@ -518,7 +518,7 @@
       <width>116</width>
       <height>56</height>
       <font>font13</font>
-      <textcolor>FFFFEB3B</textcolor>
+      <textcolor>FFF4D03F</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_home)]</label>
@@ -526,11 +526,11 @@
     </control>
     <control type="image">
       <left>1222</left>
-      <top>80</top>
+      <top>74</top>
       <width>76</width>
-      <height>4</height>
-      <texture>kt_white.png</texture>
-      <colordiffuse>FFFFEB3B</colordiffuse>
+      <height>10</height>
+      <texture>kt_underline.png</texture>
+      <colordiffuse>FFF4D03F</colordiffuse>
       <visible>String.IsEqual(Window.Property(ibo.section),home)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
@@ -634,7 +634,7 @@
       <left>60</left>
       <top>122</top>
       <width>520</width>
-      <height>930</height>
+      <height>924</height>
       <orientation>vertical</orientation>
       <scrolltime>150</scrolltime>
       <onup>101</onup>
@@ -667,7 +667,7 @@
             <width>370</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -694,6 +694,7 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(200)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(200)</visible></control>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -711,7 +712,7 @@
             <textcolor>FFFFFFFF</textcolor>
             <align>left</align>
             <aligny>center</aligny>
-            <label>$INFO[ListItem.Label]</label>
+            <label>[B]$INFO[ListItem.Label][/B]</label>
             <scroll>true</scroll>
             <visible>Control.HasFocus(200)</visible>
           </control>
@@ -733,7 +734,7 @@
             <width>370</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -756,7 +757,7 @@
       <left>596</left>
       <top>122</top>
       <width>640</width>
-      <height>930</height>
+      <height>924</height>
       <orientation>vertical</orientation>
       <scrolltime>150</scrolltime>
       <onup>101</onup>
@@ -771,6 +772,8 @@
             <height>63</height>
             <texture border="8">kt_card.png</texture>
           </control>
+          <control type="image"><left>10</left><top>14</top><width>60</width><height>35</height><texture border="8">kt_chip_num.png</texture></control>
+          <control type="image"><left>80</left><top>7</top><width>68</width><height>49</height><texture border="8">kt_chip_num.png</texture></control>
           <control type="label">
             <left>4</left>
             <top>0</top>
@@ -808,7 +811,7 @@
             <width>410</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -833,6 +836,7 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(300)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(300)</visible></control>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -841,6 +845,8 @@
             <texture border="8">kt_card.png</texture>
             <visible>!Control.HasFocus(300)</visible>
           </control>
+          <control type="image"><left>10</left><top>14</top><width>60</width><height>35</height><texture border="8">kt_chip_num.png</texture></control>
+          <control type="image"><left>80</left><top>7</top><width>68</width><height>49</height><texture border="8">kt_chip_num.png</texture></control>
           <control type="label">
             <left>4</left>
             <top>0</top>
@@ -879,7 +885,7 @@
             <width>410</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -910,7 +916,7 @@
       <left>60</left>
       <top>122</top>
       <width>262</width>
-      <height>930</height>
+      <height>924</height>
       <orientation>vertical</orientation>
       <scrolltime>150</scrolltime>
       <onup>101</onup>
@@ -943,7 +949,7 @@
             <width>214</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -959,6 +965,7 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(190)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(190)</visible></control>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -976,7 +983,7 @@
             <textcolor>FFFFFFFF</textcolor>
             <align>left</align>
             <aligny>center</aligny>
-            <label>$INFO[ListItem.Label]</label>
+            <label>[B]$INFO[ListItem.Label][/B]</label>
             <scroll>true</scroll>
             <visible>Control.HasFocus(190)</visible>
           </control>
@@ -998,7 +1005,7 @@
             <width>214</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -1010,7 +1017,7 @@
       <left>338</left>
       <top>122</top>
       <width>384</width>
-      <height>930</height>
+      <height>924</height>
       <orientation>vertical</orientation>
       <scrolltime>150</scrolltime>
       <onup>101</onup>
@@ -1043,7 +1050,7 @@
             <width>234</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -1070,6 +1077,7 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(195)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(195)</visible></control>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -1087,7 +1095,7 @@
             <textcolor>FFFFFFFF</textcolor>
             <align>left</align>
             <aligny>center</aligny>
-            <label>$INFO[ListItem.Label]</label>
+            <label>[B]$INFO[ListItem.Label][/B]</label>
             <scroll>true</scroll>
             <visible>Control.HasFocus(195)</visible>
           </control>
@@ -1109,7 +1117,7 @@
             <width>234</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -1132,7 +1140,7 @@
       <left>738</left>
       <top>122</top>
       <width>498</width>
-      <height>930</height>
+      <height>924</height>
       <orientation>vertical</orientation>
       <scrolltime>150</scrolltime>
       <onup>101</onup>
@@ -1147,6 +1155,8 @@
             <height>63</height>
             <texture border="8">kt_card.png</texture>
           </control>
+          <control type="image"><left>10</left><top>14</top><width>60</width><height>35</height><texture border="8">kt_chip_num.png</texture></control>
+          <control type="image"><left>80</left><top>7</top><width>68</width><height>49</height><texture border="8">kt_chip_num.png</texture></control>
           <control type="label">
             <left>4</left>
             <top>0</top>
@@ -1184,7 +1194,7 @@
             <width>340</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -1209,6 +1219,7 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(305)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(305)</visible></control>
           <control type="image">
             <left>0</left>
             <top>0</top>
@@ -1217,6 +1228,8 @@
             <texture border="8">kt_card.png</texture>
             <visible>!Control.HasFocus(305)</visible>
           </control>
+          <control type="image"><left>10</left><top>14</top><width>60</width><height>35</height><texture border="8">kt_chip_num.png</texture></control>
+          <control type="image"><left>80</left><top>7</top><width>68</width><height>49</height><texture border="8">kt_chip_num.png</texture></control>
           <control type="label">
             <left>4</left>
             <top>0</top>
@@ -1255,7 +1268,7 @@
             <width>340</width>
             <height>63</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -1276,7 +1289,7 @@
     </control>
     <control type="group">
       <left>1256</left>
-      <top>122</top>
+      <top>194</top>
       <visible>String.IsEqual(Window.Property(ibo.layout),live) | String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
       <animation type="Visible" reversible="false">
         <effect type="fade" start="0" end="100" time="240"/>
@@ -1286,7 +1299,7 @@
         <left>0</left>
         <top>0</top>
         <width>604</width>
-        <height>930</height>
+        <height>836</height>
         <texture border="10">kt_panel.png</texture>
       </control>
       <control type="image">
@@ -1305,6 +1318,8 @@
         <height>322</height>
         <visible>Player.HasVideo</visible>
       </control>
+      <control type="image"><left>12</left><top>12</top><width>580</width><height>330</height><texture border="12">kt_frame.png</texture></control>
+      <control type="group"><left>30</left><top>30</top><visible>Player.HasVideo</visible><control type="image"><left>0</left><top>0</top><width>150</width><height>30</height><texture border="8">kt_chip_num.png</texture></control><control type="image"><left>12</left><top>9</top><width>12</width><height>12</height><texture>kt_dot.png</texture><colordiffuse>FFE53935</colordiffuse><animation type="Conditional" condition="true" pulse="true"><effect type="fade" start="100" end="30" time="900"/></animation></control><control type="label"><left>30</left><top>0</top><width>116</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>[B]AO VIVO[/B]</label></control></control>
       <!-- PiP: OK no video = tela cheia; X = parar. Selecionavel pelo controle remoto. -->
       <control type="button" id="419">
         <left>16</left>
@@ -1348,7 +1363,7 @@
         <textcolor>FFFFFFFF</textcolor>
         <align>left</align>
         <aligny>center</aligny>
-        <label>$INFO[Container(300).ListItem.Label]</label>
+        <label>[B]$INFO[Container(300).ListItem.Label][/B]</label>
         <scroll>true</scroll>
         <visible>String.IsEqual(Window.Property(ibo.layout),live)</visible>
       </control>
@@ -1361,7 +1376,7 @@
         <textcolor>FFFFFFFF</textcolor>
         <align>left</align>
         <aligny>center</aligny>
-        <label>$INFO[Container(305).ListItem.Label]</label>
+        <label>[B]$INFO[Container(305).ListItem.Label][/B]</label>
         <scroll>true</scroll>
         <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
       </control>
@@ -1371,36 +1386,50 @@
         <width>564</width>
         <height>36</height>
         <font>font12</font>
-        <textcolor>FFDADADA</textcolor>
+        <textcolor>FFF4D03F</textcolor>
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.cat)]</label>
       </control>
+      <!-- barra de progresso do programa atual (ibo.epgp: 10..100, de 10 em 10, vindo do EPG) -->
+      <control type="group"><visible>String.IsEqual(Window.Property(ibo.layout),live) + !String.IsEmpty(Container(300).ListItem.Property(ibo.epgp))</visible>
+        <control type="image"><left>20</left><top>446</top><width>564</width><height>6</height><texture>kt_white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+        <control type="image"><left>20</left><top>446</top><width>56.4</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),10)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>112.8</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),20)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>169.2</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),30)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>225.6</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),40)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>282</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),50)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>338.4</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),60)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>394.8</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),70)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>451.2</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),80)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>507.6</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),90)</visible></control>
+        <control type="image"><left>20</left><top>446</top><width>564</width><height>6</height><texture>kt_white.png</texture><colordiffuse>FFF4D03F</colordiffuse><visible>String.IsEqual(Container(300).ListItem.Property(ibo.epgp),100)</visible></control>
+      </control>
       <control type="textbox">
         <left>20</left>
-        <top>452</top>
+        <top>466</top>
         <width>564</width>
-        <height>330</height>
+        <height>276</height>
         <font>font12</font>
-        <textcolor>FFFFFFFF</textcolor>
+        <textcolor>FFC9CCD4</textcolor>
         <label>$INFO[Container(300).ListItem.Property(ibo.plot)]</label>
         <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
         <visible>String.IsEqual(Window.Property(ibo.layout),live)</visible>
       </control>
       <control type="textbox">
         <left>20</left>
-        <top>452</top>
+        <top>466</top>
         <width>564</width>
-        <height>330</height>
+        <height>276</height>
         <font>font12</font>
-        <textcolor>FFFFFFFF</textcolor>
+        <textcolor>FFC9CCD4</textcolor>
         <label>$INFO[Container(305).ListItem.Property(ibo.plot)]</label>
         <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
         <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
       </control>
       <control type="button" id="411"><onclick condition="String.IsEqual(Window.Property(ibo.clk),411a)">SetProperty(ibo.clk,411b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),411a)">SetProperty(ibo.clk,411a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),411a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),411b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>16</left>
-        <top>830</top>
+        <top>750</top>
         <width>184</width>
         <height>70</height>
         <texturefocus border="8">kt_btn_f.png</texturefocus>
@@ -1410,15 +1439,17 @@
         <onright>412</onright>
         <onup>419</onup>
         <ondown>411</ondown>
-        <label>$INFO[Window.Property(ibo.t_fullscreen)]</label>
+        <label></label>
       <font>font13</font>
       <textcolor>FFFFFFFF</textcolor>
       <align>center</align>
       <aligny>center</aligny>
     </control>
+      <control type="image"><left>30</left><top>774</top><width>26</width><height>26</height><texture>kt_ic_full.png</texture><colordiffuse>FFF4D03F</colordiffuse><aspectratio>keep</aspectratio></control>
+      <control type="label"><left>56</left><top>750</top><width>138</width><height>70</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.t_fullscreen)]</label></control>
       <control type="button" id="412"><onclick condition="String.IsEqual(Window.Property(ibo.clk),412a)">SetProperty(ibo.clk,412b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),412a)">SetProperty(ibo.clk,412a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),412a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),412b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>210</left>
-        <top>830</top>
+        <top>750</top>
         <width>184</width>
         <height>70</height>
         <texturefocus border="8">kt_btn_f.png</texturefocus>
@@ -1427,15 +1458,17 @@
         <onright>414</onright>
         <onup>412</onup>
         <ondown>412</ondown>
-        <label>$INFO[Window.Property(ibo.t_reload)]</label>
+        <label></label>
       <font>font13</font>
       <textcolor>FFFFFFFF</textcolor>
       <align>center</align>
       <aligny>center</aligny>
     </control>
+      <control type="image"><left>224</left><top>774</top><width>26</width><height>26</height><texture>kt_ic_reload1.png</texture><aspectratio>keep</aspectratio></control>
+      <control type="label"><left>250</left><top>750</top><width>138</width><height>70</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.t_reload)]</label></control>
       <control type="button" id="414"><onclick condition="String.IsEqual(Window.Property(ibo.clk),414a)">SetProperty(ibo.clk,414b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),414a)">SetProperty(ibo.clk,414a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),414a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),414b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>404</left>
-        <top>830</top>
+        <top>750</top>
         <width>184</width>
         <height>70</height>
         <texturefocus border="8">kt_btn_f.png</texturefocus>
@@ -1444,12 +1477,14 @@
         <onright>418</onright>
         <onup>414</onup>
         <ondown>414</ondown>
-        <label>$INFO[Window.Property(ibo.t_fav)]</label>
+        <label></label>
         <font>font13</font>
         <textcolor>FFFFFFFF</textcolor>
         <align>center</align>
         <aligny>center</aligny>
       </control>
+      <control type="image"><left>418</left><top>774</top><width>26</width><height>26</height><texture>kt_ic_heart.png</texture><aspectratio>keep</aspectratio></control>
+      <control type="label"><left>444</left><top>750</top><width>138</width><height>70</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.t_fav)]</label></control>
     </control>
     <control type="group">
       <left>0</left>
@@ -1548,8 +1583,8 @@
         <control type="button" id="416"><onclick condition="String.IsEqual(Window.Property(ibo.clk),416a)">SetProperty(ibo.clk,416b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),416a)">SetProperty(ibo.clk,416a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),416a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),416b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><left>1396</left><top>128</top><width>64</width><height>40</height><texturefocus border="8">kt_btn_f.png</texturefocus><texturenofocus border="8">kt_btn.png</texturenofocus><onleft>201</onleft><onright>417</onright><onup>101</onup><ondown>301</ondown></control>
         <control type="image"><left>1413</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_prev.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(Window.Property(ibo.pgprev))</visible></control>
         <control type="image"><left>1413</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_prev.png</texture><aspectratio>keep</aspectratio><colordiffuse>55FFFFFF</colordiffuse><visible>String.IsEmpty(Window.Property(ibo.pgprev))</visible></control>
-        <control type="image"><left>1468</left><top>128</top><width>150</width><height>40</height><texture border="18">kt_page.png</texture></control>
-        <control type="label"><left>1468</left><top>128</top><width>150</width><height>40</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>[B]$INFO[Window.Property(ibo.page)][/B]</label></control>
+        <control type="image"><left>1464</left><top>128</top><width>158</width><height>40</height><texture border="18">kt_page.png</texture></control>
+        <control type="label"><left>1464</left><top>128</top><width>158</width><height>40</height><font>font12</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.page)]</label></control>
         <control type="button" id="417"><onclick condition="String.IsEqual(Window.Property(ibo.clk),417a)">SetProperty(ibo.clk,417b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),417a)">SetProperty(ibo.clk,417a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),417a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),417b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><left>1626</left><top>128</top><width>64</width><height>40</height><texturefocus border="8">kt_btn_f.png</texturefocus><texturenofocus border="8">kt_btn.png</texturenofocus><onleft>416</onleft><onright>415</onright><onup>101</onup><ondown>301</ondown></control>
         <control type="image"><left>1643</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_next.png</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(Window.Property(ibo.pgnext))</visible></control>
         <control type="image"><left>1643</left><top>133</top><width>30</width><height>30</height><texture>kt_ic_pg_next.png</texture><aspectratio>keep</aspectratio><colordiffuse>55FFFFFF</colordiffuse><visible>String.IsEmpty(Window.Property(ibo.pgnext))</visible></control>
@@ -2024,6 +2059,8 @@
               <visible>Control.HasFocus(301)</visible>
             </control>
           </control>
+        
+          <control type="image"><left>3</left><top>3</top><width>251</width><height>366</height><texture border="12">kt_frame.png</texture><visible>Control.HasFocus(301)</visible></control>
         </control></focusedlayout>
       </control>
     </control>
@@ -2031,29 +2068,29 @@
     <control type="group">
       <visible>String.IsEqual(Window.Property(ibo.layout),grid) + Player.HasVideo</visible>
       <control type="image">
-        <left>1496</left><top>740</top><width>384</width><height>240</height>
+        <left>1576</left><top>806</top><width>328</width><height>230</height>
         <texture border="10">kt_card.png</texture>
       </control>
       <control type="videowindow" id="420">
-        <left>1506</left><top>750</top><width>364</width><height>204</height>
+        <left>1586</left><top>816</top><width>308</width><height>173</height>
       </control>
       <control type="button" id="421">
-        <left>1506</left><top>750</top><width>364</width><height>204</height>
+        <left>1586</left><top>816</top><width>308</width><height>173</height>
         <label></label>
         <onclick>Action(FullScreen)</onclick>
         <onup>111</onup>
-        <ondown>421</ondown>
+        <ondown>422</ondown>
         <onleft>301</onleft>
         <onright>422</onright>
       </control>
       <control type="group">
         <visible>Control.HasFocus(421)</visible>
         <control type="image">
-          <left>1512</left><top>914</top><width>190</width><height>32</height>
+          <left>1594</left><top>948</top><width>168</width><height>28</height>
           <texture border="12">kt_pill_f.png</texture>
         </control>
         <control type="label">
-          <left>1518</left><top>914</top><width>178</width><height>32</height>
+          <left>1598</left><top>948</top><width>160</width><height>28</height>
           <font>font12</font>
           <textcolor>FF212121</textcolor>
           <align>center</align>
@@ -2062,11 +2099,11 @@
         </control>
       </control>
       <control type="button" id="422">
-        <left>1826</left><top>756</top><width>40</width><height>40</height>
+        <left>1850</left><top>824</top><width>32</width><height>32</height>
         <texturefocus border="6">kt_btn_f.png</texturefocus>
         <texturenofocus border="6">kt_btn.png</texturenofocus>
         <label>[B]X[/B]</label>
-        <font>font13</font>
+        <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <align>center</align>
         <aligny>center</aligny>
@@ -2077,7 +2114,7 @@
         <ondown>422</ondown>
       </control>
       <control type="label">
-        <left>1508</left><top>956</top><width>364</width><height>22</height>
+        <left>1590</left><top>992</top><width>300</width><height>32</height>
         <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <align>center</align>
@@ -2208,13 +2245,14 @@
             <texture border="8">kt_card_f.png</texture>
             <visible>Control.HasFocus(202)</visible>
           </control>
+          <control type="image"><left>2</left><top>11</top><width>5</width><height>41</height><texture border="2">kt_focus_bar.png</texture><visible>Control.HasFocus(202)</visible></control>
           <control type="label">
             <left>16</left>
             <top>0</top>
             <width>388</width>
             <height>62</height>
             <font>font13</font>
-            <textcolor>FFFFEB3B</textcolor>
+            <textcolor>FFF4D03F</textcolor>
             <align>left</align>
             <aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
@@ -2227,35 +2265,35 @@
     <control type="group">
       <visible>String.IsEqual(Window(10000).Property(kt.ticker.on),1)</visible>
       <animation type="Visible" reversible="false">
-        <effect type="slide" start="0,34" end="0,0" time="450" tween="cubic" easing="out"/>
+        <effect type="slide" start="0,30" end="0,0" time="450" tween="cubic" easing="out"/>
         <effect type="fade" start="0" end="100" time="450"/>
       </animation>
       <animation type="Hidden" reversible="false">
         <effect type="fade" start="100" end="0" time="200"/>
       </animation>
       <control type="image">
-        <left>0</left><top>1046</top><width>1920</width><height>34</height>
+        <left>0</left><top>1050</top><width>1920</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
-        <colordiffuse>EB0A0C14</colordiffuse>
+        <colordiffuse>D40A0C14</colordiffuse>
       </control>
       <control type="image">
-        <left>0</left><top>1046</top><width>1920</width><height>1</height>
+        <left>0</left><top>1050</top><width>1920</width><height>1</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
         <colordiffuse>99F4D03F</colordiffuse>
       </control>
       <control type="image">
-        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <left>40</left><top>1053</top><width>196</width><height>24</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_badge.png</texture>
       </control>
       <control type="label">
-        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <left>40</left><top>1053</top><width>196</width><height>24</height>
         <align>center</align><aligny>center</aligny>
         <font>font12</font>
         <textcolor>FF1A1304</textcolor>
         <label>[B]KELTEC NEWS[/B]</label>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -2265,7 +2303,7 @@
         <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),slow)</visible>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -2275,7 +2313,7 @@
         <visible>!String.IsEqual(Window(10000).Property(kt.ticker.spd),slow) + !String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -2285,11 +2323,11 @@
         <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
       </control>
       <control type="image">
-        <left>250</left><top>1046</top><width>70</width><height>34</height>
+        <left>250</left><top>1050</top><width>70</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_l.png</texture>
       </control>
       <control type="image">
-        <left>1800</left><top>1046</top><width>70</width><height>34</height>
+        <left>1800</left><top>1050</top><width>70</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_r.png</texture>
       </control>
     </control>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.7.0"
+       version="4.7.1"
        provider-name="Team KelTec">
 
     <requires>
@@ -73,6 +73,11 @@ O autor nÃ£o possui vÃ­nculo ou afiliaÃ§Ã£o com o Kodi, a Team Kodi ou a
         <reuselanguageinvoker>true</reuselanguageinvoker>
 
         <news>
+v4.6.20 (revisão: guardião nas WebTV, motores HLS/TS/TD e PiP)
+- Guardião da TV ao vivo agora vale também para WebTV 1 a 8: o canal é registrado ao abrir e, se congelar ou cair, é reaberto sozinho (com a mesma sessão do proxy, sem voltar no tempo).
+- PiP corrigido: o mini player flutuante da grade ficou compacto, com fundo opaco e o título dentro do cartão (não cobre mais o cabeçalho, os pôsteres vizinhos nem o rodapé). OK abre a tela cheia; X encerra o canal. O painel do canal ao vivo desceu para baixo do cabeçalho.
+- Motores revisados: HLS retry, HLS bridge, TS Downloader e Autostream testados de ponta a ponta (playlist, TS direto e troca automática). Corrigida a sessão do proxy que podia ficar presa no reinício do serviço e no fechamento de um canal.
+- Reprodução: sem rewind/repique no ao vivo e reconexão do guardião sincronizada com o add-on.
 v4.6.20
 - WebTV (fonte Web1/api_vod) travava no meio do canal: esse canal tocava pelo /hlsretry, que apenas repassava a playlist do CDN e mandava o player buscar os segmentos direto no servidor. Quando o CDN reiniciava o encoder (a sequencia pulava e vinha marcador DISCONTINUITY), o inputstream.adaptive parava de pedir segmentos e so ficava o audio fora de sincronia - a imagem congelava. O WebTV passou a usar a mesma sessao HLS ao vivo que os canais da lista principal (/hlsproxy?live=1): no fixo do CDN, segmentos entregues por indice (/hlsseg), DISCONTINUITY/PROGRAM-DATE-TIME removidos e PTS emendado. A fonte que entrega a playlist com nome disfarcado (error.txt) agora e reconhecida como playlist.
 - Play do WebTV mais estavel: folga de 16 s no inputstream.adaptive (nao pede segmento que ainda nao existe) e audio persistente entre janelas.

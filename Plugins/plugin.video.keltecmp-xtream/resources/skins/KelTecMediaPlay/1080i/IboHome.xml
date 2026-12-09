@@ -1072,35 +1072,35 @@
     <control type="group">
       <visible>String.IsEqual(Window(10000).Property(kt.ticker.on),1)</visible>
       <animation type="Visible" reversible="false">
-        <effect type="slide" start="0,34" end="0,0" time="450" tween="cubic" easing="out"/>
+        <effect type="slide" start="0,30" end="0,0" time="450" tween="cubic" easing="out"/>
         <effect type="fade" start="0" end="100" time="450"/>
       </animation>
       <animation type="Hidden" reversible="false">
         <effect type="fade" start="100" end="0" time="200"/>
       </animation>
       <control type="image">
-        <left>0</left><top>1046</top><width>1920</width><height>34</height>
+        <left>0</left><top>1050</top><width>1920</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
-        <colordiffuse>EB0A0C14</colordiffuse>
+        <colordiffuse>D40A0C14</colordiffuse>
       </control>
       <control type="image">
-        <left>0</left><top>1046</top><width>1920</width><height>1</height>
+        <left>0</left><top>1050</top><width>1920</width><height>1</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_white.png</texture>
         <colordiffuse>99F4D03F</colordiffuse>
       </control>
       <control type="image">
-        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <left>40</left><top>1053</top><width>196</width><height>24</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_badge.png</texture>
       </control>
       <control type="label">
-        <left>40</left><top>1050</top><width>196</width><height>26</height>
+        <left>40</left><top>1053</top><width>196</width><height>24</height>
         <align>center</align><aligny>center</aligny>
         <font>font12</font>
         <textcolor>FF1A1304</textcolor>
         <label>[B]KELTEC NEWS[/B]</label>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -1110,7 +1110,7 @@
         <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),slow)</visible>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -1120,7 +1120,7 @@
         <visible>!String.IsEqual(Window(10000).Property(kt.ticker.spd),slow) + !String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
       </control>
       <control type="fadelabel">
-        <left>256</left><top>1046</top><width>1604</width><height>34</height>
+        <left>256</left><top>1050</top><width>1604</width><height>30</height>
         <aligny>center</aligny>
         <font>font12</font>
         <textcolor>FFE6E8F0</textcolor>
@@ -1130,11 +1130,11 @@
         <visible>String.IsEqual(Window(10000).Property(kt.ticker.spd),fast)</visible>
       </control>
       <control type="image">
-        <left>250</left><top>1046</top><width>70</width><height>34</height>
+        <left>250</left><top>1050</top><width>70</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_l.png</texture>
       </control>
       <control type="image">
-        <left>1800</left><top>1046</top><width>70</width><height>34</height>
+        <left>1800</left><top>1050</top><width>70</width><height>30</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_r.png</texture>
       </control>
     </control>
