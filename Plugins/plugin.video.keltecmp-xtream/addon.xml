@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.6.1"
+       version="4.7.0"
        provider-name="Team KelTec">
 
     <requires>
@@ -10,17 +10,17 @@
         <import addon="inputstream.adaptive" version="2.6.0"/>
     </requires>
 
-    <!-- Plugin principal (precisa ser o PRIMEIRO ponto de extensão: o Kodi classifica o add-on por ele) -->
+    <!-- Plugin principal (precisa ser o PRIMEIRO ponto de extensÃ£o: o Kodi classifica o add-on por ele) -->
     <extension point="xbmc.python.pluginsource"
                library="main.py">
         <provides>video</provides>
     </extension>
 
-    <!-- Serviço de atualização -->
+    <!-- ServiÃ§o de atualizaÃ§Ã£o -->
     <extension point="xbmc.service"
                library="service_refresh.py"/>
 
-    <!-- Repositório KelTec -->
+    <!-- RepositÃ³rio KelTec -->
     <extension point="xbmc.addon.repository"
                name="KelTecMP Repo">
         <dir>
@@ -31,12 +31,12 @@
         </dir>
     </extension>
 
-    <!-- Informações do Add-on -->
+    <!-- InformaÃ§Ãµes do Add-on -->
     <extension point="xbmc.addon.metadata">
 
         <summary lang="en_GB">KelTec Media Play Xtream - TV, Movies, Series, EPG and Global Search.</summary>
 
-        <summary lang="pt_BR">KelTec Media Play Xtream - TV, filmes, séries, EPG e busca global.</summary>
+        <summary lang="pt_BR">KelTec Media Play Xtream - TV, filmes, sÃ©ries, EPG e busca global.</summary>
 
         <description lang="en_GB">
 [COLOR orange][B]KelTec Media Play[/B][/COLOR]
@@ -52,9 +52,9 @@ NOTE: The add-on creator does not host media content. The add-on organizes and i
 [COLOR darkorange][B]KelTec Media Play[/B][/COLOR]
 
 [COLOR silver]
-O add-on oferece acesso a links organizados de TV, filmes, séries e entretenimento online.
+O add-on oferece acesso a links organizados de TV, filmes, sÃ©ries e entretenimento online.
 
-OBS.: O criador deste add-on não hospeda conteúdos de mídia. O add-on organiza e indexa links provenientes de fontes externas.
+OBS.: O criador deste add-on nÃ£o hospeda conteÃºdos de mÃ­dia. O add-on organiza e indexa links provenientes de fontes externas.
 [/COLOR]
         </description>
 
@@ -66,13 +66,137 @@ The author is not affiliated with Kodi, Team Kodi or the XBMC Foundation. This i
 [COLOR darkgrey][B]KelTec Media Play[/B][/COLOR]
 
 [COLOR crimson]
-O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Foundation. Este é um projeto independente e sem fins lucrativos. O add-on não hospeda arquivos de mídia nem possui afiliação com provedores de conteúdo.
+O autor nÃ£o possui vÃ­nculo ou afiliaÃ§Ã£o com o Kodi, a Team Kodi ou a XBMC Foundation. Este Ã© um projeto independente e sem fins lucrativos. O add-on nÃ£o hospeda arquivos de mÃ­dia nem possui afiliaÃ§Ã£o com provedores de conteÃºdo.
 [/COLOR]
         </disclaimer>
 
         <reuselanguageinvoker>true</reuselanguageinvoker>
 
         <news>
+v4.6.20
+- WebTV (fonte Web1/api_vod) travava no meio do canal: esse canal tocava pelo /hlsretry, que apenas repassava a playlist do CDN e mandava o player buscar os segmentos direto no servidor. Quando o CDN reiniciava o encoder (a sequencia pulava e vinha marcador DISCONTINUITY), o inputstream.adaptive parava de pedir segmentos e so ficava o audio fora de sincronia - a imagem congelava. O WebTV passou a usar a mesma sessao HLS ao vivo que os canais da lista principal (/hlsproxy?live=1): no fixo do CDN, segmentos entregues por indice (/hlsseg), DISCONTINUITY/PROGRAM-DATE-TIME removidos e PTS emendado. A fonte que entrega a playlist com nome disfarcado (error.txt) agora e reconhecida como playlist.
+- Play do WebTV mais estavel: folga de 16 s no inputstream.adaptive (nao pede segmento que ainda nao existe) e audio persistente entre janelas.
+- Titulos longos no topo das grades nao invadem mais a contagem nem os botoes de pagina: o titulo tem largura propria e rola dentro dela.
+- Ajustes > Interface IBO Pro: rotulos encurtados; o interruptor (switch) nao fica mais sobreposto ao texto.
+
+v4.6.19
+- Travamento de ~20 s no play: o spinner da skin (o vigia que fecha o carregamento quando o video comeca) consultava a interface a cada 0,12 s para saber se ja havia midia aberta. Essa consulta caia justo no instante em que o Kodi abre o video e segura o bloqueio da interface: o interpretador Python inteiro parava - e o proxy local, que entrega o video, ficava sem responder. O Kodi so abria depois do timeout do curl (20 s). O vigia agora nao consulta a interface enquanto o add-on avisa que um video vai abrir: usa isPlayingVideo e os eventos do player, que nao usam esse bloqueio.
+- O aviso de abertura agora e dado em qualquer reproducao (filme, serie, canal ao vivo e WebTV), no exato instante em que a URL e entregue ao Kodi; o servico e os lembretes ficam quietos ate o video comecar. Assim o proxy responde na hora ao Stat do Kodi e o video abre sem tela parada, mesmo em fontes que demoram a entregar o manifesto.
+
+v4.6.18
+- Tela travada no play e no stop: causa encontrada. Enquanto o Kodi abre ou fecha um video ele segura o bloqueio da interface; qualquer consulta do servico a interface (a cada 0,5 s) travava o interpretador Python inteiro - e o proxy, que roda dentro dele, parava de responder. O Kodi entao esperava o timeout do curl (20 s no play e 20 s x 3 no stop). O servico agora nao consulta a interface durante o video, nem nos segundos seguintes ao stop, nem enquanto o add-on avisa que um video vai abrir (isPlaying nao usa esse bloqueio).
+- Play quase instantaneo: o manifesto HLS agora e pre-carregado pelo add-on antes de entregar a URL ao Kodi. A espera do servidor (que nesse painel chega a 4-12 s) acontece na janela de carregamento do add-on, com animacao; o Kodi abre o video na hora, sem a tela parada.
+- A playlist montada fica pronta em cache para o pedido que o Kodi faz logo em seguida: filmes e series nao pedem o manifesto de novo ao servidor.
+- Stop rapido: um vigia percebe o fim da reproducao no instante em que o player fecha e derruba as conexoes de midia do proxy. Antes o Kodi podia ficar 20-60 s em "waiting for threads to exit" (tela travada) esperando o timeout do curl.
+- Proxy mais resistente: se o Windows recusar a criacao da thread de atendimento, a requisicao (inclusive o HEAD/Stat que o Kodi faz antes de tocar) e respondida na hora, sem esperar timeout.
+- Diagnostico no log: registra quando o HEAD/Stat demora e quando o interpretador Python fica parado (STALL), para identificar travadas causadas por outros add-ons.
+
+v4.6.17
+- Busca do botao BUSCAR (Trakt/TMDB) agora SEMPRE abre a pagina de resultados: a procura nos servidores pode levar mais de 50 segundos (servidores lentos), e a tela desistia antes de o resultado chegar, jogando a lista fora. As buscas passaram a ter limite proprio (95 s) e, se ainda estiverem rodando, ganham uma prorrogacao em vez de perder o resultado. Era isso que fazia "as vezes nao abrir nada e so aparecer no segundo clique".
+- Aviso "Ainda buscando nos servidores..." enquanto a busca longa continua, no lugar de encerrar a tela.
+
+v4.6.16
+- Ficha do TMDB/Trakt sem os caracteres que viravam quadradinho: as estrelas da nota sairam do texto (a nota aparece uma unica vez, com o icone da skin) e titulo, sinopse, genero, elenco e direcao passam por uma limpeza de emojis, simbolos e espacos exÃ³ticos que a fonte do Kodi nao desenha.
+- Titulo e ficha com acentuacao correta (Lancamento, Genero, Direcao, Estudio, Duracao) e separadores simples entre os campos.
+- Busca do TMDB/Trakt mais confiavel: o clique/Voltar dado na ficha nao vaza mais para a grade. Antes, as vezes a tela voltava para o item aberto (ou para o botao Buscar) e so o segundo clique mostrava os resultados; agora os resultados da busca aparecem sozinhos.
+
+v4.6.15
+- Trakt e TMDB: clicar em um filme ou serie agora abre a FICHA primeiro (capa e fundo em HD, sinopse, data de lancamento, duracao, nota, genero e elenco). So ao clicar em BUSCAR o titulo e procurado nos servidores; nada mais sai tocando direto.
+- Tecla "i": abre a mesma ficha do item que esta em foco na grade, sem precisar entrar nele.
+- Trakt com a mesma paginacao do TMDB: os botoes Anterior/Proxima da skin IBO trocam de pagina no lugar, com 30 itens por pagina.
+- TMDB, Novelas e Animes com 30 itens por pagina (antes 50): listas mais leves e abertura mais rapida.
+
+v4.6.14
+- Motor ao vivo automatico: o add-on tenta HLS PRIMEIRO em qualquer formato (URL original e variante .m3u8 do mesmo canal), com a previa do manifesto repetida antes de desistir. So se o HLS nao abrir ele cai no /autostream, que continua fazendo HLS Bridge -> TS Downloader e volta a tentar HLS depois. Nada de ficar preso em um motor ruim.
+- HLS Bridge com colchao: em vez de colar no ultimo segmento e ficar sem dados entre um e outro (o que gerava "timeout waiting for buffer" e "stream stalled" no Kodi), o bridge comeca alguns segmentos atras do ao vivo (usa o buffer configurado em Player e EPG) e entrega a fila em sequencia.
+- Failover mais rapido: se o HLS Bridge passar o limite (relativo ao target duration) sem entregar segmento real, ele devolve na hora para o TS Downloader em vez de esperar 30 s.
+- Guardiao em sincronia com quedas reais: erro de reproducao (rede/CDN caiu) agenda a reconexao automatica com backoff. Se o HLS nao voltar depois da primeira retentativa, o guardiao troca sozinho para a rota alternativa (autostream/TS) gravada pelo add-on. Stop, X e Voltar continuam sendo parada do usuario e nunca reabrem o canal.
+- PiP com controle remoto: na Home o video do mini PiP e selecionavel (OK abre a tela cheia) e tem um X para parar sem abrir a tela cheia. No Browse o preview ao vivo/WebTV e a janela flutuante da grade ganharam o mesmo X (e OK = tela cheia).
+
+v4.6.13
+- Corrigida a raiz do congelamento do HLS depois de ~1 minuto (tela parada com o download/audio seguindo e "large audio sync error" no log): o CDN do painel as vezes troca de servidor a cada requisicao. O proxy criava DUAS sessoes para o mesmo canal, cada uma com uma numeracao de sequencia/linha do tempo diferente, e o player pulava entre elas. Agora cada canal fica preso a UM servidor (um manifesto, uma linha do tempo) ate ele cair de verdade.
+- O proxy nao troca mais a janela do manifesto para um servidor atrasado: isso era o "rebobinamento" (o canal voltava ~1 min ou mais). Se a origem reiniciar o encoder, a linha do tempo e emendada sem salto de PTS.
+- Guardiao da TV ao vivo mais forte: alem de detectar quando o proxy para de entregar dados, agora detecta VIDEO CONGELADO (tela parada com o player tocando) e reabre o canal. Vale para HLS (adaptativo) e para TS.
+- Na reabertura o proxy nao devolve mais 404 nos primeiros segmentos, entao o canal pega a imagem mais rapido.
+
+v4.6.12
+- O player HLS (inputstream.adaptive) volta a ser o padrao da TV ao vivo, como voce pediu.
+- O replay que apareceu com o PiP foi corrigido na raiz: quando o player pedia um segmento que ainda nao estava no manifesto, o proxy entregava o segmento mais ANTIGO da lista (ate ~1 minuto de conteudo velho). Isso tambem explica o audio/video saindo ~70 s de sincronia. Agora o proxy espera o manifesto avancar e nunca entrega segmento anterior ao que ja mandou ao player.
+- O motor TS continua disponivel: em Player e EPG, desligue "Ao vivo: HLS adaptativo (recomendado)" para usar o TS.
+- PiP e o "continuar tocando ao Voltar" seguem como estavam; quem quiser o comportamento antigo (parar ao sair) desliga em Interface IBO Pro.
+
+v4.6.11
+- TV ao vivo volta a usar o motor TS (fluxo continuo com relogio corrigido no proxy). O HLS adaptativo, que ficou como padrao desde a 4.6.5, voltou a rebobinar/travar sozinho em canais reais (o video voltava um trecho, parava e retomava atrasado, chegando a ~1 min de atraso). Agora ele e opcional.
+- Corrigido no modo HLS um pedido de segmento que ainda nao existe cair no segmento mais ANTIGO da lista: isso entregava ~1 minuto de conteudo velho no meio do canal (o "replay").
+- O proxy nao entrega mais segmento anterior ao que ja mandou para o player: se o player pedir um trecho atrasado, ele pula para o live edge em vez de repetir.
+- Ao vivo continua com o buffer de TS configuravel (6 s por padrao) e o Voltar/Home continua sem parar o canal (mini PiP no tema KelTec).
+- Nova opcao em Player e EPG: "Ao vivo: HLS adaptativo (experimental)". Desligada = TS estavel (recomendado). Ligue so se quiser testar o adaptativo.
+
+v4.6.10
+- Voltar/Home nao param mais o canal: a reproducao continua em segundo plano e so o Stop (ou a tecla X) encerra.
+- Corrigido o travamento do Kodi ao voltar para a tela inicial com um canal tocando. O add-on parava o player ao fechar a tela, o guardiao via aquilo como queda e reabria o canal no meio da navegacao. Agora player fechado = parada do usuario, sempre.
+- Mini PiP no tema KelTec: a tela inicial do add-on mostra o canal numa janelinha enquanto voce navega (na area livre do layout).
+- Opcao em Interface IBO Pro: "Manter o canal tocando ao Voltar/navegar" (ligada por padrao). Desligue para o comportamento antigo em aparelhos lentos.
+- O guardiao continua protegendo canal CONGELADO com o player aberto, mas nunca reabre depois de Stop/X/Voltar.
+
+v4.6.9
+- Canais que so tem fluxo TS (sem playlist HLS) voltaram a tocar. O proxy fechava a conexao com o servidor antes de ler o video, entao o canal abria e ficava sem imagem. Corrigido.
+- Novo buffer para canais TS (Ajustes > Player e EPG): o proxy junta alguns segundos antes de comecar e entrega de uma vez, absorvendo oscilacoes da origem. Padrao 6 s; 0 desliga.
+- Troca para TS mais rapida: uma previa curta do manifesto decide o modo, em vez de esperar o bridge HLS falhar por ate 30 s.
+- Canais HLS nao mudam: continuam com o buffer por segmento e sem atraso extra no inicio.
+
+v4.6.8
+- Canal fora do ar nao trava mais o Kodi. Antes, o guardiao reabria o player varias vezes e cada abertura ficava ~1 minuto esperando o servidor (tela preta/ocupado). Agora ele pergunta ao proxy se a ORIGEM responde (manifesto e ultimo segmento) antes de abrir qualquer coisa: canal morto nao abre o player nenhuma vez.
+- Tentativas com espera crescente (20s, 40s, 80s). Se a origem continuar sem resposta, o add-on desiste com o aviso "Canal sem resposta - reconexao cancelada" e fica 10 minutos sem insistir.
+- Travamento falso nos primeiros 45 segundos do canal: corrigido. Antes ele podia usar a atividade de um canal anterior e reabrir um canal que tinha acabado de comecar.
+- A reabertura roda em segundo plano e derruba o fluxo antigo antes do stop, entao o Kodi nao fica preso esperando timeout do servidor.
+- Stop do usuario continua valendo: cancela ate uma reabertura que esteja em andamento.
+- Canal saudavel por 2 minutos zera o contador de tentativas (volta a ter as 3 chances).
+
+v4.6.7
+- Stop manual agora e respeitado de verdade: quando VOCE para o canal, ele fica parado. O guardiao nao reabre mais por engano (antes, o aviso de "erro" que o Kodi manda ao fechar o stream era confundido com queda).
+- A reconexao automatica passou a olhar o estado do proxy: so reabre quando a ultima coisa que aconteceu foi uma falha de rede sem nenhum segmento entregue depois dela. Se o proxy entregou dados (token renovado, canal recuperado), a parada e tratada como sua.
+- Depois do stop, o add-on fica 3 minutos sem vigiar aquele canal; ao escolher um canal novo, a vigilancia volta na hora.
+- Travamento durante a reproducao continua protegido (canal congelado com o player "tocando" e reaberto), e a reabertura feita pelo proprio guardiao nao e confundida com stop seu.
+- Sem mudanca no Pluto TV, filmes e series.
+
+v4.6.6
+- Canal ao vivo que "caia" sozinho depois de alguns minutos: corrigido. O proxy agora mantem uma sessao por canal e resolve cada segmento pelo numero da playlist, renovando o token do CDN quando ele expira (era esse 502 que derrubava o canal).
+- O audio/video nao desalinha mais quando o emissor reinicia o encoder no meio do programa: a linha do tempo e reescrita em sequencia continua, sem "large audio sync error".
+- Se um segmento antigo ja saiu da janela do CDN, o canal segue no ponto mais novo em vez de travar (emenda sem buraco, sem voltar no tempo).
+- Guardiao da TV ao vivo: se o canal travar ou cair por falha de rede, o add-on reabre o MESMO canal automaticamente (ate 3 tentativas, com aviso na tela). Stop normal seu nao e desfeito.
+- Novo ajuste em Configuracoes > Player e EPG: "Buffer da TV ao vivo (segundos)" â€” 22 s por padrao; aumente se sua internet oscila, diminua para trocar de canal mais rapido.
+- Pluto TV e filmes/series seguem no caminho antigo, sem nenhuma mudanca de comportamento.
+
+v4.6.5
+- Canal ao vivo que ficava rebobinando e repetindo o mesmo trecho: corrigido. Quando o painel entrega HLS (.m3u8), o add-on conversa direto com o inputstream.adaptive (o mesmo motor estavel do Pluto TV), respeitando a sequencia e as descontinuidades dos segmentos.
+- O proxy local ganhou realinhamento de PTS/DTS: se o emissor reinicia o encoder, entra publicidade ou o CDN troca de servidor no meio do canal, os carimbos de tempo sao corrigidos em vez de voltarem para tras.
+- Segmentos passam a ser identificados pelo numero da playlist (#EXT-X-MEDIA-SEQUENCE), nao mais pela URL completa: token rotativo do CDN nao faz o mesmo trecho ser baixado de novo.
+- Se o painel anunciar .m3u8 mas nao entregar um manifesto valido, o canal continua no modo TS automaticamente (teste rapido antes de abrir, sem tela parada).
+- Opcao nova em Configuracoes > Player e EPG: "HLS ao vivo adaptativo (corrige o canal que rebobina/repete)" â€” ligada por padrao.
+
+v4.6.4
+- Pluto TV agora tem botao proprio na tela inicial da skin: tile no tema KelTec Media'Play (icone dourado do planeta) e atalho nos temas IBO Pro e IBO Pro 1, no mesmo estilo dos demais botoes.
+- O Pluto TV abre DENTRO da skin, na mesma interface do add-on: regioes como categorias, canais na lista com o programa "agora" e o guia do dia no painel, preview ao selecionar e tela cheia no segundo clique.
+- Respeita a opcao "Pluto TV" das configuracoes e o item OCULTO do painel (Acesso ao Conteudo): o botao some da Home.
+- Ao voltar para a Home e reabrir o Pluto TV, a skin lembra a regiao e o ultimo canal escolhidos.
+
+v4.6.3
+- Guia de programacao (EPG) das WebTV voltou a carregar: o XMLTV publico e lido de forma tolerante (arquivo cortado nao perde mais tudo) e, se um endereco falhar, o add-on tenta espelhos (jsDelivr/raw.githack) automaticamente.
+- O EPG agora fica em cache no aparelho por 8 horas (arquivo de 2,3 MB): abre na hora nas proximas visitas e so baixa de novo quando vence. Uma trava evita varios downloads ao mesmo tempo.
+- A grade carrega DEPOIS que a lista de canais aparece (em segundo plano) e a tela se atualiza sozinha quando ela chega, sem travar em "aguarde".
+- "Guia de TV" do WebTV 8 usa a grade publica quando o guia do site vem vazio.
+- Novos canais no mapa de EPG: Jovem Pan News, Sabor &amp; Arte, TV Gazeta, TV Brasil, TV Senado e TV Camara.
+- Horarios do EPG sao convertidos sem depender de suporte a datas do Kodi (evita grade vazia em algumas instalacoes).
+
+v4.6.2
+- TV ao vivo/WebTV: categorias como "Canais Abertos" abrem na hora em TV Box de 2 GB. Quando o site demora, a ultima lista salva aparece imediatamente (e e renovada em segundo plano) e as requisicoes tem limite curto de tempo, sem o "Aguarde, carregando canais" ate o "Tempo esgotado".
+- Novelas e Animes: mesma protecao nas listas e paginas (cache antigo na hora; timeouts curtos no perfil economico).
+- Capas e fundos: o TMDB agora atualiza a arte em HD (capa w780 e fundo original) tambem na grade, inclusive quando a fonte repetia a capa no miniatura/icone.
+- Navegacao: ao voltar de um filme, serie, anime ou novela, o cursor fica no item clicado (e na mesma pagina), em vez de pular para "Ao Vivo".
+- Etiquetas de progresso: barra de porcentagem e o "onde parou / viu ate" voltam a acompanhar o item clicado.
+- Desempenho: EPG/WebTV e cache de API aproveitam dados antigos quando a rede falha, e a pre-carga pesada fica desligada no perfil de 2 GB.
+
 v4.5.8
 - Reproducao mais rapida em TV box: auto-ajuste do cache de video do Kodi 21+ pelo perfil de RAM (restaura ao parar) e troca de canal instantanea (aquece o canal de cima/baixo no proxy, so com tela livre na conta). Ambos desligaveis em Configuracoes > Desempenho e Aceleracao.
 - Configuracoes padrao ajustadas para TV box de 2 GB.

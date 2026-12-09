@@ -740,7 +740,7 @@
         <onleft>2012</onleft>
         <onright>2017</onright>
         <onup>2016</onup>
-        <ondown>2017</ondown>
+        <ondown>2019</ondown>
       </control>
       <control type="image">
         <left>22</left>
@@ -771,6 +771,59 @@
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.t_trakt_sub)]</label>
+      </control>
+    </control>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.pluto),1)</visible><width>420</width><height>92</height><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2019a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2019b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>950</left>
+      <top>488</top>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" delay="330" time="300"/>
+        <effect type="slide" start="-60,0" end="0,0" delay="330" time="380" tween="cubic" easing="out"/>
+      </animation>
+      <animation effect="zoom" start="100" end="103" center="auto" time="140" tween="sine" condition="Control.HasFocus(2019)">Conditional</animation>
+      <control type="button" id="2019"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2019a)">SetProperty(ibo.clk,2019b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2019a)">SetProperty(ibo.clk,2019a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>420</width>
+        <height>92</height>
+        <texturefocus border="14">kt_tile_f.png</texturefocus>
+        <texturenofocus border="14">kt_tile.png</texturenofocus>
+        <onleft>2010</onleft>
+        <onright>2019</onright>
+        <onup>2017</onup>
+        <ondown condition="Player.HasVideo">2020</ondown>
+        <ondown>2019</ondown>
+      </control>
+      <control type="image">
+        <left>22</left>
+        <top>14</top>
+        <width>64</width>
+        <height>64</height>
+        <texture>kt_ic_pluto.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>8</top>
+        <width>296</width>
+        <height>46</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_pluto)]</label>
+      </control>
+      <control type="label">
+        <left>108</left>
+        <top>50</top>
+        <width>296</width>
+        <height>32</height>
+        <font>font12</font>
+        <textcolor>FFF0CA4C</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_pluto_sub)]</label>
       </control>
     </control>
     <control type="label">
@@ -960,6 +1013,7 @@
         <texturefocus border="14">kt_tile_f.png</texturefocus>
         <texturenofocus border="14">kt_tile.png</texturenofocus>
         <onleft>2007</onleft>
+        <onright condition="Player.HasVideo">2020</onright>
         <onright>2008</onright>
         <onup>2013</onup>
         <ondown>2008</ondown>
@@ -1082,6 +1136,67 @@
       <control type="image">
         <left>1800</left><top>1046</top><width>70</width><height>34</height>
         <texture>$INFO[Window(10000).Property(kt.dir)]vip_fade_r.png</texture>
+      </control>
+    </control>
+    <!-- Mini PiP: canal continua tocando ao Voltar. OK no video = tela cheia; X = parar. -->
+    <control type="group">
+      <visible>Player.HasVideo</visible>
+      <control type="image">
+        <left>1000</left><top>620</top><width>440</width><height>286</height>
+        <texture border="10">kt_card.png</texture>
+      </control>
+      <control type="videowindow" id="410">
+        <left>1010</left><top>630</top><width>420</width><height>236</height>
+      </control>
+      <!-- area do video: selecionavel pelo controle remoto; OK abre a tela cheia -->
+      <control type="button" id="2020">
+        <left>1010</left><top>630</top><width>420</width><height>236</height>
+        <label></label>
+        <onclick>Action(FullScreen)</onclick>
+        <onup>2019</onup>
+        <ondown>2020</ondown>
+        <onleft>2008</onleft>
+        <onright>2021</onright>
+      </control>
+      <control type="group">
+        <visible>Control.HasFocus(2020)</visible>
+        <control type="image">
+          <left>1016</left><top>828</top><width>190</width><height>32</height>
+          <texture border="12">kt_pill_f.png</texture>
+        </control>
+        <control type="label">
+          <left>1022</left><top>828</top><width>178</width><height>32</height>
+          <font>font12</font>
+          <textcolor>FF212121</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>OK = tela cheia</label>
+        </control>
+      </control>
+      <!-- X: encerra a reproducao sem abrir a tela cheia -->
+      <control type="button" id="2021">
+        <left>1380</left><top>636</top><width>40</width><height>40</height>
+        <texturefocus border="6">kt_btn_f.png</texturefocus>
+        <texturenofocus border="6">kt_btn.png</texturenofocus>
+        <label>[B]X[/B]</label>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <onclick>PlayerControl(Stop)</onclick>
+        <onup>2019</onup>
+        <ondown>2021</ondown>
+        <onleft>2020</onleft>
+        <onright>2021</onright>
+      </control>
+      <control type="label">
+        <left>1012</left><top>868</top><width>416</width><height>26</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[Player.Title]</label>
       </control>
     </control>
   </controls>

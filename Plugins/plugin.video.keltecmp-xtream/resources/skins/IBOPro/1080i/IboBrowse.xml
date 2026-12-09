@@ -79,7 +79,7 @@
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="label">
       <left>122</left>
@@ -91,7 +91,7 @@
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) | String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="image">
       <left>142</left>
@@ -100,7 +100,7 @@
       <height>4</height>
       <texture>ibo_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) | String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="102"><onclick condition="String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
@@ -1458,12 +1458,13 @@
       <control type="label">
         <left>470</left>
         <top>120</top>
-        <width>800</width>
+        <width>520</width>
         <height>56</height>
         <font>font13</font>
         <textcolor>FFDADADA</textcolor>
         <align>left</align>
         <aligny>center</aligny>
+        <scroll>true</scroll>
         <visible>String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.title)]</label>
       </control>
@@ -1476,6 +1477,7 @@
         <textcolor>FFDADADA</textcolor>
         <align>left</align>
         <aligny>center</aligny>
+        <scroll>true</scroll>
         <visible>!String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.title)]</label>
       </control>

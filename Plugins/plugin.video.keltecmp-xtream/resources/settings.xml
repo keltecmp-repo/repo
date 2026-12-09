@@ -120,27 +120,28 @@
         <setting id="ibo_theme" type="labelenum" label="Tema da interface" values="KelTec Media'Play (novo)|IBO Pro (clássico)|IBO Pro 1 (azul)" default="KelTec Media'Play (novo)"/>
         <setting type="sep"/>
         <setting label="Inicialização" type="lsep"/>
-        <setting id="ibo_auto" type="bool" label="Abrir a interface IBO Pro ao iniciar o add-on" default="true"/>
-        <setting id="ibo_block_bg" type="bool" label="Não carregar o add-on sozinho ao iniciar o Kodi (atalhos/widgets só carregam ao clicar)" default="false"/>
-        <setting id="ibo_bg_lists" type="bool" label="Widgets da Home do Kodi carregam as listas sozinhos (não recomendado)" default="false"/>
-        <setting id="ibo_news_ticker" type="bool" label="Rodapé de notícias rolando nas telas (desligue em TV Box lenta)" default="true"/>
+        <setting id="ibo_auto" type="bool" label="Abrir a interface ao iniciar o add-on" default="true"/>
+        <setting id="ibo_block_bg" type="bool" label="Não carregar sozinho no boot do Kodi (atalhos/widgets só ao clicar)" default="false"/>
+        <setting id="ibo_bg_lists" type="bool" label="Widgets da Home carregam as listas sozinhos (não recomendado)" default="false"/>
+        <setting id="ibo_news_ticker" type="bool" label="Rodapé de notícias rolando (desligue em TV Box lenta)" default="true"/>
         <setting type="sep"/>
         <setting label="Reprodução e busca" type="lsep"/>
-        <setting id="ibo_live_preview" type="bool" label="Ao vivo: o clique abre a prévia na janela (2º clique = tela cheia)" default="true"/>
-        <setting id="ibo_search_badges" type="bool" label="Busca: mostrar servidor e qualidade em cada item" default="true"/>
+        <setting id="ibo_live_preview" type="bool" label="Ao vivo: clique abre prévia (2º clique = tela cheia)" default="true"/>
+        <setting id="ibo_keep_playing" type="bool" label="Manter canal ao Voltar/navegar (só Stop/X param)" default="true"/>
+        <setting id="ibo_search_badges" type="bool" label="Busca: mostrar servidor e qualidade" default="true"/>
         <setting type="sep"/>
         <setting label="Avisos e carregamento" type="lsep"/>
-        <setting id="ibo_skin_dialogs" type="bool" label="Notificações, pop-ups e carregamento no estilo da skin IBO Pro" default="true"/>
+        <setting id="ibo_skin_dialogs" type="bool" label="Notificações/pop-ups no estilo da skin IBO Pro" default="true"/>
         <setting id="ibo_toast_style" type="labelenum" label="Notificações no topo da tela" values="Estilo da skin IBO Pro (recomendado)|Nativo do Kodi" default="Estilo da skin IBO Pro (recomendado)"/>
-        <setting id="ibo_busy_spinner" type="bool" label="Carregamento com o ícone da skin e mensagem inteligente (no lugar do círculo do Kodi)" default="true"/>
-        <setting id="wm_enabled" type="bool" label="Marca d'água KelTec (ícone discreto no canto inferior direito dos vídeos do add-on)" default="true"/>
-        <setting id="ibo_ok_as_toast" type="bool" label="Avisos curtos aparecem no topo (sem caixa de diálogo no centro)" default="true"/>
+        <setting id="ibo_busy_spinner" type="bool" label="Carregamento com ícone da skin (no lugar do círculo)" default="true"/>
+        <setting id="wm_enabled" type="bool" label="Marca d'água KelTec nos vídeos" default="true"/>
+        <setting id="ibo_ok_as_toast" type="bool" label="Avisos curtos no topo (sem caixa no centro)" default="true"/>
         <setting type="sep"/>
         <setting label="Grades, etiquetas e progresso" type="lsep"/>
-        <setting id="ibo_page_size" type="slider" label="Itens por página nas grades (0 = sem paginação; menos = abre mais rápido)" range="0,10,100" option="int" default="30"/>
-        <setting id="ibo_ep_tags" type="bool" label="Mostrar a etiqueta CAP/EP (número do capítulo ou episódio) ao lado da nota" default="true"/>
-        <setting id="ibo_progress_ep" type="bool" label="Barra de progresso mostra o capítulo/episódio em que parou ou viu por último" default="true"/>
-        <setting id="ibo_load_timeout" type="slider" label="Cancelar carregamento que travar após (segundos)" range="20,10,120" option="int" default="50"/>
+        <setting id="ibo_page_size" type="slider" label="Itens por página (0 = sem paginação)" range="0,10,100" option="int" default="30"/>
+        <setting id="ibo_ep_tags" type="bool" label="Etiqueta CAP/EP ao lado da nota" default="true"/>
+        <setting id="ibo_progress_ep" type="bool" label="Progresso mostra capítulo/episódio" default="true"/>
+        <setting id="ibo_load_timeout" type="slider" label="Cancelar carregamento travado após (segundos)" range="20,10,120" option="int" default="50"/>
     </category>
 
     <category label="Desempenho e Aceleração">
@@ -193,6 +194,9 @@
     <category label="Player e EPG">
         <setting label="Reprodução" type="lsep"/>
         <setting id="use_f4mtester" type="bool" label="Usar proxy nativo para canais ao vivo" default="true"/>
+        <setting id="ibo_live_adaptive" type="bool" label="Ao vivo: tentar HLS direto primeiro (adaptativo) e cair no TS sozinho. Desligue para usar o Autostream (HLS Bridge → TS)" default="true"/>
+        <setting id="live_buffer_seconds" type="slider" label="Atraso do HLS adaptativo (segundos; so quando o modo acima esta ligado)" range="12,2,40" option="int" default="22" enable="eq(-1,true)"/>
+        <setting id="ts_buffer_seconds" type="slider" label="Buffer/colchão dos canais TS e do HLS Bridge (segundos; 0 = desliga; mais = mais estável)" range="0,2,20" option="int" default="6"/>
         <setting type="sep"/>
         <setting label="Guia de programação (EPG)" type="lsep"/>
         <setting id="enable_epg" type="bool" label="Ativar EPG (Guia de Programação)" default="true"/>

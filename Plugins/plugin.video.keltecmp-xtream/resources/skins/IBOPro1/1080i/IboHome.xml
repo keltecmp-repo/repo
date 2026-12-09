@@ -274,7 +274,7 @@
         <texturefocus border="14">ib1_tile_f.png</texturefocus>
         <texturenofocus border="14">ib1_chip_dark.png</texturenofocus>
         <onleft>2018</onleft>
-        <onright>2017</onright>
+        <onright>2019</onright>
         <onup>2005</onup>
         <ondown>2017</ondown>
       </control>
@@ -296,6 +296,43 @@
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.t_trakt)]</label>
+      </control>
+    </control>
+    <control type="group">
+      <visible>!String.IsEqual(Window.Property(ibo.hide.pluto),1)</visible><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2019a)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),2019b)" reversible="false"><effect type="zoom" start="100" end="94" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="106.383" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>720</left>
+      <top>906</top>
+      <animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" condition="Control.HasFocus(2019)">Conditional</animation>
+      <control type="button" id="2019"><onclick condition="String.IsEqual(Window.Property(ibo.clk),2019a)">SetProperty(ibo.clk,2019b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),2019a)">SetProperty(ibo.clk,2019a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>150</width>
+        <height>40</height>
+        <texturefocus border="14">ib1_tile_f.png</texturefocus>
+        <texturenofocus border="14">ib1_chip_dark.png</texturenofocus>
+        <onleft>2017</onleft>
+        <onright>2019</onright>
+        <onup>2006</onup>
+        <ondown>2019</ondown>
+      </control>
+      <control type="image">
+        <left>15</left>
+        <top>9</top>
+        <width>22</width>
+        <height>22</height>
+        <texture>ib1_ic_pluto.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>46</left>
+        <top>0</top>
+        <width>94</width>
+        <height>40</height>
+        <font>font12</font>
+        <textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_pluto)]</label>
       </control>
     </control>
     <control type="label">
@@ -847,7 +884,7 @@
         <onleft>2005</onleft>
         <onright>2007</onright>
         <onup>2010</onup>
-        <ondown>2006</ondown>
+        <ondown>2019</ondown>
       </control>
       <control type="image">
         <left>26</left>

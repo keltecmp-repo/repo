@@ -79,7 +79,7 @@
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>!String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>!String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="label">
       <left>122</left>
@@ -91,7 +91,7 @@
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.t_live)]</label>
-      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) | String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
     </control>
     <control type="image">
       <left>142</left>
@@ -100,7 +100,7 @@
       <height>4</height>
       <texture>kt_white.png</texture>
       <colordiffuse>FFFFEB3B</colordiffuse>
-      <visible>String.IsEqual(Window.Property(ibo.section),live) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.section),live) | String.IsEqual(Window.Property(ibo.section),pluto) + !String.IsEqual(Window.Property(ibo.hide.live),1)</visible>
       <animation type="Visible" reversible="false"><effect type="zoom" start="20,100" end="100,100" center="auto" time="220" tween="cubic" easing="out"/></animation>
     </control>
     <control type="button" id="102"><onclick condition="String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),102a)">SetProperty(ibo.clk,102a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),102b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
@@ -544,6 +544,7 @@
       <onleft>104</onleft>
       <onright>111</onright>
       <onup>110</onup>
+      <ondown condition="Player.HasVideo + String.IsEqual(Window.Property(ibo.layout),grid)">421</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
@@ -590,6 +591,7 @@
       <onleft>110</onleft>
       <onright>111</onright>
       <onup>111</onup>
+      <ondown condition="Player.HasVideo + String.IsEqual(Window.Property(ibo.layout),grid)">421</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),live)">200</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),webtv)">190</ondown>
       <ondown condition="String.IsEqual(Window.Property(ibo.layout),grid)">201</ondown>
@@ -1303,6 +1305,40 @@
         <height>322</height>
         <visible>Player.HasVideo</visible>
       </control>
+      <!-- PiP: OK no video = tela cheia; X = parar. Selecionavel pelo controle remoto. -->
+      <control type="button" id="419">
+        <left>16</left>
+        <top>16</top>
+        <width>572</width>
+        <height>322</height>
+        <label></label>
+        <visible>Player.HasVideo</visible>
+        <onclick>Action(FullScreen)</onclick>
+        <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
+        <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
+        <onright>418</onright>
+        <onup>101</onup>
+        <ondown>411</ondown>
+      </control>
+      <control type="button" id="418">
+        <left>544</left>
+        <top>26</top>
+        <width>40</width>
+        <height>40</height>
+        <texturefocus border="6">kt_btn_f.png</texturefocus>
+        <texturenofocus border="6">kt_btn.png</texturenofocus>
+        <label>[B]X[/B]</label>
+        <visible>Player.HasVideo</visible>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <onclick>PlayerControl(Stop)</onclick>
+        <onleft>419</onleft>
+        <onright>418</onright>
+        <onup>101</onup>
+        <ondown>411</ondown>
+      </control>
       <control type="label">
         <left>20</left>
         <top>352</top>
@@ -1372,7 +1408,7 @@
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
         <onright>412</onright>
-        <onup>411</onup>
+        <onup>419</onup>
         <ondown>411</ondown>
         <label>$INFO[Window.Property(ibo.t_fullscreen)]</label>
       <font>font13</font>
@@ -1405,7 +1441,7 @@
         <texturefocus border="8">kt_btn_f.png</texturefocus>
         <texturenofocus border="8">kt_btn.png</texturenofocus>
         <onleft>412</onleft>
-        <onright>414</onright>
+        <onright>418</onright>
         <onup>414</onup>
         <ondown>414</ondown>
         <label>$INFO[Window.Property(ibo.t_fav)]</label>
@@ -1458,12 +1494,13 @@
       <control type="label">
         <left>470</left>
         <top>120</top>
-        <width>800</width>
+        <width>520</width>
         <height>56</height>
         <font>font13</font>
         <textcolor>FFDADADA</textcolor>
         <align>left</align>
         <aligny>center</aligny>
+        <scroll>true</scroll>
         <visible>String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.title)]</label>
       </control>
@@ -1476,6 +1513,7 @@
         <textcolor>FFDADADA</textcolor>
         <align>left</align>
         <aligny>center</aligny>
+        <scroll>true</scroll>
         <visible>!String.IsEmpty(Window.Property(ibo.pager))</visible>
         <label>$INFO[Window.Property(ibo.title)]</label>
       </control>
@@ -1987,6 +2025,65 @@
             </control>
           </control>
         </control></focusedlayout>
+      </control>
+    </control>
+    <!-- PiP flutuante (grade de filmes/series): OK no video = tela cheia; X = parar. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(ibo.layout),grid) + Player.HasVideo</visible>
+      <control type="image">
+        <left>1496</left><top>740</top><width>384</width><height>240</height>
+        <texture border="10">kt_card.png</texture>
+      </control>
+      <control type="videowindow" id="420">
+        <left>1506</left><top>750</top><width>364</width><height>204</height>
+      </control>
+      <control type="button" id="421">
+        <left>1506</left><top>750</top><width>364</width><height>204</height>
+        <label></label>
+        <onclick>Action(FullScreen)</onclick>
+        <onup>111</onup>
+        <ondown>421</ondown>
+        <onleft>301</onleft>
+        <onright>422</onright>
+      </control>
+      <control type="group">
+        <visible>Control.HasFocus(421)</visible>
+        <control type="image">
+          <left>1512</left><top>914</top><width>190</width><height>32</height>
+          <texture border="12">kt_pill_f.png</texture>
+        </control>
+        <control type="label">
+          <left>1518</left><top>914</top><width>178</width><height>32</height>
+          <font>font12</font>
+          <textcolor>FF212121</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>OK = tela cheia</label>
+        </control>
+      </control>
+      <control type="button" id="422">
+        <left>1826</left><top>756</top><width>40</width><height>40</height>
+        <texturefocus border="6">kt_btn_f.png</texturefocus>
+        <texturenofocus border="6">kt_btn.png</texturenofocus>
+        <label>[B]X[/B]</label>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <onclick>PlayerControl(Stop)</onclick>
+        <onleft>421</onleft>
+        <onright>422</onright>
+        <onup>111</onup>
+        <ondown>422</ondown>
+      </control>
+      <control type="label">
+        <left>1508</left><top>956</top><width>364</width><height>22</height>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[Player.Title]</label>
       </control>
     </control>
     <control type="group">
