@@ -194,9 +194,9 @@
     <category label="Player e EPG">
         <setting label="Reprodução" type="lsep"/>
         <setting id="use_f4mtester" type="bool" label="Usar proxy nativo para canais ao vivo" default="true"/>
-        <setting id="ibo_live_adaptive" type="bool" label="Ao vivo: tentar HLS direto primeiro (adaptativo) e cair no TS sozinho. Desligue para usar o Autostream (HLS Bridge → TS)" default="true"/>
-        <setting id="live_buffer_seconds" type="slider" label="Atraso do HLS adaptativo (segundos; so quando o modo acima esta ligado)" range="12,2,40" option="int" default="22" enable="eq(-1,true)"/>
-        <setting id="ts_buffer_seconds" type="slider" label="Buffer/colchão dos canais TS e do HLS Bridge (segundos; 0 = desliga; mais = mais estável)" range="0,2,20" option="int" default="6"/>
+        <setting id="ibo_live_adaptive" type="bool" label="Ao vivo: tentar HLS direto primeiro (adaptativo) e cair no TS sozinho. Desligue para usar o Autostream (HLS Bridge → TS)" default="false"/>
+        <setting id="live_buffer_seconds" type="slider" label="Atraso do HLS adaptativo (segundos; so quando o modo acima esta ligado)" range="12,2,40" option="int" default="30" enable="eq(-1,true)"/>
+        <setting id="ts_buffer_seconds" type="slider" label="Buffer/colchão dos canais TS e do HLS Bridge (segundos; 0 = desliga; mais = mais estável)" range="0,2,20" option="int" default="0"/>
         <setting type="sep"/>
         <setting label="Guia de programação (EPG)" type="lsep"/>
         <setting id="enable_epg" type="bool" label="Ativar EPG (Guia de Programação)" default="true"/>
