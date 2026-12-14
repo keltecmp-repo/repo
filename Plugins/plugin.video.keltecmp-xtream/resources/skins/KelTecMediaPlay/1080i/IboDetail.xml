@@ -688,7 +688,7 @@
     <control type="group">
       <left>920</left>
       <top>760</top>
-      <visible>String.IsEqual(Window.Property(ibo.loading),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.loading),1) + String.IsEmpty(Window(Home).Property(ibo.busy.state))</visible>
       <control type="image">
         <left>0</left>
         <top>0</top>

@@ -1992,7 +1992,7 @@
       </control>
     </control>
     <control type="group">
-      <visible>String.IsEqual(Window.Property(ibo.loading),1)</visible>
+      <visible>String.IsEqual(Window.Property(ibo.loading),1) + String.IsEmpty(Window(Home).Property(ibo.busy.state))</visible>
       <animation type="Visible" reversible="false">
         <effect type="fade" start="0" end="100" time="200"/>
       </animation>
