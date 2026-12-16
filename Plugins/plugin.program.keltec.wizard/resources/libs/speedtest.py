@@ -309,10 +309,10 @@ def closest_servers(client, all=False):
             uh.close()
             try:
                 try:
-                    root = ET.fromstring(''.encode().join(serversxml))
-                    elements = root.getiterator('server')
+                    root = ET.fromstring(b''.join(serversxml))
+                    elements = root.iter('server')
                 except Exception:
-                    root = DOM.parseString(''.join(serversxml))
+                    root = DOM.parseString(b''.join(serversxml))
                     elements = root.getElementsByTagName('server')
             except SyntaxError:
                 raise SpeedtestCliServerListError

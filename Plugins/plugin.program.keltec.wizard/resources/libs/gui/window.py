@@ -862,18 +862,6 @@ def split_notify(notify):
 
         link = response.text
 
-        
-
-        try:
-
-            link = response.text.decode('utf-8')
-
-        except:
-
-            pass
-
-        
-
         link = link.replace('\r', '').replace('\t', '    ').replace('\n', '[CR]')
 
         if link.find('|||') == -1:

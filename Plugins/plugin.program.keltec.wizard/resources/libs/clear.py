@@ -16,6 +16,8 @@ from datetime import datetime
 
 from datetime import timedelta
 
+from datetime import timezone
+
 
 
 import sqlite3 as database
@@ -320,7 +322,7 @@ def clear_packages_startup():
 
 
 
-    start = datetime.utcnow() - timedelta(minutes=3)
+    start = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(minutes=3)
 
     file_count = 0
 
@@ -338,7 +340,7 @@ def clear_packages_startup():
 
                 file = os.path.join(CONFIG.PACKAGES, item)
 
-                lastedit = datetime.utcfromtimestamp(os.path.getmtime(file))
+                lastedit = datetime.fromtimestamp(os.path.getmtime(file), timezone.utc).replace(tzinfo=None)
 
                 if lastedit <= start:
 

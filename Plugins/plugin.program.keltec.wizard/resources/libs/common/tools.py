@@ -50,22 +50,37 @@ from resources.libs.common.config import CONFIG
 
 
 def read_from_file(file, mode='r'):
-    f = open(file, mode, encoding='utf-8')
-    a = f.read()
-    f.close()
-    return a
+    # Read as UTF-8, but fall back to Latin-1/CP1252 if the file contains
+    # legacy/non-UTF-8 bytes (very common in kodi.log and userdata files).
+    # This prevents a UnicodeDecodeError from breaking the whole addon.
+    try:
+        with open(file, mode, encoding='utf-8', errors='strict') as f:
+            return f.read()
+    except UnicodeError:
+        with open(file, mode, encoding='latin-1', errors='replace') as f:
+            return f.read()
+
 
 def read_from_file_old(file, mode='r'):
-    f = open(file, mode, encoding=None)
-    a = f.read()
-    f.close()
-    return a
+    # Kept for backwards compatibility; always decode safely.
+    try:
+        with open(file, mode, encoding='utf-8', errors='strict') as f:
+            return f.read()
+    except UnicodeError:
+        with open(file, mode, encoding='latin-1', errors='replace') as f:
+            return f.read()
 
 
 def write_to_file(file, content, mode='w'):
-    f = open(file, mode, encoding='utf-8')
-    f.write(content)
-    f.close()
+    try:
+        with open(file, mode, encoding='utf-8', errors='replace') as f:
+            f.write(content)
+    except (UnicodeError, TypeError):
+        # Never let a weird character crash logging or settings persistence.
+        if isinstance(content, bytes):
+            content = content.decode('latin-1', 'replace')
+        with open(file, mode, encoding='latin-1', errors='replace') as f:
+            f.write(content)
 
 
 def remove_folder(path):
@@ -247,12 +262,7 @@ def percentage(part, whole):
 
 
 def parse_dom(html, name=u"", attrs={}, ret=False):
-    if isinstance(html, str):
-        try:
-            html = html.decode("utf-8")
-        except:
-            html = html
-    elif not isinstance(html, list):
+    if not isinstance(html, (str, list)):
         return u""
 
     if not name.strip():
@@ -356,9 +366,9 @@ def get_date(days=0, formatted=False):
 def basecode(text, encode=True):
     import base64
     if encode:
-        msg = base64.encodestring(text)
+        msg = base64.encodebytes(text.encode('utf-8') if isinstance(text, str) else text)
     else:
-        msg = base64.decodestring(text)
+        msg = base64.decodebytes(text if isinstance(text, bytes) else text.encode('utf-8'))
     return msg
 
 
@@ -382,11 +392,15 @@ def platform():
 
 
 def kodi_version():
-    if 19.0 <= CONFIG.KODIV <= 19.9:
-        vername = 'Matrix'
-    else:
-        vername = "Unknown"
-    return vername
+    if 19.0 <= CONFIG.KODIV < 20.0:
+        return 'Matrix'
+    elif 20.0 <= CONFIG.KODIV < 21.0:
+        return 'Nexus'
+    elif 21.0 <= CONFIG.KODIV < 22.0:
+        return 'Omega'
+    elif 22.0 <= CONFIG.KODIV < 23.0:
+        return 'Piers'
+    return 'Unknown'
 
 
 def id_generator(size=6, chars=string.ascii_uppercase + string.digits):

@@ -21,6 +21,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
+import ast
 import glob
 import os
 import re
@@ -136,9 +137,10 @@ def whitelist(do):
             lines = tools.read_from_file(CONFIG.WHITELIST).split('\n')
             for item in lines:
                 try:
-                    name, id, fold = eval(item)
-                    white_list.append(eval(item))
-                except:
+                    parsed = ast.literal_eval(item)
+                    name, id, fold = parsed
+                    white_list.append(parsed)
+                except Exception:
                     pass
         return white_list
     elif do == 'view':
@@ -169,11 +171,11 @@ def whitelist(do):
         for item in current:
             name, id, fold = item
             idList.append(id)
-        lines = tools.read_from_file(xbmcvfs.File(source)).split('\n')
-        with open(CONFIG.WHITELIST, 'a') as f:
+        lines = tools.read_from_file(source).split('\n')
+        with open(CONFIG.WHITELIST, 'a', encoding='utf-8') as f:
             for item in lines:
                 try:
-                    name, id, folder = eval(item)
+                    name, id, folder = ast.literal_eval(item)
                 except Exception as e:
                     logging.log("Erro ao adicionar: '{0}' / {1}".format(item, str(e)), level=xbmc.LOGERROR)
                     continue

@@ -1,4 +1,9 @@
-# plugin.program.openwizard
+# plugin.program.keltec.wizard
+KelTec Open Wizard — fork do OpenWizard mantido pela Team KelTec Media Play.
+
+Compatível com **Kodi 21 (Omega)** e **Kodi 22 (Piers)** (Python 3). Código-fonte limpo e desofuscado.
+
+## OpenWizard
 OpenWizard
 
 # THIS PROJECT IS NO LONGER IN DEVELOPMENT.

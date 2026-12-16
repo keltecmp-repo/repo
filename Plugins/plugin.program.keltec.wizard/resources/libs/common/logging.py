@@ -8,8 +8,6 @@ import os
 import re
 import time
 
-import _strptime
-
 from resources.libs.common import tools
 from resources.libs.common.config import CONFIG
 
@@ -66,7 +64,7 @@ def check_log():
     elif CONFIG.CLEANWIZLOGBY == '1':  # By Size
         maxsize = CONFIG.MAXWIZSIZE[int(float(CONFIG.CLEANSIZE))]*1024
         if os.path.getsize(CONFIG.WIZLOG) >= maxsize:
-            start = len(lines)/2
+            start = len(lines) // 2
             newfile = lines[start:]
             tools.write_to_file(CONFIG.WIZLOG, '\n'.join(newfile))
     elif CONFIG.CLEANWIZLOGBY == '2':  # By Lines
@@ -450,7 +448,7 @@ def error_checking(log=None, count=None, last=None):
         old = grab_log(file=True, old=True)
         if not old  and not curr:
             if count is None:
-                log_notify('[COLOR {0}]Ver log de erros/COLOR]'.format(CONFIG.COLOR1),
+                log_notify('[COLOR {0}]Ver log de erros[/COLOR]'.format(CONFIG.COLOR1),
                            '[COLOR {0}]Nenhum arquivo de log encontrado![/COLOR]'.format(CONFIG.COLOR2))
                 return
             else:
@@ -488,6 +486,6 @@ def error_checking(log=None, count=None, last=None):
             window.show_log_viewer("Viewing Last Error in Log", string)
 
     else:
-        log_notify('[COLOR {0}]Ver log de erros/COLOR]'.format(CONFIG.COLOR1),
+        log_notify('[COLOR {0}]Ver log de erros[/COLOR]'.format(CONFIG.COLOR1),
                    '[COLOR {0}]Nenhum erro encontrado![/COLOR]'.format(CONFIG.COLOR2))
 

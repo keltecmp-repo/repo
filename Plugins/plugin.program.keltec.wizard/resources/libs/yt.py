@@ -2,15 +2,16 @@ import xbmc
 import xbmcgui
 
 import re
-import cgi
 
 try:  # Python 3
     from urllib.request import Request, urlopen
     from urllib.parse import unquote as _unquote
+    from urllib.parse import parse_qs as _parse_qs
     import html as _html
 except ImportError:  # Python 2
     from urllib2 import Request, urlopen
     from urllib import unquote as _unquote
+    from urlparse import parse_qs as _parse_qs
     import HTMLParser as _html
 
 try:
@@ -53,7 +54,8 @@ def PlayVideo(id, forcePlayer=False):
     title = video['title']
     image = video['thumbnail']
 
-    liz = xbmcgui.ListItem(title, iconImage=image, thumbnailImage=image)
+    liz = xbmcgui.ListItem(title)
+    liz.setArt({'icon': image, 'thumb': image, 'fanart': image})
 
     liz.setInfo( type="Video", infoLabels={ "Title": title} )
 
@@ -134,7 +136,7 @@ def Scrape(html):
         video[u"hlsvp"] = flashvars[u"hlsvp"]    
 
     for url_desc in flashvars[u"url_encoded_fmt_stream_map"].split(u","):
-        url_desc_map = cgi.parse_qs(url_desc)
+        url_desc_map = _parse_qs(url_desc)
         
         if not (u"url" in url_desc_map or u"stream" in url_desc_map):
             continue
@@ -289,31 +291,31 @@ def _jsToPy(jsFunBody):
     
     for i in range(len(lines)):
         # a.split("") -> list(a)
-        match = re.search('(\w+?)\.split\(""\)', lines[i])
+        match = re.search(r'(\w+?)\.split\(""\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), 'list(' + match.group(1)  + ')')
         # a.length -> len(a)
         
-        match = re.search('(\w+?)\.length', lines[i])
+        match = re.search(r'(\w+?)\.length', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), 'len(' + match.group(1)  + ')')
         # a.slice(3) -> a[3:]
         
-        match = re.search('(\w+?)\.slice\((\w+?)\)', lines[i])
+        match = re.search(r'(\w+?)\.slice\((\w+?)\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), match.group(1) + ('[%s:]' % match.group(2)) )
         # a.join("") -> "".join(a)
         
-        match = re.search('(\w+?)\.join\(("[^"]*?")\)', lines[i])
+        match = re.search(r'(\w+?)\.join\(("[^"]*?")\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), match.group(2) + '.join(' + match.group(1) + ')' )
         # a.splice(b,c) -> del a[b:c]
         
-        match = re.search('(\w+?)\.splice\(([^,]+),([^)]+)\)', lines[i])
+        match = re.search(r'(\w+?)\.splice\(([^,]+),([^)]+)\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), 'del ' + match.group(1) + '[' + match.group(2) + ':' + match.group(3) + ']' )
@@ -330,25 +332,25 @@ def _jsToPy1(jsFunBody):
     lines = pythonFunBody.split('\n')
     for i in range(len(lines)):
         # a.split("") -> list(a)
-        match = re.search('(\w+?)\.split\(""\)', lines[i])
+        match = re.search(r'(\w+?)\.split\(""\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), 'list(' + match.group(1)  + ')')
         # a.length -> len(a)
         
-        match = re.search('(\w+?)\.length', lines[i])
+        match = re.search(r'(\w+?)\.length', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), 'len(' + match.group(1)  + ')')
         # a.slice(3) -> a[3:]
         
-        match = re.search('(\w+?)\.slice\(([0-9]+?)\)', lines[i])
+        match = re.search(r'(\w+?)\.slice\(([0-9]+?)\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), match.group(1) + ('[%s:]' % match.group(2)) )
         # a.join("") -> "".join(a)
         
-        match = re.search('(\w+?)\.join\(("[^"]*?")\)', lines[i])
+        match = re.search(r'(\w+?)\.join\(("[^"]*?")\)', lines[i])
         
         if match:
             lines[i] = lines[i].replace( match.group(0), match.group(2) + '.join(' + match.group(1) + ')' )
@@ -358,7 +360,7 @@ def _jsToPy1(jsFunBody):
 def _getLocalFunBody(funName):
     # get function body 
     funName = funName.replace('$', '\\$')
-    match = re.search('(function %s\([^)]+?\){[^}]+?})' % funName, playerData)
+    match = re.search(r'(function %s\([^)]+?\){[^}]+?})' % funName, playerData)
     
     if match:
         return match.group(1)
@@ -366,7 +368,7 @@ def _getLocalFunBody(funName):
     return ''
 
 def _getAllLocalSubFunNames(mainFunBody):
-    match = re.compile('[ =(,](\w+?)\([^)]*?\)').findall( mainFunBody )
+    match = re.compile(r'[ =(,](\w+?)\([^)]*?\)').findall( mainFunBody )
     
     if len(match):
         # first item is name of main function, so omit it
@@ -422,7 +424,7 @@ def DecryptSignatureNew(s, playerUrl):
         return ''
         
     # get main function name 
-    match = re.search("signature=([$a-zA-Z]+)\([^)]\)", playerData)
+    match = re.search(r"signature=([$a-zA-Z]+)\([^)]\)", playerData)
     
     if match:
         mainFunName = match.group(1)

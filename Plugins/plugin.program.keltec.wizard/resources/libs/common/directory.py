@@ -89,7 +89,7 @@ def _add_menu_item(display, params, menu, description, overwrite, fanart, icon, 
 
     # build list item
     liz = xbmcgui.ListItem(display)
-    liz.setArt({'icon': "DefaultFolder.png", 'thumb': icon})
+    liz.setArt({'icon': "DefaultFolder.png", 'thumb': icon, 'fanart': fanart})
     liz.setInfo(type="Video", infoLabels={"Title": display, "Plot": description})
     liz.setProperty("Fanart_Image", fanart)
 

@@ -24,8 +24,15 @@ class Config:
         self.ADDON_PATH = self.ADDON.getAddonInfo('path')
         self.ADDON_ICON = self.ADDON.getAddonInfo('icon')
         self.ADDON_FANART = self.ADDON.getAddonInfo('fanart')
-        self.KODIV = float(xbmc.getInfoLabel("System.BuildVersion")[:4])
-        self.RAM = int(xbmc.getInfoLabel("System.Memory(total)")[:-2])
+        try:
+            self.KODIV = float(xbmc.getInfoLabel("System.BuildVersion")[:4])
+        except Exception:
+            self.KODIV = 21.0
+        try:
+            _ram = xbmc.getInfoLabel("System.Memory(total)")
+            self.RAM = int(''.join(c for c in _ram if c.isdigit()))
+        except Exception:
+            self.RAM = 0
 
     def init_uservars(self):
         # User Edit Variables
@@ -114,11 +121,11 @@ class Config:
                               'Textures13.db', 'Thumbs.db']
         self.XMLS = ['advancedsettings.xml', 'sources.xml', 'favourites.xml',
                      'profiles.xml', 'playercorefactory.xml', 'guisettings.xml']
-        self.MODURL = 'http://mirrors.kodi.tv/addons/matrix/'
-        self.MODURL2 = 'http://mirrors.kodi.tv/addons/jarvis/'
+        self.MODURL = 'https://mirrors.kodi.tv/addons/omega/'
+        self.MODURL2 = 'https://mirrors.kodi.tv/addons/piers/'
         self.DEPENDENCIES = ['script.module.bottle', 'script.module.certifi',
                              'script.module.chardet', 'script.module.idna',
-                             'script.module.requests', 'script.module.six',
+                             'script.module.requests',
                              'script.module.urllib3', 'script.module.web-pdb']
 
         # Default special paths

@@ -285,15 +285,22 @@ def stop_if_duplicate():
     temp = CONFIG.get_setting('time_started')
     
     if temp:
-        if temp > NOW - (60 * 2):
-            logging.log('Killing Script de inicialização')
-            sys.exit()
+        try:
+            if float(temp) > NOW - (60 * 2):
+                logging.log('Killing Script de inicialização')
+                sys.exit()
+        except (TypeError, ValueError):
+            pass
             
     logging.log("{0}".format(NOW))
-    CONFIG.set_setting('time_started', NOW)
+    CONFIG.set_setting('time_started', str(NOW))
     xbmc.sleep(1000)
     
-    if not CONFIG.get_setting('time_started') == NOW:
+    try:
+        started = float(CONFIG.get_setting('time_started'))
+    except (TypeError, ValueError):
+        started = 0.0
+    if not started == NOW:
         logging.log('Killing Script de inicialização')
         sys.exit()
     else:
@@ -306,102 +313,119 @@ def check_for_video():
 
 
 # Don't run the script while video is playing :)
-check_for_video()
-# Ensure that any needed folders are created
-tools.ensure_folders()
-# Stop this script if it's been run more than once
-# if CONFIG.KODIV < 18:
-    # stop_if_duplicate()
-# Ensure that the wizard's name matches its folder
-check.check_paths()
+def run_startup():
+    try:
+        check_for_video()
+    except Exception:
+        pass
+    # Ensure that any needed folders are created
+    try:
+        tools.ensure_folders()
+    except Exception:
+        pass
+    # Stop this script if it's been run more than once
+    # if CONFIG.KODIV < 18:
+    #     stop_if_duplicate()
+    # Ensure that the wizard's name matches its folder
+    try:
+        check.check_paths()
+    except Exception:
+        pass
 
 
-# FIRST RUN SETTINGS
-if CONFIG.get_setting('first_install') == 'true':
-    logging.log("[Primeira execução] Mostrando configurações de salvamento de dados", level=xbmc.LOGINFO)
-    window.show_save_data_settings()
-else:
-    logging.log("[Primeira execução] Ignorando configurações de salvamento de dados", level=xbmc.LOGINFO)
+    # FIRST RUN SETTINGS
+    if CONFIG.get_setting('first_install') == 'true':
+        logging.log("[Primeira execução] Mostrando configurações de salvamento de dados", level=xbmc.LOGINFO)
+        window.show_save_data_settings()
+    else:
+        logging.log("[Primeira execução] Ignorando configurações de salvamento de dados", level=xbmc.LOGINFO)
 
-# BUILD INSTALL PROMPT
-if tools.open_url(CONFIG.BUILDFILE, check=True) and CONFIG.get_setting('installed') == 'false':
-    logging.log("[Verificação de compilação atual] Compilação não instalada", level=xbmc.LOGINFO)
-    window.show_build_prompt()
-else:
-    logging.log("[Verificação da versão atual] Versão instalada: {0}".format(CONFIG.BUILDNAME), level=xbmc.LOGINFO)
-    
-# BUILD UPDATE CHECK
-buildcheck = CONFIG.get_setting('nextbuildcheck')
-if CONFIG.get_setting('buildname'):
-    current_time = time.time()
-    epoch_check = time.mktime(time.strptime(buildcheck, "%Y-%m-%d %H:%M:%S"))
-    
-    if current_time >= epoch_check:
-        logging.log("[Verificação de atualização de Build] Iniciada", level=xbmc.LOGINFO)
-        build_update_check()
-else:
-    logging.log("[Verificar atualização da Build ] Próxima verificação: {0}".format(buildcheck), level=xbmc.LOGINFO)
+    # BUILD INSTALL PROMPT
+    if tools.open_url(CONFIG.BUILDFILE, check=True) and CONFIG.get_setting('installed') == 'false':
+        logging.log("[Verificação de compilação atual] Compilação não instalada", level=xbmc.LOGINFO)
+        window.show_build_prompt()
+    else:
+        logging.log("[Verificação da versão atual] Versão instalada: {0}".format(CONFIG.BUILDNAME), level=xbmc.LOGINFO)
 
-# AUTO INSTALL REPO
-if CONFIG.AUTOINSTALL == 'Yes':
-    logging.log("[Repo de instalação automática] Iniciado", level=xbmc.LOGINFO)
-    auto_install_repo()
-else:
-    logging.log("[Repo de instalação automática] Não ativado", level=xbmc.LOGINFO)
+    # BUILD UPDATE CHECK
+    buildcheck = CONFIG.get_setting('nextbuildcheck')
+    if CONFIG.get_setting('buildname'):
+        current_time = time.time()
+        epoch_check = time.mktime(time.strptime(buildcheck, "%Y-%m-%d %H:%M:%S"))
 
-# REINSTALL ELIGIBLE BINARIES
-binarytxt = os.path.join(CONFIG.USERDATA, 'build_binaries.txt')
-if os.path.exists(binarytxt):
-    logging.log("[Detecção binária] Reinstalando Add-ons binários qualificados", level=xbmc.LOGINFO)
-    from resources.libs import restore
-    restore.restore('binaries')
-else:
-    logging.log("[Detecção binária] Add-ons binários qualificados para reinstalar", level=xbmc.LOGINFO)
-    
-# AUTO UPDATE WIZARD
-if CONFIG.AUTOUPDATE == 'Yes':
-    logging.log("[Assistente de atualização automática] iniciado", level=xbmc.LOGINFO)
-    update.wizard_update()
-else:
-    logging.log("[Assistente de atualização automática] Não habilitado", level=xbmc.LOGINFO)
+        if current_time >= epoch_check:
+            logging.log("[Verificação de atualização de Build] Iniciada", level=xbmc.LOGINFO)
+            build_update_check()
+    else:
+        logging.log("[Verificar atualização da Build ] Próxima verificação: {0}".format(buildcheck), level=xbmc.LOGINFO)
 
-# SHOW NOTIFICATIONS
-if CONFIG.ENABLE_NOTIFICATION == 'Yes':
-    show_notification()
-else:
-    logging.log('[Notifications] Não habilitado', level=xbmc.LOGINFO)
+    # AUTO INSTALL REPO
+    if CONFIG.AUTOINSTALL == 'Yes':
+        logging.log("[Repo de instalação automática] Iniciado", level=xbmc.LOGINFO)
+        auto_install_repo()
+    else:
+        logging.log("[Repo de instalação automática] Não ativado", level=xbmc.LOGINFO)
 
-# INSTALLED BUILD CHECK
-if CONFIG.get_setting('installed') == 'true':
-    logging.log("[Build instalado,Check] Iniciado", level=xbmc.LOGINFO)
-    installed_build_check()
-else:
-    logging.log("[Build instalado,Check] Não habilitado", level=xbmc.LOGINFO)
+    # REINSTALL ELIGIBLE BINARIES
+    binarytxt = os.path.join(CONFIG.USERDATA, 'build_binaries.txt')
+    if os.path.exists(binarytxt):
+        logging.log("[Detecção binária] Reinstalando Add-ons binários qualificados", level=xbmc.LOGINFO)
+        from resources.libs import restore
+        restore.restore('binaries')
+    else:
+        logging.log("[Detecção binária] Add-ons binários qualificados para reinstalar", level=xbmc.LOGINFO)
 
-# SAVE TRAKT
-if CONFIG.get_setting('keeptrakt') == 'true':
-    logging.log("[Trakt Data] Iniciado", level=xbmc.LOGINFO)
-    save_trakt()
-else:
-    logging.log("[Trakt Data] Não habilitado", level=xbmc.LOGINFO)
+    # AUTO UPDATE WIZARD
+    if CONFIG.AUTOUPDATE == 'Yes':
+        logging.log("[Assistente de atualização automática] iniciado", level=xbmc.LOGINFO)
+        update.wizard_update()
+    else:
+        logging.log("[Assistente de atualização automática] Não habilitado", level=xbmc.LOGINFO)
 
-# SAVE DEBRID
-if CONFIG.get_setting('keepdebrid') == 'true':
-    logging.log("[Debrid Data] Iniciado", level=xbmc.LOGINFO)
-    save_debrid()
-else:
-    logging.log("[Debrid Data] Não habilitado", level=xbmc.LOGINFO)
+    # SHOW NOTIFICATIONS
+    if CONFIG.ENABLE_NOTIFICATION == 'Yes':
+        show_notification()
+    else:
+        logging.log('[Notifications] Não habilitado', level=xbmc.LOGINFO)
 
-# SAVE LOGIN
-if CONFIG.get_setting('keeplogin') == 'true':
-    logging.log("[Login Info] Iniciado", level=xbmc.LOGINFO)
-    save_login()
-else:
-    logging.log("[Login Info] Não habilitado", level=xbmc.LOGINFO)
+    # INSTALLED BUILD CHECK
+    if CONFIG.get_setting('installed') == 'true':
+        logging.log("[Build instalado,Check] Iniciado", level=xbmc.LOGINFO)
+        installed_build_check()
+    else:
+        logging.log("[Build instalado,Check] Não habilitado", level=xbmc.LOGINFO)
 
-# AUTO CLEAN
-if CONFIG.get_setting('autoclean') == 'true':
-    logging.log("[Limpeza Automática] Iniciado", level=xbmc.LOGINFO)
-    auto_clean()
-else:
-    logging.log('[Limpeza Automática] Não habilitado', level=xbmc.LOGINFO)
+    # SAVE TRAKT
+    if CONFIG.get_setting('keeptrakt') == 'true':
+        logging.log("[Trakt Data] Iniciado", level=xbmc.LOGINFO)
+        save_trakt()
+    else:
+        logging.log("[Trakt Data] Não habilitado", level=xbmc.LOGINFO)
+
+    # SAVE DEBRID
+    if CONFIG.get_setting('keepdebrid') == 'true':
+        logging.log("[Debrid Data] Iniciado", level=xbmc.LOGINFO)
+        save_debrid()
+    else:
+        logging.log("[Debrid Data] Não habilitado", level=xbmc.LOGINFO)
+
+    # SAVE LOGIN
+    if CONFIG.get_setting('keeplogin') == 'true':
+        logging.log("[Login Info] Iniciado", level=xbmc.LOGINFO)
+        save_login()
+    else:
+        logging.log("[Login Info] Não habilitado", level=xbmc.LOGINFO)
+
+    # AUTO CLEAN
+    if CONFIG.get_setting('autoclean') == 'true':
+        logging.log("[Limpeza Automática] Iniciado", level=xbmc.LOGINFO)
+        auto_clean()
+    else:
+        logging.log('[Limpeza Automática] Não habilitado', level=xbmc.LOGINFO)
+
+
+try:
+    run_startup()
+except Exception as e:
+    import traceback
+    logging.log('[KelTec Wizard] Erro na inicialização: {0}'.format(traceback.format_exc()), level=xbmc.LOGERROR)
