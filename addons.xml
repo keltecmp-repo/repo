@@ -545,7 +545,7 @@ Previous changes:
   </extension>
 </addon>
 
-<addon id="plugin.program.keltec.wizard" name="[B][COLOR gold]KelTec [/COLOR]Open Wizard[/B]" version="3.1.0" provider-name="Team KelTec Media Play">
+<addon id="plugin.program.keltec.wizard" name="[B][COLOR gold]KelTec [/COLOR]Open Wizard[/B]" version="3.1.1" provider-name="Team KelTec Media Play">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="script.module.requests" />
