@@ -545,11 +545,10 @@ Previous changes:
   </extension>
 </addon>
 
-<addon id="plugin.program.keltec.wizard" name="[B][COLOR gold]KelTec [/COLOR]Open Wizard[/B] Matrix" version="3.0" provider-name="Team KelTec Media Play">
+<addon id="plugin.program.keltec.wizard" name="[B][COLOR gold]KelTec [/COLOR]Open Wizard[/B]" version="3.1.0" provider-name="Team KelTec Media Play">
     <requires>
-        <import addon="xbmc.python" version="3.1.0" />
+        <import addon="xbmc.python" version="3.0.0" />
         <import addon="script.module.requests" />
-        <import addon="script.module.six" />
         <import addon="script.kodi.android.update" optional="true" version="1.1.7" />
         <import addon="script.speedtester" optional="true" version="1.1.2" />
     </requires>
@@ -561,16 +560,26 @@ Previous changes:
     <extension point="xbmc.service" library="startup.py" start="startup" />
     
     <extension point="xbmc.addon.metadata">
-        <summary lang="en">[COLOR gold]Open[/COLOR]Wizard</summary>
-        <description lang="en">[COLOR gold]Open[/COLOR]O Wizard oferece muitos recursos de manutenção, salvamento seletivo de dados complementares e instalações de compilação automatizadas.\nInstalador KelTe-Media-Play Wizard, Para Versão do Kodi v19_Matrix, 20, 21 &amp; 22+, não aceite Imitações.</description>
+        <summary lang="en">[COLOR gold]KelTec Open Wizard[/COLOR] — Kodi 21 (Omega) / 22 (Piers)</summary>
+        <description lang="en">[COLOR gold]KelTec Open Wizard[/COLOR] oferece muitos recursos de manutenção, salvamento seletivo de dados complementares, backup/restauração e instalações de compilação automatizadas.\nAtualizado e modernizado para Kodi 21 (Omega) e Kodi 22 (Piers) — Python 3, 100% código limpo. Não aceite imitações.</description>
         <disclaimer lang="en">[COLOR darkgrey][B] KelTec-Media-Play[/COLOR][COLOR crimson] O autor não é de forma alguma afiliado à Kodi, à Team Kodi ou à XBMC Foundation. Este é um recurso sem fins lucrativos, organizado exclusivamente para fins educacionais e protegido pela doutrina de uso justo da Lei de Direitos Autorais, especificamente a seção 107, que promove a liberdade de expressão, permitindo o uso não licenciado de obras protegidas por direitos autorais; nao tem nenhuma afiliação com o provedor de conteúdo.[/COLOR][COLOR darkgrey] KelTec-Media-Play o Futuro é Agora![/COLOR][/B]</disclaimer>
 		<platform>all</platform>
-        <reuselanguageinvoker>false</reuselanguageinvoker>
+        <reuselanguageinvoker>true</reuselanguageinvoker>
         <source>https://www.keltecmp.ebj.re/</source>
         <news>
-Add-on KelTec Open Wizard
-1.0.0
- - Initial Commit
+v3.1.0 — Modernização Kodi 21 (Omega) / 22 (Piers)
+ - Compatível com Kodi 21 e Kodi 22 (xbmc.python 3.0.0)
+ - Removida a dependência script.module.six
+ - Removido o módulo cgi (removido no Python 3.13): agora usa urllib.parse.parse_qs
+ - Removido ElementTree.getiterator (removido no Python 3.9): agora usa .iter()
+ - Removidas APIs descontinuadas de datetime (utcnow/utcfromtimestamp)
+ - Leitura de arquivos/logs tolerante a encoding (UTF-8 com fallback Latin-1)
+ - Tratamento de erro na abertura do addon com diálogo visível
+ - Corrigido cálculo de limpeza do log por tamanho (divisão inteira)
+ - Substituído eval() por ast.literal_eval() (whitelist e configurações de addons)
+ - ListItems modernizados com setArt() (inclui fanart)
+ - Removidos utilitário de ofuscação (encrypt_lambda.py) e zipfile legado Python 2
+ - Código-fonte 100% limpo: uservar.py desofuscado, sem .pyc/__pycache__
         </news>
         <assets>
             <icon>icon.png</icon>
