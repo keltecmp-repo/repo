@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.keltecmp-xtream"
        name="[B][COLOR silver]KelTec Media Play Xtream[/COLOR][/B]"
-       version="4.8.4"
+       version="4.8.5"
        provider-name="Team KelTec">
 
     <requires>
@@ -9,17 +9,17 @@
         <import addon="script.module.requests"/>
     </requires>
 
-    <!-- Plugin principal (precisa ser o PRIMEIRO ponto de extensÃ£o: o Kodi classifica o add-on por ele) -->
+    <!-- Plugin principal (precisa ser o PRIMEIRO ponto de extensão: o Kodi classifica o add-on por ele) -->
     <extension point="xbmc.python.pluginsource"
                library="main.py">
         <provides>video</provides>
     </extension>
 
-    <!-- ServiÃ§o de atualizaÃ§Ã£o -->
+    <!-- Serviço de atualização -->
     <extension point="xbmc.service"
                library="service_refresh.py"/>
 
-    <!-- RepositÃ³rio KelTec -->
+    <!-- Repositório KelTec -->
     <extension point="xbmc.addon.repository"
                name="KelTecMP Repo">
         <dir>
@@ -30,12 +30,12 @@
         </dir>
     </extension>
 
-    <!-- InformaÃ§Ãµes do Add-on -->
+    <!-- Informações do Add-on -->
     <extension point="xbmc.addon.metadata">
 
         <summary lang="en_GB">KelTec Media Play Xtream - TV, Movies, Series, EPG and Global Search.</summary>
 
-        <summary lang="pt_BR">KelTec Media Play Xtream - TV, filmes, sÃ©ries, EPG e busca global.</summary>
+        <summary lang="pt_BR">KelTec Media Play Xtream - TV, filmes, séries, EPG e busca global.</summary>
 
         <description lang="en_GB">
 [COLOR orange][B]KelTec Media Play[/B][/COLOR]
@@ -51,9 +51,9 @@ NOTE: The add-on creator does not host media content. The add-on organizes and i
 [COLOR darkorange][B]KelTec Media Play[/B][/COLOR]
 
 [COLOR silver]
-O add-on oferece acesso a links organizados de TV, filmes, sÃ©ries e entretenimento online.
+O add-on oferece acesso a links organizados de TV, filmes, séries e entretenimento online.
 
-OBS.: O criador deste add-on nÃ£o hospeda conteÃºdos de mÃ­dia. O add-on organiza e indexa links provenientes de fontes externas.
+OBS.: O criador deste add-on não hospeda conteúdos de mídia. O add-on organiza e indexa links provenientes de fontes externas.
 [/COLOR]
         </description>
 
@@ -65,7 +65,7 @@ The author is not affiliated with Kodi, Team Kodi or the XBMC Foundation. This i
 [COLOR darkgrey][B]KelTec Media Play[/B][/COLOR]
 
 [COLOR crimson]
-O autor nÃ£o possui vÃ­nculo ou afiliaÃ§Ã£o com o Kodi, a Team Kodi ou a XBMC Foundation. Este Ã© um projeto independente e sem fins lucrativos. O add-on nÃ£o hospeda arquivos de mÃ­dia nem possui afiliaÃ§Ã£o com provedores de conteÃºdo.
+O autor não possui vínculo ou afiliação com o Kodi, a Team Kodi ou a XBMC Foundation. Este é um projeto independente e sem fins lucrativos. O add-on não hospeda arquivos de mídia nem possui afiliação com provedores de conteúdo.
 [/COLOR]
         </disclaimer>
 
@@ -100,7 +100,7 @@ v4.6.17
 - Aviso "Ainda buscando nos servidores..." enquanto a busca longa continua, no lugar de encerrar a tela.
 
 v4.6.16
-- Ficha do TMDB/Trakt sem os caracteres que viravam quadradinho: as estrelas da nota sairam do texto (a nota aparece uma unica vez, com o icone da skin) e titulo, sinopse, genero, elenco e direcao passam por uma limpeza de emojis, simbolos e espacos exÃ³ticos que a fonte do Kodi nao desenha.
+- Ficha do TMDB/Trakt sem os caracteres que viravam quadradinho: as estrelas da nota sairam do texto (a nota aparece uma unica vez, com o icone da skin) e titulo, sinopse, genero, elenco e direcao passam por uma limpeza de emojis, simbolos e espacos exóticos que a fonte do Kodi nao desenha.
 - Titulo e ficha com acentuacao correta (Lancamento, Genero, Direcao, Estudio, Duracao) e separadores simples entre os campos.
 - Busca do TMDB/Trakt mais confiavel: o clique/Voltar dado na ficha nao vaza mais para a grade. Antes, as vezes a tela voltava para o item aberto (ou para o botao Buscar) e so o segundo clique mostrava os resultados; agora os resultados da busca aparecem sozinhos.
 
@@ -169,7 +169,7 @@ v4.6.6
 - O audio/video nao desalinha mais quando o emissor reinicia o encoder no meio do programa: a linha do tempo e reescrita em sequencia continua, sem "large audio sync error".
 - Se um segmento antigo ja saiu da janela do CDN, o canal segue no ponto mais novo em vez de travar (emenda sem buraco, sem voltar no tempo).
 - Guardiao da TV ao vivo: se o canal travar ou cair por falha de rede, o add-on reabre o MESMO canal automaticamente (ate 3 tentativas, com aviso na tela). Stop normal seu nao e desfeito.
-- Novo ajuste em Configuracoes > Player e EPG: "Buffer da TV ao vivo (segundos)" â€” 22 s por padrao; aumente se sua internet oscila, diminua para trocar de canal mais rapido.
+- Novo ajuste em Configuracoes > Player e EPG: "Buffer da TV ao vivo (segundos)" — 22 s por padrao; aumente se sua internet oscila, diminua para trocar de canal mais rapido.
 - Pluto TV e filmes/series seguem no caminho antigo, sem nenhuma mudanca de comportamento.
 
 v4.6.5
@@ -177,7 +177,7 @@ v4.6.5
 - O proxy local ganhou realinhamento de PTS/DTS: se o emissor reinicia o encoder, entra publicidade ou o CDN troca de servidor no meio do canal, os carimbos de tempo sao corrigidos em vez de voltarem para tras.
 - Segmentos passam a ser identificados pelo numero da playlist (#EXT-X-MEDIA-SEQUENCE), nao mais pela URL completa: token rotativo do CDN nao faz o mesmo trecho ser baixado de novo.
 - Se o painel anunciar .m3u8 mas nao entregar um manifesto valido, o canal continua no modo TS automaticamente (teste rapido antes de abrir, sem tela parada).
-- Opcao nova em Configuracoes > Player e EPG: "HLS ao vivo adaptativo (corrige o canal que rebobina/repete)" â€” ligada por padrao.
+- Opcao nova em Configuracoes > Player e EPG: "HLS ao vivo adaptativo (corrige o canal que rebobina/repete)" — ligada por padrao.
 
 v4.6.4
 - Pluto TV agora tem botao proprio na tela inicial da skin: tile no tema KelTec Media'Play (icone dourado do planeta) e atalho nos temas IBO Pro e IBO Pro 1, no mesmo estilo dos demais botoes.

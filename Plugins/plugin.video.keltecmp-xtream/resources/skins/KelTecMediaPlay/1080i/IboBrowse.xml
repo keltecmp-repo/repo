@@ -1485,6 +1485,8 @@
       </control>
       <control type="image"><left>418</left><top>774</top><width>26</width><height>26</height><texture>kt_ic_heart.png</texture><aspectratio>keep</aspectratio></control>
       <control type="label"><left>444</left><top>750</top><width>138</width><height>70</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.t_fav)]</label></control>
+
+
     </control>
     <control type="group">
       <left>0</left>
@@ -1609,6 +1611,7 @@
         <texture>kt_ic_heart.png</texture>
         <aspectratio>keep</aspectratio>
       </control>
+
       <control type="button" id="413"><onclick condition="String.IsEqual(Window.Property(ibo.clk),413a)">SetProperty(ibo.clk,413b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),413a)">SetProperty(ibo.clk,413a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),413a)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),413b)" reversible="false"><effect type="zoom" start="100" end="92" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="108.696" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
         <left>1790</left>
         <top>128</top>
@@ -1616,7 +1619,7 @@
         <height>40</height>
         <texturefocus border="8">kt_btn_f.png</texturefocus>
         <texturenofocus border="8">kt_btn.png</texturenofocus>
-        <onleft>415</onleft>
+        <onleft>411</onleft>
         <onright>413</onright>
         <onup>101</onup>
         <ondown>301</ondown>

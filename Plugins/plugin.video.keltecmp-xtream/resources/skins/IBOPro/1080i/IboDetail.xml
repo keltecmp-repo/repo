@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!-- ibo-click-fx: efeito de clique (pulso) em botoes e itens de lista -->
 <window>
   <defaultcontrol always="true">501</defaultcontrol>
@@ -246,8 +246,10 @@
         <texturefocus border="18">ibo_play_f.png</texturefocus>
         <texturenofocus border="18">ibo_play.png</texturenofocus>
         <onleft>500</onleft>
+        <onright condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</onright>
         <onright>501</onright>
         <onup>500</onup>
+        <ondown condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</ondown>
         <ondown>501</ondown>
       </control>
       <control type="image">
@@ -268,6 +270,56 @@
         <align>left</align>
         <aligny>center</aligny>
         <label>$INFO[Window.Property(ibo.t_play)]</label>
+      </control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(ibo.kind),movie) + !String.IsEqual(Window.Property(ibo.cast_enabled),false)</visible>
+      <animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),503a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),503b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <left>440</left>
+      <top>540</top>
+      <control type="button" id="503"><onclick condition="String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503a)</onclick>
+        <left>0</left>
+        <top>0</top>
+        <width>300</width>
+        <height>70</height>
+        <texturefocus border="24">kt_pill_f.png</texturefocus>
+        <texturenofocus border="24">kt_pill.png</texturenofocus>
+        <onleft>501</onleft>
+        <onright>503</onright>
+        <onup>501</onup>
+        <ondown>503</ondown>
+      </control>
+      <control type="image">
+        <left>26</left>
+        <top>19</top>
+        <width>32</width>
+        <height>32</height>
+        <texture>kt_ic_dl.png</texture>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>72</left>
+        <top>0</top>
+        <width>210</width>
+        <height>70</height>
+        <font>font15_title</font>
+        <textcolor>FFF4D03F</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_cast)]</label>
+        <visible>Control.HasFocus(503)</visible>
+      </control>
+      <control type="label">
+        <left>72</left>
+        <top>0</top>
+        <width>210</width>
+        <height>70</height>
+        <font>font15_title</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>left</align>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(ibo.t_cast)]</label>
+        <visible>!Control.HasFocus(503)</visible>
       </control>
     </control>
     <control type="label">
@@ -293,14 +345,16 @@
       <control type="list" id="510">
         <left>0</left>
         <top>0</top>
-        <width>1740</width>
+        <width>1450</width>
         <height>64</height>
         <orientation>horizontal</orientation>
         <scrolltime>150</scrolltime>
+        <onup condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</onup>
         <onup>500</onup>
         <ondown>520</ondown>
-        <onleft>510</onleft>
-        <onright>510</onright>
+        <onleft>500</onleft>
+        <onright condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</onright>
+        <onright>520</onright>
         <itemlayout width="230" height="64">
           <control type="image">
             <left>0</left>
@@ -377,6 +431,47 @@
           </control>
         </control></focusedlayout>
       </control>
+      <control type="group">
+        <visible>!String.IsEqual(Window.Property(ibo.cast_enabled),false)</visible>
+        <left>1470</left>
+        <top>0</top>
+        <width>270</width>
+        <height>60</height>
+        <control type="button" id="503">
+          <onclick condition="String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503b)</onclick>
+          <onclick condition="!String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503a)</onclick>
+          <left>0</left>
+          <top>0</top>
+          <width>270</width>
+          <height>60</height>
+          <texturefocus border="24">kt_pill_f.png</texturefocus>
+          <texturenofocus border="24">kt_pill.png</texturenofocus>
+          <onleft>520</onleft>
+          <onright>503</onright>
+          <onup>500</onup>
+          <ondown condition="Control.IsVisible(510)">510</ondown>
+          <ondown>520</ondown>
+        </control>
+        <control type="image">
+          <left>20</left>
+          <top>14</top>
+          <width>30</width>
+          <height>30</height>
+          <texture>kt_ic_dl.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>60</left>
+          <top>0</top>
+          <width>190</width>
+          <height>60</height>
+          <font>font13</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <align>left</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window.Property(ibo.t_cast)]</label>
+        </control>
+      </control>
     </control>
     <control type="group">
       <left>90</left>
@@ -393,9 +488,12 @@
         <height>440</height>
         <orientation>vertical</orientation>
         <scrolltime>150</scrolltime>
-        <onup>510</onup>
+        <onup condition="Control.IsVisible(510)">510</onup>
+        <onup condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</onup>
+        <onup>500</onup>
         <ondown>520</ondown>
-        <onleft>520</onleft>
+        <onleft>500</onleft>
+        <onright condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">503</onright>
         <onright>520</onright>
         <itemlayout height="96" width="1740">
           <control type="image">
@@ -765,3 +863,5 @@
     </control>
   </controls>
 </window>
+
+

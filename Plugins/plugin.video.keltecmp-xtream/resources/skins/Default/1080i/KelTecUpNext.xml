@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+  <defaultcontrol always="true">3011</defaultcontrol>
+  <zorder>99</zorder>
+  <animation type="WindowOpen" reversible="false">
+    <effect type="fade" start="0" end="100" time="220"/>
+    <effect type="slide" start="0,80" end="0,0" time="260" tween="cubic" easing="out"/>
+  </animation>
+  <animation type="WindowClose" reversible="false">
+    <effect type="fade" start="100" end="0" time="180"/>
+    <effect type="slide" start="0,0" end="0,60" time="180" tween="cubic" easing="in"/>
+  </animation>
+  <controls>
+    <control type="image">
+      <left>900</left><top>610</top><width>960</width><height>400</height>
+      <texture border="18">dialog_bg.png</texture>
+      <colordiffuse>FA141416</colordiffuse>
+    </control>
+    <control type="image">
+      <left>900</left><top>610</top><width>960</width><height>400</height>
+      <texture border="18">dialog_bg.png</texture>
+      <colordiffuse>F50A0A0C</colordiffuse>
+    </control>
+    <control type="image">
+      <left>900</left><top>610</top><width>960</width><height>400</height>
+      <texture border="18">dialog_border.png</texture>
+      <colordiffuse>FFF2C94C</colordiffuse>
+    </control>
+    <control type="image">
+      <left>930</left><top>640</top><width>230</width><height>340</height>
+      <texture fallback="icon.png">$INFO[Window.Property(keltec.upnext.thumb)]</texture>
+      <aspectratio>scale</aspectratio>
+    </control>
+    <control type="image">
+      <left>926</left><top>636</top><width>238</width><height>348</height>
+      <texture border="12">dialog_border.png</texture>
+    </control>
+
+    <control type="label">
+      <left>1190</left><top>645</top><width>620</width><height>34</height>
+      <font>font12</font><textcolor>FFF4D03F</textcolor>
+      <align>left</align><aligny>center</aligny>
+      <label>PRÓXIMO EPISÓDIO</label>
+    </control>
+    <control type="label">
+      <left>1190</left><top>684</top><width>620</width><height>50</height>
+      <font>font15_title</font><textcolor>FFFFFFFF</textcolor>
+      <align>left</align><aligny>center</aligny><scroll>true</scroll>
+      <label>$INFO[Window.Property(keltec.upnext.title)]</label>
+    </control>
+    <control type="label">
+      <left>1190</left><top>734</top><width>620</width><height>34</height>
+      <font>font12</font><textcolor>FFE6E6E6</textcolor>
+      <align>left</align><aligny>center</aligny>
+      <label>$INFO[Window.Property(keltec.upnext.tvshowtitle)]</label>
+    </control>
+    <control type="textbox">
+      <left>1190</left><top>774</top><width>620</width><height>96</height>
+      <font>font12</font><textcolor>FFF0F0F0</textcolor>
+      <align>left</align>
+      <label>$INFO[Window.Property(keltec.upnext.plot)]</label>
+      <autoscroll time="2500" delay="2500" repeat="4000">true</autoscroll>
+    </control>
+    <control type="label">
+      <left>1190</left><top>876</top><width>620</width><height>28</height>
+      <font>font12</font><textcolor>FFE0C46A</textcolor>
+      <align>left</align><aligny>center</aligny>
+      <label>Começando em $INFO[Window.Property(keltec.upnext.remaining)]s</label>
+    </control>
+
+    <control type="group">
+      <left>1190</left><top>910</top><width>650</width><height>74</height>
+      <control type="button" id="3011">
+        <left>0</left><top>0</top><width>250</width><height>58</height>
+        <texturefocus border="24">item_focused.png</texturefocus>
+        <texturenofocus border="24">item_normal.png</texturenofocus>
+        <label>Assistir agora</label>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <focusedcolor>FF2A2308</focusedcolor>
+        <align>center</align><aligny>center</aligny>
+        <onleft>3013</onleft><onright>3012</onright><onup>3011</onup><ondown>3011</ondown>
+      </control>
+      <control type="button" id="3012">
+        <left>260</left><top>0</top><width>150</width><height>58</height>
+        <texturefocus border="24">item_focused.png</texturefocus>
+        <texturenofocus border="24">item_normal.png</texturenofocus>
+        <label>Fechar</label>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <focusedcolor>FF2A2308</focusedcolor>
+        <align>center</align><aligny>center</aligny>
+        <onleft>3011</onleft><onright>3013</onright><onup>3012</onup><ondown>3012</ondown>
+      </control>
+      <control type="button" id="3013">
+        <left>420</left><top>0</top><width>220</width><height>58</height>
+        <texturefocus border="24">item_focused.png</texturefocus>
+        <texturenofocus border="24">item_normal.png</texturenofocus>
+        <label>$INFO[Window.Property(keltec.upnext.skiplabel)]</label>
+        <font>font12</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <focusedcolor>FF2A2308</focusedcolor>
+        <align>center</align><aligny>center</aligny>
+        <onleft>3012</onleft><onright>3011</onright><onup>3013</onup><ondown>3013</ondown>
+      </control>
+    </control>
+  </controls>
+</window>

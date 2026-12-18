@@ -99,6 +99,7 @@
         <setting id="menu_show_pvrsync" type="bool" label="Sync IPTV + Proxy" default="true"/>
         <setting id="menu_show_pvrguide" type="bool" label="Guia IPTV (Proxy)" default="true"/>
         <setting id="menu_show_addons" type="bool" label="Meus Add-ons" default="true"/>
+        <setting id="menu_show_cast" type="bool" label="Espelhar (DLNA/TV)" default="false"/>
         <setting id="menu_show_reload" type="bool" label="Atualizar servidores" default="false"/>
         <setting id="menu_show_parental" type="bool" label="Controle parental" default="true"/>
         <setting id="menu_show_account" type="bool" label="Informações da conta" default="false"/>
