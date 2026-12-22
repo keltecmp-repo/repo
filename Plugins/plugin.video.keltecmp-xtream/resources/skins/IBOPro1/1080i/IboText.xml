@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+  <defaultcontrol always="true">500</defaultcontrol>
+  <animation type="WindowOpen" reversible="false">
+    <effect type="fade" start="0" end="100" time="180"/>
+    <effect type="zoom" start="94" end="100" center="960,540" time="220" tween="cubic" easing="out"/>
+  </animation>
+  <animation type="WindowClose" reversible="false">
+    <effect type="fade" start="100" end="0" time="130"/>
+  </animation>
+  <controls>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>ib1_white.png</texture>
+      <colordiffuse>A6000000</colordiffuse>
+    </control>
+    <control type="group">
+      <left>300</left><top>100</top><width>1320</width><height>880</height>
+      <control type="image">
+        <left>0</left><top>0</top><width>1320</width><height>880</height>
+        <texture border="16">ib1_dlg.png</texture>
+      </control>
+      <control type="image">
+        <left>44</left><top>34</top><width>64</width><height>64</height>
+        <texture>ib1_ic_info.png</texture>
+        <colordiffuse>FF2FB3E7</colordiffuse>
+        <aspectratio>keep</aspectratio>
+      </control>
+      <control type="label">
+        <left>128</left><top>34</top><width>1140</width><height>64</height>
+        <font>font15_title</font><textcolor>FFFFFFFF</textcolor>
+        <align>left</align><aligny>center</aligny>
+        <scroll>true</scroll>
+        <label>$INFO[Window.Property(ibo.txt_title)]</label>
+      </control>
+      <control type="image">
+        <left>44</left><top>112</top><width>1232</width><height>2</height>
+        <texture>ib1_div.png</texture>
+      </control>
+      <control type="textbox" id="500">
+        <left>48</left><top>134</top><width>1224</width><height>606</height>
+        <font>font13</font><textcolor>FFE6E6E6</textcolor>
+        <align>left</align>
+        <label>$INFO[Window.Property(ibo.txt_text)]</label>
+        <ondown>520</ondown>
+      </control>
+      <control type="label">
+        <left>48</left><top>754</top><width>1224</width><height>34</height>
+        <font>font12</font><textcolor>FF9A9A9A</textcolor>
+        <align>center</align><aligny>center</aligny>
+        <label>Use as setas para rolar o texto  -  Voltar fecha</label>
+      </control>
+      <control type="button" id="520">
+        <left>470</left><top>796</top><width>380</width><height>62</height>
+        <texturefocus border="8">ib1_btn_f.png</texturefocus>
+        <texturenofocus border="8">ib1_btn.png</texturenofocus>
+        <label>Fechar</label>
+        <font>font13</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFEB3B</focusedcolor>
+        <align>center</align><aligny>center</aligny>
+        <onup>500</onup><ondown>520</ondown><onleft>520</onleft><onright>520</onright>
+      </control>
+    </control>
+  </controls>
+</window>

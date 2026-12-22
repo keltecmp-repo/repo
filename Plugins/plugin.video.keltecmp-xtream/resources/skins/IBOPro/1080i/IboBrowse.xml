@@ -1136,7 +1136,7 @@
       <onup>101</onup>
       <ondown>305</ondown>
       <onleft>195</onleft>
-      <onright>411</onright>
+      <onright>423</onright>
       <itemlayout height="66" width="498">
           <control type="image">
             <left>0</left>
@@ -1287,6 +1287,24 @@
         <height>930</height>
         <texture border="10">ibo_panel.png</texture>
       </control>
+      <control type="button" id="423"><onclick condition="String.IsEqual(Window.Property(ibo.clk),423a)">SetProperty(ibo.clk,423b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),423a)">SetProperty(ibo.clk,423a)</onclick>
+        <left>16</left>
+        <top>692</top>
+        <width>572</width>
+        <height>48</height>
+        <texturefocus border="8">ibo_btn_f.png</texturefocus>
+        <texturenofocus border="8">ibo_btn.png</texturenofocus>
+        <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
+        <onright>423</onright>
+        <onup>101</onup>
+        <ondown>411</ondown>
+        <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
+        <label>$INFO[Window.Property(ibo.t_links)]</label>
+        <font>font13</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+      </control>
       <control type="image">
         <left>16</left>
         <top>16</top>
@@ -1344,7 +1362,7 @@
         <left>20</left>
         <top>452</top>
         <width>564</width>
-        <height>290</height>
+        <height>226</height>
         <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <label>$INFO[Container(300).ListItem.Property(ibo.plot)]</label>
@@ -1355,7 +1373,7 @@
         <left>20</left>
         <top>452</top>
         <width>564</width>
-        <height>290</height>
+        <height>226</height>
         <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <label>$INFO[Container(305).ListItem.Property(ibo.plot)]</label>
@@ -1372,7 +1390,9 @@
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
         <onright>412</onright>
-        <onup>411</onup>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
+        
+        <onup>101</onup>
         <ondown>411</ondown>
         <label>$INFO[Window.Property(ibo.t_fullscreen)]</label>
       <font>font13</font>
@@ -1389,6 +1409,7 @@
         <texturenofocus border="8">ibo_btn.png</texturenofocus>
         <onleft>411</onleft>
         <onright>414</onright>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>412</onup>
         <ondown>412</ondown>
         <label>$INFO[Window.Property(ibo.t_reload)]</label>
@@ -1406,6 +1427,7 @@
         <texturenofocus border="8">ibo_btn.png</texturenofocus>
         <onleft>412</onleft>
         <onright>414</onright>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>414</onup>
         <ondown>414</ondown>
         <label>$INFO[Window.Property(ibo.t_fav)]</label>

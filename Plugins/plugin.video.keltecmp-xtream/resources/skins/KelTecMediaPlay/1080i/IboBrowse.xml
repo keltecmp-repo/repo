@@ -1146,7 +1146,7 @@
       <onup>101</onup>
       <ondown>305</ondown>
       <onleft>195</onleft>
-      <onright>411</onright>
+      <onright>423</onright>
       <itemlayout height="66" width="498">
           <control type="image">
             <left>0</left>
@@ -1302,30 +1302,49 @@
         <height>836</height>
         <texture border="10">kt_panel.png</texture>
       </control>
+      <!-- Botao "Atualizar Links" (somente WebTV): sincroniza os links com o painel web -->
+      <control type="button" id="423"><onclick condition="String.IsEqual(Window.Property(ibo.clk),423a)">SetProperty(ibo.clk,423b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),423a)">SetProperty(ibo.clk,423a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),423a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="105" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),423b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="105" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+        <left>16</left>
+        <top>10</top>
+        <width>572</width>
+        <height>40</height>
+        <texturefocus border="8">kt_btn_f.png</texturefocus>
+        <texturenofocus border="8">kt_btn.png</texturenofocus>
+        <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
+        <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
+        <onright>423</onright>
+        <onup>101</onup>
+        <ondown condition="Player.HasVideo">419</ondown>
+        <ondown>411</ondown>
+        <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
+        <label></label>
+      </control>
+      <control type="image"><left>30</left><top>19</top><width>22</width><height>22</height><texture>kt_ic_reload.png</texture><colordiffuse>FFF4D03F</colordiffuse><aspectratio>keep</aspectratio><visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible></control>
+      <control type="label"><left>60</left><top>10</top><width>500</width><height>40</height><font>font13</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window.Property(ibo.t_links)]</label><visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible></control>
       <control type="image">
         <left>16</left>
-        <top>16</top>
+        <top>56</top>
         <width>572</width>
-        <height>322</height>
+        <height>286</height>
         <texture>kt_preview_default.png</texture>
         <aspectratio>scale</aspectratio>
         <visible>!Player.HasVideo</visible>
       </control>
       <control type="videowindow" id="400">
         <left>16</left>
-        <top>16</top>
+        <top>56</top>
         <width>572</width>
-        <height>322</height>
+        <height>286</height>
         <visible>Player.HasVideo</visible>
       </control>
-      <control type="image"><left>12</left><top>12</top><width>580</width><height>330</height><texture border="12">kt_frame.png</texture></control>
-      <control type="group"><left>30</left><top>30</top><visible>Player.HasVideo</visible><control type="image"><left>0</left><top>0</top><width>150</width><height>30</height><texture border="8">kt_chip_num.png</texture></control><control type="image"><left>12</left><top>9</top><width>12</width><height>12</height><texture>kt_dot.png</texture><colordiffuse>FFE53935</colordiffuse><animation type="Conditional" condition="true" pulse="true"><effect type="fade" start="100" end="30" time="900"/></animation></control><control type="label"><left>30</left><top>0</top><width>116</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>[B]AO VIVO[/B]</label></control></control>
+      <control type="image"><left>12</left><top>52</top><width>580</width><height>294</height><texture border="12">kt_frame.png</texture></control>
+      <control type="group"><left>30</left><top>70</top><visible>Player.HasVideo</visible><control type="image"><left>0</left><top>0</top><width>150</width><height>30</height><texture border="8">kt_chip_num.png</texture></control><control type="image"><left>12</left><top>9</top><width>12</width><height>12</height><texture>kt_dot.png</texture><colordiffuse>FFE53935</colordiffuse><animation type="Conditional" condition="true" pulse="true"><effect type="fade" start="100" end="30" time="900"/></animation></control><control type="label"><left>30</left><top>0</top><width>116</width><height>30</height><font>font12</font><textcolor>FFFFFFFF</textcolor><aligny>center</aligny><label>[B]AO VIVO[/B]</label></control></control>
       <!-- PiP: OK no video = tela cheia; X = parar. Selecionavel pelo controle remoto. -->
       <control type="button" id="419">
         <left>16</left>
-        <top>16</top>
+        <top>56</top>
         <width>572</width>
-        <height>322</height>
+        <height>286</height>
         <label></label>
         <visible>Player.HasVideo</visible>
         <onclick>Action(FullScreen)</onclick>
@@ -1337,7 +1356,7 @@
       </control>
       <control type="button" id="418">
         <left>544</left>
-        <top>26</top>
+        <top>66</top>
         <width>40</width>
         <height>40</height>
         <texturefocus border="6">kt_btn_f.png</texturefocus>
@@ -1437,7 +1456,9 @@
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
         <onright>412</onright>
-        <onup>419</onup>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
+        <onup condition="Player.HasVideo">419</onup>
+        <onup>101</onup>
         <ondown>411</ondown>
         <label></label>
       <font>font13</font>
@@ -1456,6 +1477,7 @@
         <texturenofocus border="8">kt_btn.png</texturenofocus>
         <onleft>411</onleft>
         <onright>414</onright>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>412</onup>
         <ondown>412</ondown>
         <label></label>
@@ -1474,7 +1496,9 @@
         <texturefocus border="8">kt_btn_f.png</texturefocus>
         <texturenofocus border="8">kt_btn.png</texturenofocus>
         <onleft>412</onleft>
+        <onright condition="String.IsEqual(Window.Property(ibo.layout),webtv)">414</onright>
         <onright>418</onright>
+        <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>414</onup>
         <ondown>414</ondown>
         <label></label>

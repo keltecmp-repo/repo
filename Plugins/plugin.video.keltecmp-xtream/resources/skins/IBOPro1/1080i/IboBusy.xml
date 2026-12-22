@@ -15,7 +15,7 @@
     <control type="group">
       <left>690</left>
       <top>400</top>
-      <visible>String.IsEmpty(Window(Home).Property(ibo.busy.hold)) + String.IsEmpty(Window(Home).Property(ibo.busy.kill))</visible>
+      <visible>String.IsEmpty(Window(Home).Property(ibo.busy.hold)) + String.IsEmpty(Window(Home).Property(ibo.busy.kill)) + !String.IsEmpty(Window(Home).Property(ibo.busy.state))</visible>
       <animation type="WindowOpen" reversible="false">
         <effect type="zoom" start="92" end="100" center="270,140" time="200" tween="back" easing="out"/>
       </animation>
@@ -28,7 +28,7 @@
         <left>198</left><top>24</top><width>144</width><height>144</height>
         <texture>ib1_spin_ring.png</texture>
         <aspectratio>keep</aspectratio>
-        <animation effect="rotate" start="0" end="-360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+        <animation effect="rotate" start="0" end="-360" center="auto" time="1000" loop="true" condition="!String.IsEmpty(Window(Home).Property(ibo.busy.state)) + String.IsEmpty(Window(Home).Property(ibo.busy.kill)) + String.IsEmpty(Window(Home).Property(ibo.busy.hold))">Conditional</animation>
       </control>
       <control type="image">
         <left>228</left><top>54</top><width>84</width><height>84</height>
