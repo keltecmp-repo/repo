@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
   <defaultcontrol always="true">609</defaultcontrol>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="180"/>
-    <effect type="zoom" start="92" end="100" center="960,540" time="220" tween="back" easing="out"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="130"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="button" id="609">
       <left>0</left><top>0</top><width>1</width><height>1</height>
@@ -29,12 +24,12 @@
       <control type="image">
         <left>44</left><top>30</top><width>8</width><height>62</height>
         <texture>ib1_white.png</texture>
-        <colordiffuse>FFFFEB3B</colordiffuse>
+        <colordiffuse>FFFFE08A</colordiffuse>
       </control>
       <control type="image">
         <left>66</left><top>34</top><width>52</width><height>52</height>
         <texture>ib1_ic_search.png</texture>
-        <colordiffuse>FFFFEB3B</colordiffuse>
+        <colordiffuse>FFFFE08A</colordiffuse>
         <aspectratio>keep</aspectratio>
       </control>
       <control type="label">
@@ -66,7 +61,7 @@
         <font>font15_title</font><textcolor>FFFFFFFF</textcolor>
         <align>left</align><aligny>center</aligny>
         <textoffsetx>100</textoffsetx>
-        <onleft>610</onleft><onright>610</onright><onup>610</onup><ondown>600</ondown>
+        <onleft>610</onleft><onright>610</onright><onup>610</onup><ondown>610</ondown>
         <hitrect x="-300" y="-110" w="1920" h="1080" />
         <visible>!String.IsEqual(Window.Property(ibo.inp_mask),1)</visible>
       </control>
@@ -80,21 +75,21 @@
         <font>font15_title</font><textcolor>FFFFFFFF</textcolor>
         <align>left</align><aligny>center</aligny>
         <textoffsetx>100</textoffsetx>
-        <onleft>611</onleft><onright>611</onright><onup>611</onup><ondown>600</ondown>
+        <onleft>611</onleft><onright>611</onright><onup>611</onup><ondown>611</ondown>
         <hitrect x="-300" y="-110" w="1920" h="1080" />
         <visible>String.IsEqual(Window.Property(ibo.inp_mask),1)</visible>
       </control>
       <control type="image">
         <left>70</left><top>156</top><width>40</width><height>40</height>
         <texture>ib1_ic_search.png</texture>
-        <colordiffuse>FFFFEB3B</colordiffuse>
+        <colordiffuse>FFFFE08A</colordiffuse>
         <aspectratio>keep</aspectratio>
         <visible>!String.IsEqual(Window.Property(ibo.inp_mask),1)</visible>
       </control>
       <control type="image">
         <left>70</left><top>156</top><width>40</width><height>40</height>
         <texture>ib1_ic_lock.png</texture>
-        <colordiffuse>FFFFEB3B</colordiffuse>
+        <colordiffuse>FFFFE08A</colordiffuse>
         <aspectratio>keep</aspectratio>
         <visible>String.IsEqual(Window.Property(ibo.inp_mask),1)</visible>
       </control>
@@ -122,6 +117,18 @@
         <texture>ib1_div.png</texture>
         <colordiffuse>55FFFFFF</colordiffuse>
       </control>
+      <!-- botao transparente (608): recebe o clique do mouse no lugar do edit nativo
+           (clicar no edit abriria o teclado do Kodi e jogaria o foco para o painel 600,
+           fazendo as letras seguintes virarem atalhos globais do Kodi). Fica ANTES do
+           painel 600 no XML: o teclado virtual (que vem depois) tem prioridade nos cliques. -->
+      <control type="button" id="608">
+        <left>0</left><top>0</top><width>1</width><height>1</height>
+        <texturefocus>ib1_white.png</texturefocus><texturenofocus>ib1_white.png</texturenofocus>
+        <colordiffuse>00FFFFFF</colordiffuse>
+        <pulseonselect>false</pulseonselect>
+        <hitrect x="-300" y="-110" w="1920" h="1080" />
+        <label></label>
+      </control>
       <control type="panel" id="600">
         <left>78</left><top>296</top><width>1164</width><height>450</height>
         <scrolltime>80</scrolltime>
@@ -130,10 +137,28 @@
             <left>3</left><top>3</top><width>110</width><height>68</height>
             <texture border="14">ib1_pill.png</texture>
           </control>
+          <control type="image">
+            <left>-4</left><top>-4</top><width>124</width><height>82</height>
+            <texture border="44">ib1_tab_glow.png</texture>
+            <visible>!String.IsEmpty(ListItem.Label2)</visible>
+          </control>
+          <control type="image">
+            <left>3</left><top>3</top><width>110</width><height>68</height>
+            <texture border="14">ib1_pill_f.png</texture>
+            <visible>!String.IsEmpty(ListItem.Label2)</visible>
+          </control>
           <control type="label">
             <left>3</left><top>3</top><width>110</width><height>68</height>
             <font>font13</font><textcolor>FFFFFFFF</textcolor>
             <align>center</align><aligny>center</aligny>
+            <visible>String.IsEmpty(ListItem.Label2)</visible>
+            <label>$INFO[ListItem.Label]</label>
+          </control>
+          <control type="label">
+            <left>3</left><top>3</top><width>110</width><height>68</height>
+            <font>font13</font><textcolor>FFFFE08A</textcolor>
+            <align>center</align><aligny>center</aligny>
+            <visible>!String.IsEmpty(ListItem.Label2)</visible>
             <label>$INFO[ListItem.Label]</label>
           </control>
         </itemlayout>
@@ -148,14 +173,14 @@
           </control>
           <control type="label">
             <left>3</left><top>3</top><width>110</width><height>68</height>
-            <font>font13</font><textcolor>FFFFEB3B</textcolor>
+            <font>font13</font><textcolor>FFFFE08A</textcolor>
             <align>center</align><aligny>center</aligny>
             <label>$INFO[ListItem.Label]</label>
           </control>
           <control type="image">
             <left>38</left><top>64</top><width>40</width><height>4</height>
             <texture>ib1_white.png</texture>
-            <colordiffuse>FFFFEB3B</colordiffuse>
+            <colordiffuse>FFFFE08A</colordiffuse>
           </control>
         </focusedlayout>
       </control>

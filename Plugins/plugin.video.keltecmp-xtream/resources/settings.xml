@@ -132,7 +132,6 @@
         <setting id="ibo_search_badges" type="bool" label="Busca: mostrar servidor e qualidade" default="true"/>
         <setting type="sep"/>
         <setting label="Avisos e carregamento" type="lsep"/>
-        <setting id="ibo_skin_dialogs" type="bool" label="Notificações/pop-ups no estilo da skin IBO Pro" default="true"/>
         <setting id="ibo_toast_style" type="labelenum" label="Notificações no topo da tela" values="Estilo da skin IBO Pro (recomendado)|Nativo do Kodi" default="Estilo da skin IBO Pro (recomendado)"/>
         <setting id="ibo_busy_spinner" type="bool" label="Carregamento com ícone da skin (no lugar do círculo)" default="true"/>
         <setting id="wm_enabled" type="bool" label="Marca d'água KelTec nos vídeos" default="true"/>
@@ -143,6 +142,10 @@
         <setting id="ibo_ep_tags" type="bool" label="Etiqueta CAP/EP ao lado da nota" default="true"/>
         <setting id="ibo_progress_ep" type="bool" label="Progresso mostra capítulo/episódio" default="true"/>
         <setting id="ibo_load_timeout" type="slider" label="Cancelar carregamento travado após (segundos)" range="20,10,120" option="int" default="50"/>
+        <setting type="sep"/>
+        <setting label="Ficha do filme/série" type="lsep"/>
+        <setting id="ibo_detail_show_trailer" type="bool" label="Mostrar botão Trailer na ficha" default="true"/>
+        <setting id="ibo_detail_show_search_all" type="bool" label="Mostrar botão Buscar em todas as fontes na ficha" default="true"/>
     </category>
 
     <category label="Desempenho e Aceleração">
@@ -165,6 +168,8 @@
                  action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=ia_status)"/>
         <setting label="Zerar o aprendizado da IA" type="action"
                  action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=ia_reset)"/>
+        <setting label="Assistente inteligente KelTec IA (diagnóstico do log, limpar cache, trocar servidor)" type="action"
+                 action="RunPlugin(plugin://plugin.video.keltecmp-xtream/?mode=ia_assistant)"/>
         <setting type="sep"/>
         <setting label="Navegação rápida (abrir, voltar e parar o vídeo sem esperar a rede)" type="lsep"/>
         <setting id="nav_fast_mode" type="bool" label="Menus em cache: retorno instantâneo, sem esperar a rede a cada clique" default="true"/>
@@ -336,9 +341,9 @@
         <setting type="sep"/>
         <setting label="Domínios fixos (opcional: vazio usa o painel)" type="lsep"/>
         <setting id="webtv2_domain" type="text" label="WebTV 2: site de catálogo (reserva, HTML)" default=""/>
-        <setting id="webtv2_player_domain" type="text" label="WebTV 2: API/player RedeFlix (ex.: https://redeflixapi.my)" default=""/>
+        <setting id="webtv2_player_domain" type="text" label="WebTV 2: API/player " default=""/>
         <setting id="webtv3_domain" type="text" label="WebTV 3: URL/domínio do canais.json" default=""/>
-        <setting id="webtv3_player_domain" type="text" label="WebTV 3: origem do player (ex.: https://sinaldvd.github.io)" default=""/>
+        <setting id="webtv3_player_domain" type="text" label="WebTV 3: origem do player " default=""/>
         <setting id="webtv3_hosts" type="text" label="WebTV 3: hosts de entrada extras (separe por vírgula)" default=""/>
     </category>
 

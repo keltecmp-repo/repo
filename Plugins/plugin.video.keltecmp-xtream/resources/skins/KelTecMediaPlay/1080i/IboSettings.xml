@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
   <defaultcontrol always="true">500</defaultcontrol>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="220"/>
-    <effect type="zoom" start="95" end="100" center="960,540" time="280" tween="cubic" easing="out"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="160"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -51,7 +46,7 @@
     </control>
     <control type="label">
       <left>78</left><top>134</top><width>380</width><height>30</height>
-      <font>font12</font><textcolor>FFF4D03F</textcolor>
+      <font>font12</font><textcolor>FFF6C453</textcolor>
       <align>left</align><aligny>center</aligny>
       <label>Categorias</label>
     </control>
@@ -80,7 +75,7 @@
         </control>
         <control type="label">
           <left>24</left><top>3</top><width>356</width><height>54</height>
-          <font>font13</font><textcolor>FFFFEB3B</textcolor>
+          <font>font13</font><textcolor>FFFFE08A</textcolor>
           <align>left</align><aligny>center</aligny>
           <scroll>true</scroll>
           <label>$INFO[ListItem.Label]</label>
@@ -141,7 +136,7 @@
         </control>
         <control type="label">
           <left>24</left><top>3</top><width>900</width><height>60</height>
-          <font>font13</font><textcolor>FFFFEB3B</textcolor>
+          <font>font13</font><textcolor>FFFFE08A</textcolor>
           <align>left</align><aligny>center</aligny>
           <scroll>true</scroll>
           <label>$INFO[ListItem.Label]</label>

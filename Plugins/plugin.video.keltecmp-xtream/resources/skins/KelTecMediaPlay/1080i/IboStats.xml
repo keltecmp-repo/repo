@@ -2,12 +2,8 @@
 <!-- IboStats: perfil e estatisticas de uso (gerada por lib/ibo_stats.py) -->
 <window>
   <defaultcontrol always="true">500</defaultcontrol>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="260"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="180"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -40,7 +36,7 @@
     <control type="label">
       <left>124</left><top>58</top><width>900</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>Seu perfil e seus hábitos de visualização</label>
@@ -58,18 +54,14 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="0" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="0" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>60</left><top>124</top><width>520</width><height>250</height>
       <texture border="10">kt_panel.png</texture>
     </control>
     <control type="image">
       <left>88</left><top>150</top><width>112</width><height>112</height>
-      <texture>kt_circle.png</texture>
-      <colordiffuse>FFF0CA4C</colordiffuse>
+      <texture>kt_circle_gold.png</texture>
     </control>
     <control type="label">
       <left>88</left><top>150</top><width>112</width><height>112</height>
@@ -113,7 +105,7 @@
     <control type="label">
       <left>88</left><top>282</top><width>464</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -127,7 +119,7 @@
     <control type="label">
       <left>88</left><top>338</top><width>464</width><height>30</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -136,10 +128,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="80" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="80" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>600</left><top>124</top><width>300</width><height>118</height>
       <texture border="14">kt_tile.png</texture>
@@ -147,7 +136,7 @@
     <control type="label">
       <left>622</left><top>132</top><width>256</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]REPRODUÇÕES[/B]</label>
@@ -164,7 +153,7 @@
     <control type="label">
       <left>622</left><top>208</top><width>256</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -177,7 +166,7 @@
     <control type="label">
       <left>942</left><top>132</top><width>256</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]TEMPO ASSISTIDO[/B]</label>
@@ -194,7 +183,7 @@
     <control type="label">
       <left>942</left><top>208</top><width>256</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -207,7 +196,7 @@
     <control type="label">
       <left>1262</left><top>132</top><width>256</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]DIAS ATIVOS[/B]</label>
@@ -224,7 +213,7 @@
     <control type="label">
       <left>1262</left><top>208</top><width>256</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -237,7 +226,7 @@
     <control type="label">
       <left>1582</left><top>132</top><width>256</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]SEQUÊNCIA[/B]</label>
@@ -254,7 +243,7 @@
     <control type="label">
       <left>1582</left><top>208</top><width>256</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -263,10 +252,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="150" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="150" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>600</left><top>256</top><width>406</width><height>118</height>
       <texture border="14">kt_tile.png</texture>
@@ -274,7 +260,7 @@
     <control type="label">
       <left>622</left><top>264</top><width>362</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]MELHOR HORÁRIO[/B]</label>
@@ -291,7 +277,7 @@
     <control type="label">
       <left>622</left><top>340</top><width>362</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -304,7 +290,7 @@
     <control type="label">
       <left>1048</left><top>264</top><width>362</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]DIA FAVORITO[/B]</label>
@@ -321,7 +307,7 @@
     <control type="label">
       <left>1048</left><top>340</top><width>362</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -334,7 +320,7 @@
     <control type="label">
       <left>1474</left><top>264</top><width>362</width><height>28</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]FONTE FAVORITA[/B]</label>
@@ -351,7 +337,7 @@
     <control type="label">
       <left>1474</left><top>340</top><width>362</width><height>26</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <scroll>true</scroll>
@@ -360,10 +346,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="230" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="230" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>60</left><top>398</top><width>520</width><height>330</height>
       <texture border="10">kt_panel.png</texture>
@@ -371,7 +354,7 @@
     <control type="label">
       <left>84</left><top>410</top><width>472</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]DISTRIBUIÇÃO POR TIPO[/B]</label>
@@ -379,7 +362,7 @@
     <control type="image">
       <left>86</left><top>448</top><width>56</width><height>3</height>
       <texture>kt_white.png</texture>
-      <colordiffuse>88F0CA4C</colordiffuse>
+      <colordiffuse>88F5C45A</colordiffuse>
     </control>
     <control type="label">
       <left>84</left><top>462</top><width>200</width><height>36</height>
@@ -392,7 +375,7 @@
     <control type="label">
       <left>250</left><top>462</top><width>306</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_t0_v)]</label>
@@ -413,7 +396,7 @@
     <control type="label">
       <left>250</left><top>546</top><width>306</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_t1_v)]</label>
@@ -434,7 +417,7 @@
     <control type="label">
       <left>250</left><top>630</top><width>306</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_t2_v)]</label>
@@ -447,10 +430,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="260" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="260" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>600</left><top>398</top><width>620</width><height>330</height>
       <texture border="10">kt_panel.png</texture>
@@ -458,7 +438,7 @@
     <control type="label">
       <left>624</left><top>410</top><width>572</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]POR FONTE[/B]</label>
@@ -466,7 +446,7 @@
     <control type="image">
       <left>626</left><top>448</top><width>56</width><height>3</height>
       <texture>kt_white.png</texture>
-      <colordiffuse>88F0CA4C</colordiffuse>
+      <colordiffuse>88F5C45A</colordiffuse>
     </control>
     <control type="label">
       <left>624</left><top>462</top><width>330</width><height>30</height>
@@ -480,7 +460,7 @@
     <control type="label">
       <left>960</left><top>462</top><width>236</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s0_v)]</label>
@@ -503,7 +483,7 @@
     <control type="label">
       <left>960</left><top>514</top><width>236</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s1_v)]</label>
@@ -526,7 +506,7 @@
     <control type="label">
       <left>960</left><top>566</top><width>236</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s2_v)]</label>
@@ -549,7 +529,7 @@
     <control type="label">
       <left>960</left><top>618</top><width>236</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s3_v)]</label>
@@ -572,7 +552,7 @@
     <control type="label">
       <left>960</left><top>670</top><width>236</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s4_v)]</label>
@@ -586,7 +566,7 @@
     <control type="label">
       <left>624</left><top>470</top><width>572</width><height>60</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_s_empty)]</label>
@@ -594,10 +574,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="290" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="290" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>1240</left><top>398</top><width>620</width><height>330</height>
       <texture border="10">kt_panel.png</texture>
@@ -605,7 +582,7 @@
     <control type="label">
       <left>1264</left><top>410</top><width>572</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]MAIS ASSISTIDOS[/B]</label>
@@ -613,12 +590,12 @@
     <control type="image">
       <left>1266</left><top>448</top><width>56</width><height>3</height>
       <texture>kt_white.png</texture>
-      <colordiffuse>88F0CA4C</colordiffuse>
+      <colordiffuse>88F5C45A</colordiffuse>
     </control>
     <control type="label">
       <left>1264</left><top>462</top><width>36</width><height>30</height>
       <font>font13</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>[B]$INFO[Window.Property(ibo.st_n0_r)][/B]</label>
@@ -635,7 +612,7 @@
     <control type="label">
       <left>1700</left><top>462</top><width>136</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n0_v)]</label>
@@ -649,7 +626,7 @@
     <control type="label">
       <left>1264</left><top>514</top><width>36</width><height>30</height>
       <font>font13</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>[B]$INFO[Window.Property(ibo.st_n1_r)][/B]</label>
@@ -666,7 +643,7 @@
     <control type="label">
       <left>1700</left><top>514</top><width>136</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n1_v)]</label>
@@ -680,7 +657,7 @@
     <control type="label">
       <left>1264</left><top>566</top><width>36</width><height>30</height>
       <font>font13</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>[B]$INFO[Window.Property(ibo.st_n2_r)][/B]</label>
@@ -697,7 +674,7 @@
     <control type="label">
       <left>1700</left><top>566</top><width>136</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n2_v)]</label>
@@ -711,7 +688,7 @@
     <control type="label">
       <left>1264</left><top>618</top><width>36</width><height>30</height>
       <font>font13</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>[B]$INFO[Window.Property(ibo.st_n3_r)][/B]</label>
@@ -728,7 +705,7 @@
     <control type="label">
       <left>1700</left><top>618</top><width>136</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n3_v)]</label>
@@ -742,7 +719,7 @@
     <control type="label">
       <left>1264</left><top>670</top><width>36</width><height>30</height>
       <font>font13</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>[B]$INFO[Window.Property(ibo.st_n4_r)][/B]</label>
@@ -759,7 +736,7 @@
     <control type="label">
       <left>1700</left><top>670</top><width>136</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n4_v)]</label>
@@ -773,7 +750,7 @@
     <control type="label">
       <left>1264</left><top>470</top><width>572</width><height>60</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_n_empty)]</label>
@@ -781,10 +758,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="340" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="340" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>60</left><top>748</top><width>860</width><height>270</height>
       <texture border="10">kt_panel.png</texture>
@@ -792,7 +766,7 @@
     <control type="label">
       <left>84</left><top>760</top><width>812</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]ATIVIDADE MENSAL[/B]</label>
@@ -800,7 +774,7 @@
     <control type="image">
       <left>86</left><top>798</top><width>56</width><height>3</height>
       <texture>kt_white.png</texture>
-      <colordiffuse>88F0CA4C</colordiffuse>
+      <colordiffuse>88F5C45A</colordiffuse>
     </control>
     <control type="image">
       <left>84</left><top>962</top><width>816</width><height>2</height>
@@ -818,7 +792,7 @@
     <control type="label">
       <left>84</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m0_v)]</label>
@@ -834,7 +808,7 @@
     <control type="label">
       <left>220</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m1_v)]</label>
@@ -850,7 +824,7 @@
     <control type="label">
       <left>356</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m2_v)]</label>
@@ -866,7 +840,7 @@
     <control type="label">
       <left>492</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m3_v)]</label>
@@ -882,7 +856,7 @@
     <control type="label">
       <left>628</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m4_v)]</label>
@@ -898,7 +872,7 @@
     <control type="label">
       <left>764</left><top>990</top><width>136</width><height>26</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>center</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m5_v)]</label>
@@ -906,7 +880,7 @@
     <control type="label">
       <left>84</left><top>840</top><width>816</width><height>60</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_m_empty)]</label>
@@ -914,10 +888,7 @@
     </control>
     <control type="group">
       <left>0</left><top>0</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="fade" start="0" end="100" delay="370" time="360"/>
-        <effect type="slide" start="0,34" end="0,0" delay="370" time="420" tween="cubic" easing="out"/>
-      </animation>
+      
     <control type="image">
       <left>940</left><top>748</top><width>920</width><height>270</height>
       <texture border="10">kt_panel.png</texture>
@@ -925,7 +896,7 @@
     <control type="label">
       <left>964</left><top>760</top><width>872</width><height>36</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>[B]GÊNEROS FAVORITOS[/B]</label>
@@ -933,7 +904,7 @@
     <control type="image">
       <left>966</left><top>798</top><width>56</width><height>3</height>
       <texture>kt_white.png</texture>
-      <colordiffuse>88F0CA4C</colordiffuse>
+      <colordiffuse>88F5C45A</colordiffuse>
     </control>
     <control type="label">
       <left>964</left><top>800</top><width>260</width><height>30</height>
@@ -953,7 +924,7 @@
     <control type="label">
       <left>1740</left><top>800</top><width>96</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g0_v)]</label>
@@ -976,7 +947,7 @@
     <control type="label">
       <left>1740</left><top>844</top><width>96</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g1_v)]</label>
@@ -999,7 +970,7 @@
     <control type="label">
       <left>1740</left><top>888</top><width>96</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g2_v)]</label>
@@ -1022,7 +993,7 @@
     <control type="label">
       <left>1740</left><top>932</top><width>96</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g3_v)]</label>
@@ -1045,7 +1016,7 @@
     <control type="label">
       <left>1740</left><top>976</top><width>96</width><height>30</height>
       <font>font12</font>
-      <textcolor>FFF0CA4C</textcolor>
+      <textcolor>FFF5C45A</textcolor>
       <align>right</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g4_v)]</label>
@@ -1053,7 +1024,7 @@
     <control type="label">
       <left>964</left><top>810</top><width>872</width><height>80</height>
       <font>font12</font>
-      <textcolor>FF9A9A9A</textcolor>
+      <textcolor>FFA9ADB8</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.st_g_empty)]</label>

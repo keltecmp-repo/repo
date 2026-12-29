@@ -2,12 +2,8 @@
 <window type="dialog">
   <defaultcontrol always="false">-</defaultcontrol>
   <allowoverlay>no</allowoverlay>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="220"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="180"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -23,9 +19,7 @@
     <control type="group">
       <left>560</left>
       <top>290</top>
-      <animation type="WindowOpen" reversible="false">
-        <effect type="zoom" start="90" end="100" center="400,220" time="260" tween="back" easing="out"/>
-      </animation>
+      <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="140"/></animation>
       <control type="image">
         <left>0</left><top>0</top><width>800</width><height>440</height>
         <texture border="16">ib1_dlg.png</texture>

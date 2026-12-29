@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog">
   <defaultcontrol always="true">200</defaultcontrol>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="200"/>
-    <effect type="zoom" start="92" end="100" center="960,540" time="220" tween="back" easing="out"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="140"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -66,7 +61,7 @@
           </control>
           <control type="label">
             <left>26</left><top>4</top><width>520</width><height>58</height>
-            <font>font13</font><textcolor>FFFFEB3B</textcolor>
+            <font>font13</font><textcolor>FFFFE08A</textcolor>
             <align>left</align><aligny>center</aligny><scroll>true</scroll>
             <label>$INFO[ListItem.Label]</label>
           </control>

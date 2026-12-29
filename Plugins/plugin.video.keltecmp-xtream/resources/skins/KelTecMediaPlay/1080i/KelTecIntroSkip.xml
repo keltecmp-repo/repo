@@ -2,14 +2,8 @@
 <window type="dialog">
   <defaultcontrol always="true">3012</defaultcontrol>
   <zorder>99</zorder>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="180"/>
-    <effect type="slide" start="40,0" end="0,0" time="220" tween="cubic" easing="out"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="160"/>
-    <effect type="slide" start="0,0" end="40,0" time="160" tween="cubic" easing="in"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>1080</left><top>760</top><width>760</width><height>210</height>
@@ -24,17 +18,17 @@
     <control type="image">
       <left>1080</left><top>760</top><width>760</width><height>210</height>
       <texture border="18">kt_frame_soft.png</texture>
-      <colordiffuse>FFF2C94C</colordiffuse>
+      <colordiffuse>FFF6C453</colordiffuse>
     </control>
     <control type="image">
       <left>1098</left><top>778</top><width>6</width><height>174</height>
       <texture border="2">kt_focus_bar.png</texture>
-      <colordiffuse>FFF2C94C</colordiffuse>
+      <colordiffuse>FFF6C453</colordiffuse>
     </control>
 
     <control type="label">
       <left>1126</left><top>786</top><width>520</width><height>28</height>
-      <font>font12</font><textcolor>FFF2C94C</textcolor>
+      <font>font12</font><textcolor>FFF6C453</textcolor>
       <align>left</align><aligny>center</aligny>
       <label>PULAR ABERTURA</label>
     </control>
@@ -52,7 +46,7 @@
     </control>
     <control type="label">
       <left>1126</left><top>888</top><width>300</width><height>26</height>
-      <font>font12</font><textcolor>FFE0C46A</textcolor>
+      <font>font12</font><textcolor>FFF2D58A</textcolor>
       <align>left</align><aligny>center</aligny>
       <label>Fecha em $INFO[Window.Property(keltec.intro.remaining)]s</label>
     </control>

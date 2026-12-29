@@ -2,14 +2,8 @@
 <!-- ibo-click-fx: efeito de clique (pulso) em botoes e itens de lista -->
 <window type="dialog">
   <defaultcontrol always="true">902</defaultcontrol>
-  <animation type="WindowOpen" reversible="false">
-    <effect type="fade" start="0" end="100" time="200"/>
-    <effect type="zoom" start="88" end="100" center="960,540" time="240" tween="back" easing="out"/>
-  </animation>
-  <animation type="WindowClose" reversible="false">
-    <effect type="fade" start="100" end="0" time="140"/>
-    <effect type="zoom" start="100" end="92" center="960,540" time="160" tween="cubic" easing="in"/>
-  </animation>
+  <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="160"/></animation>
+  <animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="120"/></animation>
   <controls>
     <control type="image">
       <left>0</left><top>0</top><width>1920</width><height>1080</height>
@@ -54,7 +48,7 @@
         <control type="image">
           <left>40</left><top>34</top><width>72</width><height>72</height>
           <texture>ib1_ic_ask.png</texture>
-          <colordiffuse>FFFFEB3B</colordiffuse>
+          <colordiffuse>FFFFE08A</colordiffuse>
           <aspectratio>keep</aspectratio>
           <visible>String.IsEqual(Window.Property(ibo.dlg_kind),ask)</visible>
         </control>
@@ -77,38 +71,38 @@
         <autoscroll delay="3500" time="2500" repeat="6000">!String.IsEmpty(Window.Property(ibo.dlg_long))</autoscroll>
         <label>$INFO[Window.Property(ibo.dlg_text)]</label>
       </control>
-      <control type="button" id="901"><onclick condition="String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <control type="button" id="901"><onclick condition="String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),901a)">SetProperty(ibo.clk,901a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),901b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
         <left>70</left><top>392</top><width>360</width><height>68</height>
         <texturefocus border="8">ib1_btn_f.png</texturefocus>
         <texturenofocus border="8">ib1_btn.png</texturenofocus>
         <label>$INFO[Window.Property(ibo.dlg_yes)]</label>
         <font>font13</font>
         <textcolor>FFFFFFFF</textcolor>
-        <focusedcolor>FFFFEB3B</focusedcolor>
+        <focusedcolor>FFFFE08A</focusedcolor>
         <align>center</align><aligny>center</aligny>
         <onleft>901</onleft><onright>902</onright><onup>901</onup><ondown>901</ondown>
         <visible>!String.IsEmpty(Window.Property(ibo.dlg_two))</visible>
       </control>
-      <control type="button" id="902"><onclick condition="String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <control type="button" id="902"><onclick condition="String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),902a)">SetProperty(ibo.clk,902a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),902b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
         <left>470</left><top>392</top><width>360</width><height>68</height>
         <texturefocus border="8">ib1_btn_f.png</texturefocus>
         <texturenofocus border="8">ib1_btn.png</texturenofocus>
         <label>$INFO[Window.Property(ibo.dlg_no)]</label>
         <font>font13</font>
         <textcolor>FFFFFFFF</textcolor>
-        <focusedcolor>FFFFEB3B</focusedcolor>
+        <focusedcolor>FFFFE08A</focusedcolor>
         <align>center</align><aligny>center</aligny>
         <onleft>901</onleft><onright>902</onright><onup>902</onup><ondown>902</ondown>
         <visible>!String.IsEmpty(Window.Property(ibo.dlg_two))</visible>
       </control>
-      <control type="button" id="903"><onclick condition="String.IsEqual(Window.Property(ibo.clk),903a)">SetProperty(ibo.clk,903b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),903a)">SetProperty(ibo.clk,903a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),903a)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),903b)" reversible="false"><effect type="zoom" start="100" end="96" center="auto" time="70" tween="quadratic" easing="out"/><effect type="zoom" start="100" end="104.167" center="auto" delay="70" time="140" tween="quadratic" easing="inout"/></animation>
+      <control type="button" id="903"><onclick condition="String.IsEqual(Window.Property(ibo.clk),903a)">SetProperty(ibo.clk,903b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),903a)">SetProperty(ibo.clk,903a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),903a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),903b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
         <left>250</left><top>392</top><width>400</width><height>68</height>
         <texturefocus border="8">ib1_btn_f.png</texturefocus>
         <texturenofocus border="8">ib1_btn.png</texturenofocus>
         <label>$INFO[Window.Property(ibo.dlg_yes)]</label>
         <font>font13</font>
         <textcolor>FFFFFFFF</textcolor>
-        <focusedcolor>FFFFEB3B</focusedcolor>
+        <focusedcolor>FFFFE08A</focusedcolor>
         <align>center</align><aligny>center</aligny>
         <onleft>903</onleft><onright>903</onright><onup>903</onup><ondown>903</ondown>
         <visible>String.IsEmpty(Window.Property(ibo.dlg_two))</visible>
