@@ -99,7 +99,7 @@
         <setting id="menu_show_pvrsync" type="bool" label="Sync IPTV + Proxy" default="true"/>
         <setting id="menu_show_pvrguide" type="bool" label="Guia IPTV (Proxy)" default="true"/>
         <setting id="menu_show_addons" type="bool" label="Meus Add-ons" default="true"/>
-        <setting id="menu_show_cast" type="bool" label="Espelhar (DLNA/TV)" default="false"/>
+        <setting id="menu_show_cast" type="bool" label="Espelhar (DLNA/TV)" default="true"/>
         <setting id="menu_show_reload" type="bool" label="Atualizar servidores" default="false"/>
         <setting id="menu_show_parental" type="bool" label="Controle parental" default="true"/>
         <setting id="menu_show_account" type="bool" label="Informações da conta" default="false"/>
@@ -341,9 +341,9 @@
         <setting type="sep"/>
         <setting label="Domínios fixos (opcional: vazio usa o painel)" type="lsep"/>
         <setting id="webtv2_domain" type="text" label="WebTV 2: site de catálogo (reserva, HTML)" default=""/>
-        <setting id="webtv2_player_domain" type="text" label="WebTV 2: API/player " default=""/>
+        <setting id="webtv2_player_domain" type="text" label="WebTV 2: API/player RedeFlix (ex.: https://redeflixapi.my)" default=""/>
         <setting id="webtv3_domain" type="text" label="WebTV 3: URL/domínio do canais.json" default=""/>
-        <setting id="webtv3_player_domain" type="text" label="WebTV 3: origem do player " default=""/>
+        <setting id="webtv3_player_domain" type="text" label="WebTV 3: origem do player (ex.: https://sinaldvd.github.io)" default=""/>
         <setting id="webtv3_hosts" type="text" label="WebTV 3: hosts de entrada extras (separe por vírgula)" default=""/>
     </category>
 
