@@ -1282,6 +1282,7 @@
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
         <onright>423</onright>
         <onup>101</onup>
+        <ondown condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">424</ondown>
         <ondown>411</ondown>
         <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
         <label>$INFO[Window.Property(ibo.t_links)]</label>
@@ -1347,7 +1348,7 @@
         <left>20</left>
         <top>452</top>
         <width>564</width>
-        <height>226</height>
+        <height>166</height>
         <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <label>$INFO[Container(300).ListItem.Property(ibo.plot)]</label>
@@ -1358,35 +1359,51 @@
         <left>20</left>
         <top>452</top>
         <width>564</width>
-        <height>226</height>
+        <height>166</height>
         <font>font12</font>
         <textcolor>FFFFFFFF</textcolor>
         <label>$INFO[Container(305).ListItem.Property(ibo.plot)]</label>
         <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
         <visible>String.IsEqual(Window.Property(ibo.layout),webtv)</visible>
       </control>
-      <!-- Botao "Espelhar canal" (Ao Vivo e WebTV): o relay protegido esconde o link real -->
-      <control type="button" id="424">
-        <left>16</left>
-        <top>836</top>
-        <width>572</width>
-        <height>60</height>
-        <label>$INFO[Window.Property(ibo.t_mirror)]</label>
-        <font>font13</font>
-        <textcolor>FFF6C453</textcolor>
-        <focusedcolor>FFFFFFFF</focusedcolor>
-        <align>center</align>
-        <aligny>center</aligny>
-        <texturefocus border="8">ibo_btn_f.png</texturefocus>
-        <texturenofocus border="8">ibo_btn.png</texturenofocus>
-        <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
-        <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
-        <onright>424</onright>
-        <onup>411</onup>
-        <ondown>424</ondown>
-        <visible>String.IsEqual(Window.Property(ibo.cast_enabled),true) + !String.IsEqual(Window.Property(ibo.section),pluto)</visible>
+      <!-- Botao Espelhar (Ao Vivo / WebTV): relay protegido, sem expor link real -->
+      <control type="group">
+        <visible>!String.IsEqual(Window.Property(ibo.cast_enabled),false)</visible>
+        <control type="button" id="424"><onclick condition="String.IsEqual(Window.Property(ibo.clk),424a)">SetProperty(ibo.clk,424b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),424a)">SetProperty(ibo.clk,424a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),424a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),424b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
+          <left>16</left>
+          <top>628</top>
+          <width>572</width>
+          <height>56</height>
+          <texturefocus border="8">ibo_btn_f.png</texturefocus>
+          <texturenofocus border="8">ibo_btn.png</texturenofocus>
+          <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
+          <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
+          <onright>424</onright>
+          <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
+          <onup>101</onup>
+          <ondown>411</ondown>
+          <label></label>
+        </control>
+        <control type="image">
+          <left>108</left>
+          <top>641</top>
+          <width>30</width>
+          <height>30</height>
+          <texture>ibo_ic_dl.png</texture>
+          <aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>16</left>
+          <top>628</top>
+          <width>572</width>
+          <height>56</height>
+          <font>font13</font>
+          <textcolor>FFFFFFFF</textcolor>
+          <align>center</align>
+          <aligny>center</aligny>
+          <label>$INFO[Window.Property(ibo.t_cast_live)]</label>
+        </control>
       </control>
-      <control type="image"><left>40</left><top>852</top><width>28</width><height>28</height><texture>ibo_ic_cast.png</texture><colordiffuse>FFF6C453</colordiffuse><aspectratio>keep</aspectratio><visible>String.IsEqual(Window.Property(ibo.cast_enabled),true) + !String.IsEqual(Window.Property(ibo.section),pluto)</visible></control>
       <control type="button" id="411"><onclick condition="String.IsEqual(Window.Property(ibo.clk),411a)">SetProperty(ibo.clk,411b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),411a)">SetProperty(ibo.clk,411a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),411a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),411b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
         <left>16</left>
         <top>750</top>
@@ -1397,10 +1414,10 @@
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),live)">300</onleft>
         <onleft condition="String.IsEqual(Window.Property(ibo.layout),webtv)">305</onleft>
         <onright>412</onright>
+        <onup condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">424</onup>
         <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         
         <onup>101</onup>
-        <ondown condition="String.IsEqual(Window.Property(ibo.cast_enabled),true) + !String.IsEqual(Window.Property(ibo.section),pluto)">424</ondown>
         <ondown>411</ondown>
         <label>$INFO[Window.Property(ibo.t_fullscreen)]</label>
       <font>font13</font>
@@ -1417,9 +1434,9 @@
         <texturenofocus border="8">ibo_btn.png</texturenofocus>
         <onleft>411</onleft>
         <onright>414</onright>
+        <onup condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">424</onup>
         <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>412</onup>
-        <ondown condition="String.IsEqual(Window.Property(ibo.cast_enabled),true) + !String.IsEqual(Window.Property(ibo.section),pluto)">424</ondown>
         <ondown>412</ondown>
         <label>$INFO[Window.Property(ibo.t_reload)]</label>
       <font>font13</font>
@@ -1436,9 +1453,9 @@
         <texturenofocus border="8">ibo_btn.png</texturenofocus>
         <onleft>412</onleft>
         <onright>414</onright>
+        <onup condition="!String.IsEqual(Window.Property(ibo.cast_enabled),false)">424</onup>
         <onup condition="String.IsEqual(Window.Property(ibo.layout),webtv)">423</onup>
         <onup>414</onup>
-        <ondown condition="String.IsEqual(Window.Property(ibo.cast_enabled),true) + !String.IsEqual(Window.Property(ibo.section),pluto)">424</ondown>
         <ondown>414</ondown>
         <label>$INFO[Window.Property(ibo.t_fav)]</label>
         <font>font13</font>
