@@ -54,7 +54,7 @@
       <left>68</left><top>172</top><width>404</width><height>786</height>
       <orientation>vertical</orientation>
       <scrolltime>140</scrolltime>
-      <onleft>500</onleft><onright>501</onright>
+      <onleft>500</onleft><onright>501</onright><onup>500</onup><ondown>502</ondown><onup>500</onup><ondown>502</ondown>
       <itemlayout height="60" width="404">
         <control type="image">
           <left>0</left><top>3</top><width>404</width><height>54</height>
@@ -108,7 +108,7 @@
       <left>536</left><top>244</top><width>1310</width><height>650</height>
       <orientation>vertical</orientation>
       <scrolltime>140</scrolltime>
-      <onleft>500</onleft><onright>501</onright>
+      <onleft>500</onleft><onright>501</onright><onup>500</onup><ondown>502</ondown><onup>500</onup><ondown>502</ondown>
       <itemlayout height="66" width="1310">
         <control type="image">
           <left>4</left><top>3</top><width>1302</width><height>60</height>
@@ -160,6 +160,18 @@
       <align>left</align><aligny>center</aligny>
       <scroll>true</scroll>
       <label>$INFO[Window.Property(ibo.set_hint2)]</label>
+    </control>
+    <control type="button" id="502">
+      <left>68</left><top>972</top><width>404</width><height>64</height>
+      <texturefocus border="14">ibo_pill_f.png</texturefocus>
+      <texturenofocus border="14">ibo_pill.png</texturenofocus>
+      <onleft>502</onleft><onright>501</onright><onup>500</onup><ondown>500</ondown>
+    </control>
+    <control type="label">
+      <left>84</left><top>980</top><width>372</width><height>48</height>
+      <font>font13</font><textcolor>FFFFE08A</textcolor>
+      <align>center</align><aligny>center</aligny>
+      <label>Restaurar padrão de fábrica</label>
     </control>
   </controls>
 </window>

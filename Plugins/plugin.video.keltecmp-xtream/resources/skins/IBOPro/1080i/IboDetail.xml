@@ -82,7 +82,7 @@
     <control type="label">
       <left>130</left>
       <top>22</top>
-      <width>1340</width>
+      <width>1330</width>
       <height>64</height>
       <font>font15_title</font>
       <textcolor>FFFFFFFF</textcolor>
@@ -95,35 +95,36 @@
       <left>60</left>
       <top>130</top>
       <width>1800</width>
-      <height>390</height>
+      <height>480</height>
       <texture border="10">ibo_panel.png</texture>
-      <colordiffuse>CCFFFFFF</colordiffuse>
+      <colordiffuse>99FFFFFF</colordiffuse>
     </control>
+    <control type="image"><left>60</left><top>130</top><width>1800</width><height>480</height><texture border="12">ibo_frame_soft.png</texture></control>
     <control type="image">
       <left>90</left>
       <top>150</top>
       <width>230</width>
-      <height>350</height>
+      <height>380</height>
       <texture fallback="ibo_poster_default.png">$INFO[Window.Property(ibo.poster)]</texture>
       <aspectratio>scale</aspectratio>
     </control>
     <control type="label">
       <left>350</left>
-      <top>146</top>
+      <top>144</top>
       <width>1480</width>
-      <height>56</height>
+      <height>52</height>
       <font>font15_title</font>
       <textcolor>FFFFFFFF</textcolor>
       <align>left</align>
       <aligny>center</aligny>
-      <label>$INFO[Window.Property(ibo.title)]</label>
+      <label>[B]$INFO[Window.Property(ibo.title)][/B]</label>
       <scroll>true</scroll>
     </control>
     <control type="label">
       <left>350</left>
-      <top>204</top>
+      <top>188</top>
       <width>1480</width>
-      <height>40</height>
+      <height>34</height>
       <font>font13</font>
       <textcolor>FFDADADA</textcolor>
       <align>left</align>
@@ -131,19 +132,21 @@
       <label>$INFO[Window.Property(ibo.meta)]</label>
     </control>
     <control type="label">
-      <left>1030</left>
-      <top>250</top>
-      <width>800</width>
-      <height>40</height>
+      <left>350</left>
+      <top>224</top>
+      <width>1480</width>
+      <height>30</height>
       <font>font12</font>
-      <textcolor>FFF2C46A</textcolor>
-      <align>right</align>
+      <textcolor>FFDADADA</textcolor>
+      <align>left</align>
       <aligny>center</aligny>
-      <label>$INFO[Window.Property(ibo.tmdb)]</label>
+      <label>$INFO[Window.Property(ibo.genre)]</label>
+      <visible>!String.IsEmpty(Window.Property(ibo.genre))</visible>
     </control>
+    <control type="image"><left>342</left><top>258</top><width>138</width><height>44</height><texture border="8">ibo_chip_num.png</texture><visible>!String.IsEmpty(Window.Property(ibo.rating))</visible></control>
     <control type="image">
       <left>350</left>
-      <top>252</top>
+      <top>262</top>
       <width>36</width>
       <height>36</height>
       <texture>ibo_ic_star_y.png</texture>
@@ -152,49 +155,81 @@
     </control>
     <control type="label">
       <left>396</left>
-      <top>250</top>
-      <width>200</width>
-      <height>40</height>
+      <top>258</top>
+      <width>160</width>
+      <height>44</height>
       <font>font13</font>
-      <textcolor>FFFFE08A</textcolor>
+      <textcolor>FFF6C453</textcolor>
       <align>left</align>
       <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.rating)]</label>
       <visible>!String.IsEmpty(Window.Property(ibo.rating))</visible>
     </control>
+    <control type="label">
+      <left>560</left>
+      <top>258</top>
+      <width>640</width>
+      <height>44</height>
+      <font>font12</font>
+      <textcolor>FF9BA3AB</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.votes)]</label>
+      <visible>!String.IsEmpty(Window.Property(ibo.votes))</visible>
+    </control>
+    <control type="label">
+      <left>1100</left>
+      <top>258</top>
+      <width>730</width>
+      <height>44</height>
+      <font>font12</font>
+      <textcolor>FFF2C46A</textcolor>
+      <align>right</align>
+      <aligny>center</aligny>
+      <label>$INFO[Window.Property(ibo.tmdb)]</label>
+    </control>
     <control type="textbox">
       <left>350</left>
-      <top>296</top>
+      <top>308</top>
       <width>1480</width>
-      <height>140</height>
+      <height>66</height>
       <font>font13</font>
       <textcolor>FFFFFFFF</textcolor>
       <label>$INFO[Window.Property(ibo.plot)]</label>
       <autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
     </control>
-    <control type="label">
+    <control type="textbox">
       <left>350</left>
-      <top>440</top>
+      <top>378</top>
       <width>1480</width>
-      <height>36</height>
+      <height>78</height>
       <font>font12</font>
       <textcolor>FFDADADA</textcolor>
-      <align>left</align>
-      <aligny>center</aligny>
       <label>$INFO[Window.Property(ibo.cast)]</label>
       <visible>!String.IsEmpty(Window.Property(ibo.cast))</visible>
     </control>
-    <control type="label">
+    <control type="textbox">
       <left>350</left>
-      <top>474</top>
+      <top>460</top>
       <width>1480</width>
-      <height>36</height>
+      <height>60</height>
       <font>font12</font>
       <textcolor>FFDADADA</textcolor>
-      <align>left</align>
-      <aligny>center</aligny>
-      <label>$INFO[Window.Property(ibo.director)]</label>
-      <visible>!String.IsEmpty(Window.Property(ibo.director))</visible>
+      <label>$INFO[Window.Property(ibo.credits)]</label>
+      <visible>!String.IsEmpty(Window.Property(ibo.credits))</visible>
+    </control>
+    <!-- LOGO DO ESTUDIO: fundo igual ao dos botoes (pill da skin). Filme: canto inferior
+         direito do painel; serie: canto superior direito. Logos claros e escuros legiveis:
+         o selo tem borda suave e o nome do estudio vai logo abaixo, em branco. -->
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(ibo.kind),movie) + !String.IsEmpty(Window.Property(ibo.studio_logo))</visible>
+      <control type="image"><left>1492</left><top>486</top><width>344</width><height>104</height><texture border="24">ibo_pill.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+      <control type="image"><left>1512</left><top>500</top><width>304</width><height>76</height><texture>$INFO[Window.Property(ibo.studio_logo)]</texture><aspectratio>keep</aspectratio></control>
+    </control>
+    <control type="group">
+      <visible>String.IsEqual(Window.Property(ibo.kind),series) + !String.IsEmpty(Window.Property(ibo.studio_logo))</visible>
+      <control type="image"><left>1486</left><top>8</top><width>374</width><height>94</height><texture border="24">ibo_pill.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+      <control type="image"><left>1506</left><top>22</top><width>334</width><height>64</height><texture>$INFO[Window.Property(ibo.studio_logo)]</texture><aspectratio>keep</aspectratio></control>
     </control>
     <!-- MINHA LISTA: adicionar / remover (atalho: tecla de contexto) -->
     <control type="button" id="502"><onclick condition="String.IsEqual(Window.Property(ibo.clk),502a)">SetProperty(ibo.clk,502b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),502a)">SetProperty(ibo.clk,502a)</onclick><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),502a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),502b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
@@ -242,7 +277,7 @@
     </control>
     <control type="group"><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),501a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),501b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
       <left>90</left>
-      <top>540</top>
+      <top>624</top>
       <visible>String.IsEqual(Window.Property(ibo.kind),movie)</visible>
       <control type="button" id="501"><onclick condition="String.IsEqual(Window.Property(ibo.clk),501a)">SetProperty(ibo.clk,501b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),501a)">SetProperty(ibo.clk,501a)</onclick>
         <left>0</left>
@@ -286,7 +321,7 @@
       <visible>String.IsEqual(Window.Property(ibo.kind),movie) + String.IsEqual(Window.Property(ibo.trailer_on),1)</visible>
       <animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),505a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),505b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
       <left>450</left>
-      <top>540</top>
+      <top>624</top>
       <control type="button" id="505"><onclick condition="String.IsEqual(Window.Property(ibo.clk),505a)">SetProperty(ibo.clk,505b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),505a)">SetProperty(ibo.clk,505a)</onclick>
         <left>0</left>
         <top>0</top>
@@ -340,7 +375,7 @@
       <visible>String.IsEqual(Window.Property(ibo.kind),movie) + String.IsEqual(Window.Property(ibo.searchall_on),1)</visible>
       <animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),504a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),504b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
       <left>740</left>
-      <top>540</top>
+      <top>624</top>
       <control type="button" id="504"><onclick condition="String.IsEqual(Window.Property(ibo.clk),504a)">SetProperty(ibo.clk,504b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),504a)">SetProperty(ibo.clk,504a)</onclick>
         <left>0</left>
         <top>0</top>
@@ -393,7 +428,7 @@
       <visible>String.IsEqual(Window.Property(ibo.kind),movie) + !String.IsEqual(Window.Property(ibo.cast_enabled),false)</visible>
       <animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),503a)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation><animation type="Conditional" condition="String.IsEqual(Window.Property(ibo.clk),503b)" reversible="false"><effect type="fade" start="100" end="84" time="55" tween="quadratic" easing="out"/><effect type="fade" start="84" end="100" delay="55" time="125" tween="quadratic" easing="inout"/></animation>
       <left>1330</left>
-      <top>540</top>
+      <top>624</top>
       <control type="button" id="503"><onclick condition="String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503b)</onclick><onclick condition="!String.IsEqual(Window.Property(ibo.clk),503a)">SetProperty(ibo.clk,503a)</onclick>
         <left>0</left>
         <top>0</top>
@@ -455,7 +490,7 @@
     </control>
     <control type="group">
       <left>90</left>
-      <top>540</top>
+      <top>624</top>
       <visible>String.IsEqual(Window.Property(ibo.kind),series)</visible>
       <animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="140"/></animation>
       <control type="list" id="510">
@@ -714,7 +749,7 @@
     </control>
     <control type="group">
       <left>90</left>
-      <top>616</top>
+      <top>700</top>
       <visible>String.IsEqual(Window.Property(ibo.kind),series)</visible>
       <animation type="Visible" reversible="false"><effect type="fade" start="0" end="100" time="140"/></animation>
       <control type="list" id="520">
